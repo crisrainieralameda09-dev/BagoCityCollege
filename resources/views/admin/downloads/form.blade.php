@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $download->exists ? 'Edit' : 'Add' }} Download - Bago City College</title>
+    <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>*.bcc-no-focus, *:focus, *:focus-visible { outline: none !important; } * { -webkit-tap-highlight-color: transparent; }</style>
+<style>
+    html {
+        overscroll-behavior: none;
+        overscroll-behavior-y: none;
+    }
+    html, body {
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+</style>
+</head>
+<body class="bg-gray-100">
+<div class="flex h-screen">
+@include('admin.partials.sidebar')
+<div class="flex-1 min-w-0 overflow-y-auto">
+
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="bg-white rounded-lg shadow p-5">
+            <h1 class="text-2xl font-bold text-[#0056b3] mb-6">{{ $download->exists ? 'Edit Download' : 'Add Download' }}</h1>
+
+            @if($errors->any())
+                <div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+                    <ul class="list-disc list-inside text-sm">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ $download->exists ? route('admin.downloads.update', $download) : route('admin.downloads.store') }}" enctype="multipart/form-data">
+                @csrf
+                @if($download->exists) @method('PUT') @endif
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Title</label>
+                    <input type="text" name="title" value="{{ old('title', $download->title) }}" required placeholder="e.g. Student Handbook 2025" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Category</label>
+                    <input type="text" name="category" value="{{ old('category', $download->category) }}" placeholder="e.g. Forms, Policies, Guidelines" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Description</label>
+                    <textarea name="description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">{{ old('description', $download->description) }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">File Upload</label>
+                    <input type="file" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">
+                    <p class="text-xs text-gray-500 mt-1">Accepted formats: PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, ZIP, RAR (max 10MB)</p>
+                    @if($download->file_name)
+                        <p class="text-xs text-gray-600 mt-1">Current file: <span class="font-semibold">{{ $download->file_name }}</span></p>
+                    @endif
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Sort Order</label>
+                    <input type="number" name="sort_order" value="{{ old('sort_order', $download->sort_order ?? 0) }}" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <p class="text-xs text-gray-500 mt-1">Lower numbers appear first on the page.</p>
+                </div>
+
+                <div class="mb-6">
+                    <label class="flex items-center">
+                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $download->exists ? $download->is_active : true) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
+                        <span class="ml-2 text-gray-700">Active (show on website)</span>
+                    </label>
+                </div>
+
+                <div class="flex gap-3">
+                    <button type="submit" class="flex-1 bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
+                        <i class="fas fa-save mr-2"></i> {{ $download->exists ? 'Update Download' : 'Add Download' }}
+                    </button>
+                    <a href="{{ route('admin.downloads.index') }}" class="px-5 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-md transition">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+</body>
+</html>

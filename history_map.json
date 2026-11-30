@@ -1,0 +1,2217 @@
+{
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/dashboard.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-11975f84",
+        "entries": [
+            {
+                "id": "YSzd.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436132361
+            },
+            {
+                "id": "tazl.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436155979
+            },
+            {
+                "id": "kEqi.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436994707
+            },
+            {
+                "id": "D8Dv.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505748268
+            },
+            {
+                "id": "75JB.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795521730996
+            },
+            {
+                "id": "I2Vv.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706991672
+            },
+            {
+                "id": "r3Xu.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707182678
+            },
+            {
+                "id": "gtzP.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795768544119
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/GuidanceCounselingService.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-1782dadc",
+        "entries": [
+            {
+                "id": "hxAC.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574051826
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/institutional-officers.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-19afabd9",
+        "entries": [
+            {
+                "id": "Yypk.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525992733
+            },
+            {
+                "id": "gzAk.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795652882098
+            },
+            {
+                "id": "ohnx.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795653187366
+            },
+            {
+                "id": "B5C2.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795653370511
+            },
+            {
+                "id": "FMQ1.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795653620089
+            },
+            {
+                "id": "Mit7.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795653923169
+            },
+            {
+                "id": "zoAd.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795654485976
+            },
+            {
+                "id": "y6u2.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795654676957
+            },
+            {
+                "id": "Z95R.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795655037592
+            },
+            {
+                "id": "js2R.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795661302360
+            },
+            {
+                "id": "I6bj.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795661325425
+            },
+            {
+                "id": "4QkV.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795661347860
+            },
+            {
+                "id": "8ePh.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706449375
+            },
+            {
+                "id": "qxc7.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706496570
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/AcademicProgramController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-1cf35dad",
+        "entries": [
+            {
+                "id": "slEq.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795616019926
+            },
+            {
+                "id": "09ka.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795761958905
+            },
+            {
+                "id": "JQCn.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795763550891
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Requests\/AnnouncementRequest.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-1d4920a1",
+        "entries": [
+            {
+                "id": "k4QW.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434800716
+            },
+            {
+                "id": "HpW8.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795496157107
+            },
+            {
+                "id": "McCK.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795572710906
+            },
+            {
+                "id": "KsR2.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795589214032
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_24_073924_add_image_path_to_about_contents_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-21458323",
+        "entries": [
+            {
+                "id": "XuRf.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505992196
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_25_023305_create_work_at_bcc_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-236b18b1",
+        "entries": [
+            {
+                "id": "f1A3.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574003992
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_23_115103_create_permission_tables.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-25b3029",
+        "entries": [
+            {
+                "id": "XRBw.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434667728
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/announcements\/create.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-2be29d61",
+        "entries": [
+            {
+                "id": "4LDW.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795496197743
+            },
+            {
+                "id": "V61w.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795572727301
+            },
+            {
+                "id": "bUTk.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795589220382
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/AnnouncementSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-2c6fc044",
+        "entries": [
+            {
+                "id": "ffCp.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434772731
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/.env": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-2d35bd20",
+        "entries": [
+            {
+                "id": "y321",
+                "source": "Cascade Edit",
+                "timestamp": 1795433358751
+            },
+            {
+                "id": "Eu8f",
+                "source": "Cascade Edit",
+                "timestamp": 1795433621406
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/officers\/index.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-2f752fc0",
+        "entries": [
+            {
+                "id": "VXYD.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795526008786
+            },
+            {
+                "id": "toBb.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795654550970
+            },
+            {
+                "id": "84zr.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795655103385
+            },
+            {
+                "id": "jDuu.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795655163129
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_25_141308_create_academic_programs_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-3140b714",
+        "entries": [
+            {
+                "id": "0mPp.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795615994594
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/WorkAtBccSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-3247b607",
+        "entries": [
+            {
+                "id": "y0Ib.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574322547
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/DatabaseSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-32804e90",
+        "entries": [
+            {
+                "id": "tgD5.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434776477
+            },
+            {
+                "id": "tlzr.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795764953474
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/announcements\/index.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-37bb27c9",
+        "entries": [
+            {
+                "id": "vG50.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436129516
+            },
+            {
+                "id": "UWd7.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795522013495
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_23_115045_create_navigation_items_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-3877f70d",
+        "entries": [
+            {
+                "id": "bpPC.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434654139
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Requests\/NavigationItemRequest.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-3ca411e1",
+        "entries": [
+            {
+                "id": "bQtY.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434804640
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Requests\/HeroSlideRequest.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-3d93b72b",
+        "entries": [
+            {
+                "id": "sSYb.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434796901
+            },
+            {
+                "id": "eGtB.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795495984500
+            },
+            {
+                "id": "g5FG.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795589304316
+            },
+            {
+                "id": "fCDg.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707573270
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/hero-slides\/edit.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-46fa943c",
+        "entries": [
+            {
+                "id": "OxaN.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795496165030
+            },
+            {
+                "id": "4veg.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795589316798
+            },
+            {
+                "id": "rSJm.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707599654
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/GuidanceCounselingServiceSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-48d68d15",
+        "entries": [
+            {
+                "id": "7zuf.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574310512
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/Announcement.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-4a215a99",
+        "entries": [
+            {
+                "id": "zgKs.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434715994
+            },
+            {
+                "id": "Rjd9.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795494755005
+            },
+            {
+                "id": "guXn.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795572710841
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/DashboardController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-4caa7ed6",
+        "entries": [
+            {
+                "id": "HVoz.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434828762
+            },
+            {
+                "id": "H44V.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436207203
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/CareerServiceSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-4ddb47ee",
+        "entries": [
+            {
+                "id": "EdmI.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574297075
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/academic-program.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-4e33b882",
+        "entries": [
+            {
+                "id": "38LP.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795762321732
+            },
+            {
+                "id": "dMHM.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795762332167
+            },
+            {
+                "id": "udrz.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795763328823
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_25_023243_create_career_services_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-4f9bd82f",
+        "entries": [
+            {
+                "id": "OFnp.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795573993623
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/mission\/edit.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-51110693",
+        "entries": [
+            {
+                "id": "s70v.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524768299
+            },
+            {
+                "id": "joOl.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706073040
+            },
+            {
+                "id": "1z0w.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706316410
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/DirectoryItem.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-52007cac",
+        "entries": [
+            {
+                "id": "x6GH.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574682303
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/NavigationItemController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-574b9803",
+        "entries": [
+            {
+                "id": "sfJ6.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434843312
+            },
+            {
+                "id": "dtI6.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436231188
+            },
+            {
+                "id": "Tv4d.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795496294612
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/AnnouncementController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-574c2e03",
+        "entries": [
+            {
+                "id": "rEr0.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434838430
+            },
+            {
+                "id": "Reym.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436231036
+            },
+            {
+                "id": "tnDl.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795496292897
+            },
+            {
+                "id": "bnhJ.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795572711350
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_24_073435_create_about_contents_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-5999d69",
+        "entries": [
+            {
+                "id": "6cbW.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505688736
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_25_023309_create_downloads_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-5b9609ae",
+        "entries": [
+            {
+                "id": "qaCz.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574008723
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/navigation\/index.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-666084a9",
+        "entries": [
+            {
+                "id": "DbDT.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436129792
+            },
+            {
+                "id": "10MF.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795522027388
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/officers\/form.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-679e1902",
+        "entries": [
+            {
+                "id": "YwKA.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795526021206
+            },
+            {
+                "id": "H7LM.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795654518140
+            },
+            {
+                "id": "wBto.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795655056070
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_25_024401_create_directory_items_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-6a4cfe83",
+        "entries": [
+            {
+                "id": "BtE5.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574647809
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/academic-programs\/form.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-6dae9562",
+        "entries": [
+            {
+                "id": "zCv0.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795761965483
+            },
+            {
+                "id": "VTyi.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795763576309
+            },
+            {
+                "id": "4R9E.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795763587945
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/DirectoryController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-6f2d7abd",
+        "entries": [
+            {
+                "id": "XTs3.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574703689
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/GuidanceCounselingServiceController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-77c8d27a",
+        "entries": [
+            {
+                "id": "RmlK.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574101189
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/hero-slides\/create.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-7c5dd14a",
+        "entries": [
+            {
+                "id": "63dI.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795496194586
+            },
+            {
+                "id": "StZB.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795589312012
+            },
+            {
+                "id": "s65h.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707588756
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/AcademicProgram.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-81c314f",
+        "entries": [
+            {
+                "id": "iyvs.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795616008546
+            },
+            {
+                "id": "XENO.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795761397323
+            },
+            {
+                "id": "0Ewq.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795763127882
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/hero-slides\/index.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-8552c0",
+        "entries": [
+            {
+                "id": "RYRm.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436129204
+            },
+            {
+                "id": "FlGj.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795522013318
+            },
+            {
+                "id": "d9WI.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795703096621
+            },
+            {
+                "id": "Y83O.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707621731
+            },
+            {
+                "id": "9A8U.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707657116
+            },
+            {
+                "id": "ZRd1.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707675633
+            },
+            {
+                "id": "JJrh.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707689313
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_23_115040_create_hero_slides_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-9dbd2e0",
+        "entries": [
+            {
+                "id": "Wmje.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434649425
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/Download.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-bbc6cd8",
+        "entries": [
+            {
+                "id": "VMkH.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574061006
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/MissionContent.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-bf05313",
+        "entries": [
+            {
+                "id": "H1nZ.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524753573
+            },
+            {
+                "id": "WWZ4.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706136886
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/work-at-bcc\/index.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/-bf26cf1",
+        "entries": [
+            {
+                "id": "dXoH.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574459624
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Auth\/LoginController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/11246ab8",
+        "entries": [
+            {
+                "id": "3jtm.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434824901
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/InstitutionalOfficer.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/12e33f3",
+        "entries": [
+            {
+                "id": "iD2Z.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795654463788
+            },
+            {
+                "id": "waXT.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795654971629
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/academic-programs\/index.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/148bc0a0",
+        "entries": [
+            {
+                "id": "7bJC.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795761981808
+            },
+            {
+                "id": "gYgs.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795763604273
+            },
+            {
+                "id": "Utu6.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795763632955
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/partials\/sidebar.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/14b9259f",
+        "entries": [
+            {
+                "id": "qd5N.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524173344
+            },
+            {
+                "id": "qBbE.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524554366
+            },
+            {
+                "id": "e1tb.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525370237
+            },
+            {
+                "id": "UO4N.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525768049
+            },
+            {
+                "id": "gO4Z.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795526716804
+            },
+            {
+                "id": "yHwf.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795527041170
+            },
+            {
+                "id": "sWfe.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795567311576
+            },
+            {
+                "id": "KYoT.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574274530
+            },
+            {
+                "id": "jnBz.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574806871
+            },
+            {
+                "id": "2YET.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795576341317
+            },
+            {
+                "id": "4hk8.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795576409270
+            },
+            {
+                "id": "xWKQ.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795576458638
+            },
+            {
+                "id": "dmzc.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795616160291
+            },
+            {
+                "id": "sHfh.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795703470195
+            },
+            {
+                "id": "IPDA.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795761811900
+            },
+            {
+                "id": "bS5E.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795761857129
+            },
+            {
+                "id": "j4n5.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795763653356
+            },
+            {
+                "id": "4ovP.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795763998638
+            },
+            {
+                "id": "Fj2Q.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795764868677
+            },
+            {
+                "id": "h0zC.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795765337930
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/DirectoryItemSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/1c7d529b",
+        "entries": [
+            {
+                "id": "758T.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574847248
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/DownloadController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/1eccdf7e",
+        "entries": [
+            {
+                "id": "5M10.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574108925
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/AboutContentController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/1f51022",
+        "entries": [
+            {
+                "id": "14K5.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505693787
+            },
+            {
+                "id": "kKH1.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505996499
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/about\/edit.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/2a15384c",
+        "entries": [
+            {
+                "id": "TIZg.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795506004862
+            },
+            {
+                "id": "yIsU.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525517641
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/DownloadSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/2a15bc3d",
+        "entries": [
+            {
+                "id": "BhMn.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574334259
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/navigation\/create.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/2e17237f",
+        "entries": [
+            {
+                "id": "onVG.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795522027032
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/CareerServiceController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/33106aad",
+        "entries": [
+            {
+                "id": "48N5.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574098234
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/mission-vision.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/34c6d049",
+        "entries": [
+            {
+                "id": "Wkk6.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524786407
+            },
+            {
+                "id": "dbAx.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795566779781
+            },
+            {
+                "id": "wNax.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795614704139
+            },
+            {
+                "id": "So9S.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795615030992
+            },
+            {
+                "id": "9HRg.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706334998
+            },
+            {
+                "id": "sZje.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706376491
+            },
+            {
+                "id": "iAgt.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795708426005
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/WorkAtBccController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/388a2794",
+        "entries": [
+            {
+                "id": "m6m9.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574104606
+            },
+            {
+                "id": "obiU.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574433771
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/layouts\/site.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/3ac3420d",
+        "entries": [
+            {
+                "id": "XIvm.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795705056383
+            },
+            {
+                "id": "9v9v.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795705546356
+            },
+            {
+                "id": "Ik0x.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706686786
+            },
+            {
+                "id": "Vrjd.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706703168
+            },
+            {
+                "id": "q4Je.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706982242
+            },
+            {
+                "id": "EtP7.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707166382
+            },
+            {
+                "id": "Yq3b.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795768500385
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/announcements\/edit.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/3b5e85ed",
+        "entries": [
+            {
+                "id": "dQ4x.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795496197562
+            },
+            {
+                "id": "d7E0.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795572727492
+            },
+            {
+                "id": "Vm1U.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795589227951
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/WorkAtBcc.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/3bb2acb2",
+        "entries": [
+            {
+                "id": "HHxE.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574055769
+            },
+            {
+                "id": "9DDc.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574362857
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/auth\/login.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/3cb89802",
+        "entries": [
+            {
+                "id": "MPnO.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795435799360
+            },
+            {
+                "id": "yiwj.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436128356
+            },
+            {
+                "id": "qmdO.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436994490
+            },
+            {
+                "id": "vvk9.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795523404574
+            },
+            {
+                "id": "BaI6.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795765948595
+            },
+            {
+                "id": "ytqP.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795765977703
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Student\/DashboardController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/3d3eb016",
+        "entries": [
+            {
+                "id": "xKon.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434850988
+            },
+            {
+                "id": "0fvx.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436231515
+            },
+            {
+                "id": "bVWn.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795768049926
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/faculty\/dashboard.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/40f3ce11",
+        "entries": [
+            {
+                "id": "4KxV.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436149024
+            },
+            {
+                "id": "GQeS.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436994990
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/AcademicProgramSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/4aa855f8",
+        "entries": [
+            {
+                "id": "ork7.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795616179499
+            },
+            {
+                "id": "uNp3.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795616189909
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/HeroSlide.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/4e50f8b",
+        "entries": [
+            {
+                "id": "FNAJ.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434712404
+            },
+            {
+                "id": "s08y.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795494754770
+            },
+            {
+                "id": "slRZ.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707504757
+            },
+            {
+                "id": "D4hQ.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707532190
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_25_065103_make_hero_slides_title_nullable.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/4eb2bf24",
+        "entries": [
+            {
+                "id": "2O9K.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795589468649
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/routes\/web.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/4f7f71ba",
+        "entries": [
+            {
+                "id": "j6fi.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434859529
+            },
+            {
+                "id": "2iQB.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505702342
+            },
+            {
+                "id": "9keF.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524064637
+            },
+            {
+                "id": "rKrE.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524535472
+            },
+            {
+                "id": "YNaf.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524754578
+            },
+            {
+                "id": "wVbf.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525345804
+            },
+            {
+                "id": "u6Mu.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525503857
+            },
+            {
+                "id": "fnHZ.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525712147
+            },
+            {
+                "id": "Kvdk.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795526490011
+            },
+            {
+                "id": "kJ1F.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795526849948
+            },
+            {
+                "id": "6cnN.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795567256190
+            },
+            {
+                "id": "uQ63.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795572736047
+            },
+            {
+                "id": "JDKt.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574135252
+            },
+            {
+                "id": "DS8H.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574430240
+            },
+            {
+                "id": "uR3j.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574742539
+            },
+            {
+                "id": "qXQj.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574780071
+            },
+            {
+                "id": "tjo6.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795616151438
+            },
+            {
+                "id": "jAmW.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795616285144
+            },
+            {
+                "id": "j9HF.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707580500
+            },
+            {
+                "id": "f9L2.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795764801166
+            },
+            {
+                "id": "oEWj.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795764815552
+            },
+            {
+                "id": "jmZh.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795764846514
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/welcome.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/52a53a8a",
+        "entries": [
+            {
+                "id": "0NMt.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795499673792
+            },
+            {
+                "id": "6uCO.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795499745018
+            },
+            {
+                "id": "8VQ7.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795500076144
+            },
+            {
+                "id": "1fQU.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795503623092
+            },
+            {
+                "id": "9dWm.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795503639440
+            },
+            {
+                "id": "qprd.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795504018918
+            },
+            {
+                "id": "HmxC.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795504775088
+            },
+            {
+                "id": "9H5v.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505205698
+            },
+            {
+                "id": "VkJs.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505412037
+            },
+            {
+                "id": "hJES.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505740800
+            },
+            {
+                "id": "oMj3.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795506014450
+            },
+            {
+                "id": "Uefy.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795521219302
+            },
+            {
+                "id": "RCV6.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795522428964
+            },
+            {
+                "id": "FlwJ.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795522448241
+            },
+            {
+                "id": "U5jB.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795522852969
+            },
+            {
+                "id": "QhWd.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795523089660
+            },
+            {
+                "id": "kspt.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795523109776
+            },
+            {
+                "id": "WfGz.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795523363695
+            },
+            {
+                "id": "oCqs.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795572759028
+            },
+            {
+                "id": "2XUl.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795572875430
+            },
+            {
+                "id": "1fki.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795573012687
+            },
+            {
+                "id": "st9A.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795573024647
+            },
+            {
+                "id": "wkJK.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795573192799
+            },
+            {
+                "id": "9rTI.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795573354430
+            },
+            {
+                "id": "rp7Z.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795573470534
+            },
+            {
+                "id": "ZrmE.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795573622257
+            },
+            {
+                "id": "Y8Jz.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795573714321
+            },
+            {
+                "id": "UNAq.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795588639768
+            },
+            {
+                "id": "SLQx.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795589084933
+            },
+            {
+                "id": "j8gm.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795589102509
+            },
+            {
+                "id": "qc9Y.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795589376215
+            },
+            {
+                "id": "jvkq.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795614518669
+            },
+            {
+                "id": "00Dn.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795614541369
+            },
+            {
+                "id": "mYuz.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795614577181
+            },
+            {
+                "id": "Zx9o.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795702984608
+            },
+            {
+                "id": "jvz9.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795705061730
+            },
+            {
+                "id": "yfeA.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795705182219
+            },
+            {
+                "id": "r00a.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795705447382
+            },
+            {
+                "id": "w8q9.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795705920508
+            },
+            {
+                "id": "ewan.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706296372
+            },
+            {
+                "id": "vFOU.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706440523
+            },
+            {
+                "id": "kKZK.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706500185
+            },
+            {
+                "id": "2l5W.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706537737
+            },
+            {
+                "id": "fLOX.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706705445
+            },
+            {
+                "id": "OoKb.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707806493
+            },
+            {
+                "id": "Ykls.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795766770141
+            },
+            {
+                "id": "grZ9.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795768010319
+            },
+            {
+                "id": "oGg6.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795768155308
+            },
+            {
+                "id": "vZsq.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795768293198
+            },
+            {
+                "id": "VsiS.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795878524223
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/MissionContentController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/55534b83",
+        "entries": [
+            {
+                "id": "0nje.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524754173
+            },
+            {
+                "id": "k7Y2.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706061960
+            },
+            {
+                "id": "dOhf.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706095557
+            },
+            {
+                "id": "yCVM.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706134792
+            },
+            {
+                "id": "hfat.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706325523
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/academics.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/568ad9f4",
+        "entries": [
+            {
+                "id": "2a14.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795761948473
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/CareerService.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/58a20e0b",
+        "entries": [
+            {
+                "id": "EIlW.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574048095
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_25_023302_create_guidance_counseling_services_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/5a47022d",
+        "entries": [
+            {
+                "id": "V75M.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795573997759
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/User.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/5c3fd7eb",
+        "entries": [
+            {
+                "id": "yw3Q.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434708837
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/bootstrap\/app.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/5dbf3e49",
+        "entries": [
+            {
+                "id": "XmMT.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434620947
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/HomeController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/6337a8b5",
+        "entries": [
+            {
+                "id": "j5p8.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434820832
+            },
+            {
+                "id": "8t8D.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505724303
+            },
+            {
+                "id": "GrM1.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524172509
+            },
+            {
+                "id": "F0Xj.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524536019
+            },
+            {
+                "id": "twrs.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524755032
+            },
+            {
+                "id": "MKkr.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525346170
+            },
+            {
+                "id": "Rm0D.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525504064
+            },
+            {
+                "id": "zY1K.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525712448
+            },
+            {
+                "id": "ZHkr.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525988664
+            },
+            {
+                "id": "bUHB.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795526490782
+            },
+            {
+                "id": "qUIh.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795526850231
+            },
+            {
+                "id": "8sbe.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795566770461
+            },
+            {
+                "id": "k0VF.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795567256550
+            },
+            {
+                "id": "S9Ye.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795572735824
+            },
+            {
+                "id": "mVlJ.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574122636
+            },
+            {
+                "id": "85Tx.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574736589
+            },
+            {
+                "id": "sWaB.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795616131105
+            },
+            {
+                "id": "THLZ.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795616276530
+            },
+            {
+                "id": "Dw1P.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795654467537
+            },
+            {
+                "id": "z4Gb.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795654979995
+            },
+            {
+                "id": "BR7I.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795706077761
+            },
+            {
+                "id": "bHIy.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795761937787
+            },
+            {
+                "id": "we5M.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795762447936
+            },
+            {
+                "id": "EymW.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795762460230
+            },
+            {
+                "id": "F6MB.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795763637305
+            },
+            {
+                "id": "4e3E.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795764858519
+            },
+            {
+                "id": "1atp.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795764885000
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/HeroSlideSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/63416612",
+        "entries": [
+            {
+                "id": "2qNy.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434766275
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/RolesAndUsersSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/64eeba49",
+        "entries": [
+            {
+                "id": "zJIr.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434745584
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/NavigationItem.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/659939e7",
+        "entries": [
+            {
+                "id": "9ffF.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434719690
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/routes\/console.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/67eb843d",
+        "entries": [
+            {
+                "id": "HNtS.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707708729
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Faculty\/DashboardController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/68201d3f",
+        "entries": [
+            {
+                "id": "jXw8.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434847001
+            },
+            {
+                "id": "8DwK.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436231402
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/partials\/site-header.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/691f416",
+        "entries": [
+            {
+                "id": "XybG.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525494761
+            },
+            {
+                "id": "FktU.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795567327107
+            },
+            {
+                "id": "SjVc.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795705559129
+            },
+            {
+                "id": "zZBf.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795762440707
+            },
+            {
+                "id": "oJJj.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795762663336
+            },
+            {
+                "id": "OiNw.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795764890933
+            },
+            {
+                "id": "eq4N.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795764921243
+            },
+            {
+                "id": "9v7a.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795764933432
+            },
+            {
+                "id": "t1VC.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795765458102
+            },
+            {
+                "id": "xZMY.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795765516312
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/HeroSlideController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/6d858f2d",
+        "entries": [
+            {
+                "id": "d4ge.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434833638
+            },
+            {
+                "id": "MfYL.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436220115
+            },
+            {
+                "id": "xi6b.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795496289422
+            },
+            {
+                "id": "jvFM.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707542237
+            },
+            {
+                "id": "9j4s.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795707562962
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/student\/dashboard.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/6f036468",
+        "entries": [
+            {
+                "id": "oPhI.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436139244
+            },
+            {
+                "id": "sBJ0.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436155706
+            },
+            {
+                "id": "9tjd.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436178158
+            },
+            {
+                "id": "msju.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436995286
+            },
+            {
+                "id": "SMRl.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795768552332
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Models\/AboutContent.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/6f6b5dcc",
+        "entries": [
+            {
+                "id": "qydg.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505688871
+            },
+            {
+                "id": "RjpW.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795505983856
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_23_115044_create_announcements_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/7dd78da1",
+        "entries": [
+            {
+                "id": "vbD4.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434651279
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/seeders\/NavigationSeeder.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/7eb96789",
+        "entries": [
+            {
+                "id": "tRaT.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795434760279
+            },
+            {
+                "id": "WjfO.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795490980223
+            },
+            {
+                "id": "vJjG.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795496798196
+            },
+            {
+                "id": "hvBs.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795499049974
+            },
+            {
+                "id": "2sBU.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795522272622
+            },
+            {
+                "id": "5mGa.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795522282700
+            },
+            {
+                "id": "mQO5.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795522423097
+            },
+            {
+                "id": "dPRO.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795523080949
+            },
+            {
+                "id": "d59A.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524207028
+            },
+            {
+                "id": "g5zG.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795524573731
+            },
+            {
+                "id": "IMmf.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525389780
+            },
+            {
+                "id": "SOwS.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525509141
+            },
+            {
+                "id": "t15F.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795525775448
+            },
+            {
+                "id": "j728.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795526730808
+            },
+            {
+                "id": "ysNi.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795527055533
+            },
+            {
+                "id": "TMvY.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574286191
+            },
+            {
+                "id": "55S5.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574818911
+            },
+            {
+                "id": "oJvv.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795616203018
+            },
+            {
+                "id": "jsiV.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795761508428
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/app\/Http\/Controllers\/Admin\/InstitutionalOfficerController.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/7ee3e789",
+        "entries": [
+            {
+                "id": "RMMr.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795654533906
+            },
+            {
+                "id": "saSq.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795655060492
+            },
+            {
+                "id": "7LJD.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795655076133
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/president.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/8629268",
+        "entries": [
+            {
+                "id": "5cC2.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795877733497
+            },
+            {
+                "id": "HHoj.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795878100038
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/database\/migrations\/2026_11_26_005159_add_type_to_institutional_officers_table.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/a8dddac",
+        "entries": [
+            {
+                "id": "16PM.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795654343142
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/resources\/views\/admin\/work-at-bcc\/form.blade.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/d240e4f",
+        "entries": [
+            {
+                "id": "7Dw0.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795574442870
+            }
+        ]
+    },
+    "d:\/xampp\/htdocs\/BagoCityCollege\/config\/college.php": {
+        "dir": "C:\/Users\/admin\/AppData\/Roaming\/devin\/User\/History\/e7d9875",
+        "entries": [
+            {
+                "id": "3L3j.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795435756833
+            },
+            {
+                "id": "fBbu.php",
+                "source": "Cascade Edit",
+                "timestamp": 1795436077600
+            }
+        ]
+    }
+}

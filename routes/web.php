@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\DepartmentController;
 use App\Http\Controllers\Admin\DownloadController;
 use App\Http\Controllers\Admin\EmergencyController;
 use App\Http\Controllers\Admin\EmergencyUnitController;
+use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\GuidanceCounselingServiceController;
 use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\InstitutionalOfficerController;
@@ -41,6 +42,7 @@ Route::get('/support-services', [HomeController::class, 'supportServices'])->nam
 Route::get('/quality-assurance', [HomeController::class, 'qualityAssurance'])->name('quality-assurance');
 Route::get('/emergency-response', [HomeController::class, 'emergencyResponse'])->name('emergency-response');
 Route::get('/search', [HomeController::class, 'search'])->name('search');
+Route::get('/chat', [HomeController::class, 'chat'])->name('chat');
 Route::get('/announcements', [HomeController::class, 'announcements'])->name('announcements');
 Route::get('/career-development', [HomeController::class, 'careerDevelopment'])->name('career-development');
 Route::get('/guidance-counseling', [HomeController::class, 'guidanceCounseling'])->name('guidance-counseling');
@@ -50,6 +52,9 @@ Route::get('/directory', [HomeController::class, 'directory'])->name('directory'
 Route::get('/academics', [HomeController::class, 'academics'])->name('academics');
 Route::get('/academics/{program}', [HomeController::class, 'academicProgram'])->name('academic-program');
 Route::get('/departments/{department}', [HomeController::class, 'department'])->name('department');
+Route::get('/admission-requirements', [HomeController::class, 'admissionRequirements'])->name('admission-requirements');
+Route::get('/community-extension-services', [HomeController::class, 'communityExtensionServices'])->name('community-extension-services');
+Route::get('/local-government-linkages', [HomeController::class, 'localGovernmentLinkages'])->name('local-government-linkages');
 Route::get('/student-payment', [HomeController::class, 'studentPayment'])->name('student-payment');
 Route::get('/office-of-student-affairs', [HomeController::class, 'officeOfStudentAffairs'])->name('office-of-student-affairs');
 Route::get('/student-organizations', [HomeController::class, 'studentOrganizations'])->name('student-organizations');
@@ -185,6 +190,16 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
         Route::get('/{service}/edit', [QaServiceController::class, 'edit'])->name('edit');
         Route::put('/{service}', [QaServiceController::class, 'update'])->name('update');
         Route::delete('/{service}', [QaServiceController::class, 'destroy'])->name('destroy');
+    });
+
+    // Chatbot FAQs (Super Admin only)
+    Route::middleware('role:Super Admin')->prefix('faqs')->name('faqs.')->group(function () {
+        Route::get('/', [FaqController::class, 'index'])->name('index');
+        Route::get('/create', [FaqController::class, 'create'])->name('create');
+        Route::post('/', [FaqController::class, 'store'])->name('store');
+        Route::get('/{faq}/edit', [FaqController::class, 'edit'])->name('edit');
+        Route::put('/{faq}', [FaqController::class, 'update'])->name('update');
+        Route::delete('/{faq}', [FaqController::class, 'destroy'])->name('destroy');
     });
 
     // Emergency Response (Super Admin only)

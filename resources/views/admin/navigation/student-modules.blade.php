@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Student Modules - Bago City College</title>
+    <title>Website Modules - Bago City College</title>
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -27,17 +27,26 @@
 
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h1 class="text-2xl font-bold text-[#0056b3]">Student Modules</h1>
-                <p class="text-sm text-gray-500 mt-1">Modules shown inside the <strong>Students</strong> dropdown on the website navbar. Edit labels, links, order, and visibility.</p>
+                <h1 class="text-2xl font-bold text-[#0056b3]">Website Modules</h1>
+                <p class="text-sm text-gray-500 mt-1">Modules shown inside the <strong>Students</strong> and <strong>Extension &amp; Community</strong> dropdowns on the website navbar. Edit labels, links, order, and visibility.</p>
             </div>
             <a href="{{ route('admin.navigation.create', ['location' => 'top']) }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-5 py-2.5 rounded-full text-sm font-bold transition">
                 <i class="fas fa-plus"></i> Add Module
             </a>
         </div>
 
-        @if($students && $students->children->count() > 0)
+        @php
+            $moduleGroups = collect([
+                ['parent' => $students, 'title' => 'Students'],
+                ['parent' => $extension, 'title' => 'Extension & Community'],
+            ]);
+        @endphp
+
+        @foreach($moduleGroups as $group)
+        @if($group['parent'] && $group['parent']->children->count() > 0)
+            <h2 class="text-lg font-bold text-[#0056b3] mt-8 mb-3">{{ $group['title'] }} <span class="text-sm font-normal text-gray-400">dropdown</span></h2>
             <div class="bg-white rounded-lg shadow divide-y divide-gray-100">
-                @foreach($students->children as $child)
+                @foreach($group['parent']->children as $child)
                 <div class="px-5 py-4 flex items-center justify-between gap-4">
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
@@ -76,10 +85,13 @@
                 </div>
                 @endforeach
             </div>
-        @else
+        @endif
+        @endforeach
+
+        @if($moduleGroups->every(fn ($g) => ! $g['parent'] || $g['parent']->children->isEmpty()))
             <div class="bg-white rounded-lg shadow p-10 text-center text-gray-500">
                 <i class="fas fa-bars text-3xl text-gray-300 mb-3"></i>
-                <p>No student modules found. The <strong>Students</strong> dropdown may not exist yet.</p>
+                <p>No modules found. The dropdown parents may not exist yet.</p>
             </div>
         @endif
 

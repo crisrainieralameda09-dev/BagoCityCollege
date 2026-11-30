@@ -32,7 +32,13 @@ class NavigationItemController extends Controller implements HasMiddleware
             ->with('children')
             ->first();
 
-        return view('admin.navigation.student-modules', compact('students'));
+        $extension = NavigationItem::byLocation('main')
+            ->topLevel()
+            ->where('label', 'EXTENSION & COMMUNITY')
+            ->with('children')
+            ->first();
+
+        return view('admin.navigation.student-modules', compact('students', 'extension'));
     }
 
     public function create(): View

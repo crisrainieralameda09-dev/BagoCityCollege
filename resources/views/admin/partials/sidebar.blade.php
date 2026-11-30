@@ -24,7 +24,7 @@
             <i class="fas fa-bars w-5 text-center"></i><span class="hidden md:inline">Navigation</span>
         </a>
         <a href="{{ route('admin.navigation.student-modules') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.navigation.student-modules') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-            <i class="fas fa-user-graduate w-5 text-center"></i><span class="hidden md:inline">Student Modules</span>
+            <i class="fas fa-user-graduate w-5 text-center"></i><span class="hidden md:inline">Website Modules</span>
         </a>
         @endif
 
@@ -111,6 +111,9 @@
             </a>
             <a href="{{ route('admin.downloads.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.downloads.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
                 <i class="fas fa-download w-5 text-center text-xs"></i><span class="hidden md:inline">Downloads</span>
+            </a>
+            <a href="{{ route('admin.faqs.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.faqs.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-comments w-5 text-center text-xs"></i><span class="hidden md:inline">Chatbot FAQs</span>
             </a>
         </div>
         @endif

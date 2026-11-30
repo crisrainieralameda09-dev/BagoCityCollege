@@ -88,4 +88,70 @@ return [
         ['name' => 'text', 'type' => 'textarea', 'label' => 'Content (separate paragraphs with a blank line)'],
         ['name' => 'note_text', 'type' => 'textarea', 'label' => 'Note text'],
     ],
+
+    'community-extension-services' => [
+        ['name' => 'banner_subtitle', 'type' => 'text', 'label' => 'Banner subtitle'],
+        ['name' => 'about_label', 'type' => 'text', 'label' => 'About label'],
+        ['name' => 'about_title', 'type' => 'text', 'label' => 'About title'],
+        ['name' => 'about_text', 'type' => 'textarea', 'label' => 'About text (separate paragraphs with a blank line)'],
+        ['name' => 'office_location', 'type' => 'text', 'label' => 'Office location'],
+        ['name' => 'office_hours', 'type' => 'text', 'label' => 'Office hours'],
+        ['name' => 'office_phone', 'type' => 'text', 'label' => 'Office phone'],
+        ['name' => 'tip_text', 'type' => 'textarea', 'label' => 'Tip text'],
+        ['name' => 'services_label', 'type' => 'text', 'label' => 'Programs label'],
+        ['name' => 'services_title', 'type' => 'text', 'label' => 'Programs title'],
+        [
+            'name' => 'services', 'type' => 'repeater', 'label' => 'Extension programs', 'item_label' => 'Program',
+            'fields' => [
+                ['name' => 'icon', 'type' => 'text', 'label' => 'Icon (Font Awesome class)'],
+                ['name' => 'title', 'type' => 'text', 'label' => 'Title'],
+                ['name' => 'text', 'type' => 'textarea', 'label' => 'Description'],
+                ['name' => 'url', 'type' => 'text', 'label' => 'Link URL'],
+            ],
+        ],
+        ['name' => 'programs_label', 'type' => 'text', 'label' => 'Process label'],
+        ['name' => 'programs_title', 'type' => 'text', 'label' => 'Process title'],
+        [
+            'name' => 'programs', 'type' => 'repeater', 'label' => 'Process steps', 'item_label' => 'Step',
+            'fields' => [
+                ['name' => 'icon', 'type' => 'text', 'label' => 'Icon'],
+                ['name' => 'title', 'type' => 'text', 'label' => 'Title'],
+                ['name' => 'text', 'type' => 'textarea', 'label' => 'Description'],
+            ],
+        ],
+        ['name' => 'note_text', 'type' => 'textarea', 'label' => 'Note text'],
+    ],
+
+    'local-government-linkages' => [
+        ['name' => 'banner_subtitle', 'type' => 'text', 'label' => 'Banner subtitle'],
+        ['name' => 'about_label', 'type' => 'text', 'label' => 'About label'],
+        ['name' => 'about_title', 'type' => 'text', 'label' => 'About title'],
+        ['name' => 'about_text', 'type' => 'textarea', 'label' => 'About text (separate paragraphs with a blank line)'],
+        ['name' => 'office_location', 'type' => 'text', 'label' => 'Office location'],
+        ['name' => 'office_hours', 'type' => 'text', 'label' => 'Office hours'],
+        ['name' => 'office_phone', 'type' => 'text', 'label' => 'Office phone'],
+        ['name' => 'tip_text', 'type' => 'textarea', 'label' => 'Tip text'],
+        ['name' => 'services_label', 'type' => 'text', 'label' => 'Partners label'],
+        ['name' => 'services_title', 'type' => 'text', 'label' => 'Partners title'],
+        [
+            'name' => 'services', 'type' => 'repeater', 'label' => 'Linkage partners', 'item_label' => 'Partner',
+            'fields' => [
+                ['name' => 'icon', 'type' => 'text', 'label' => 'Icon (Font Awesome class)'],
+                ['name' => 'title', 'type' => 'text', 'label' => 'Title'],
+                ['name' => 'text', 'type' => 'textarea', 'label' => 'Description'],
+                ['name' => 'url', 'type' => 'text', 'label' => 'Link URL'],
+            ],
+        ],
+        ['name' => 'programs_label', 'type' => 'text', 'label' => 'Benefits label'],
+        ['name' => 'programs_title', 'type' => 'text', 'label' => 'Benefits title'],
+        [
+            'name' => 'programs', 'type' => 'repeater', 'label' => 'Benefit items', 'item_label' => 'Benefit',
+            'fields' => [
+                ['name' => 'icon', 'type' => 'text', 'label' => 'Icon'],
+                ['name' => 'title', 'type' => 'text', 'label' => 'Title'],
+                ['name' => 'text', 'type' => 'textarea', 'label' => 'Description'],
+            ],
+        ],
+        ['name' => 'note_text', 'type' => 'textarea', 'label' => 'Note text'],
+    ],
 ];

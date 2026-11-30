@@ -51,30 +51,11 @@
                     <div class="relative rounded-[1.75rem] overflow-hidden border border-white/15 shadow-2xl shadow-black/40 bg-white/5 backdrop-blur-sm">
                         <div class="absolute inset-0 bg-gradient-to-br from-[#F5B800]/10 via-transparent to-[#0056B3]/20 pointer-events-none"></div>
                         <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" class="relative w-full h-[300px] sm:h-[380px] lg:h-[500px] xl:h-[540px] object-contain">
-                        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                            <span class="bg-[#002a52]/70 backdrop-blur text-white text-[11px] font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full">{{ $slide->title }}</span>
-                            <span class="bg-[#F5B800] text-[#002a52] text-[11px] font-extrabold px-3 py-1.5 rounded-full">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }} / {{ str_pad($heroSlides->count(), 2, '0', STR_PAD_LEFT) }}</span>
-                        </div>
                     </div>
                 </div>
             </div>
         </div>
         @endforeach
-        </div>
-
-        <!-- Carousel controls -->
-        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-4">
-            <button @click="prev()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#F5B800] hover:text-[#002a52] text-white border border-white/20 flex items-center justify-center transition-all duration-200 backdrop-blur" aria-label="Previous slide">
-                <i class="fas fa-chevron-left text-sm"></i>
-            </button>
-            <div class="flex items-center gap-2">
-                @foreach($heroSlides as $index => $slide)
-                <button @click="go({{ $index }})" class="w-2.5 h-2.5 rounded-full transition-all duration-300" :class="currentSlide === {{ $index }} ? 'bg-[#F5B800] w-7' : 'bg-white/40 hover:bg-white/70'" aria-label="Go to slide {{ $index + 1 }}"></button>
-                @endforeach
-            </div>
-            <button @click="next()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#F5B800] hover:text-[#002a52] text-white border border-white/20 flex items-center justify-center transition-all duration-200 backdrop-blur" aria-label="Next slide">
-                <i class="fas fa-chevron-right text-sm"></i>
-            </button>
         </div>
     </section>
     @endif
@@ -211,30 +192,5 @@
         </div>
     </section>
     @endif
-
-    <!-- Floating Chat Widget -->
-    <div x-data="{ chatOpen: false }" class="fixed bottom-6 right-6 z-50">
-        <div x-show="chatOpen" x-transition class="mb-4 w-80 bg-white rounded-2xl shadow-2xl border border-blue-100 overflow-hidden">
-            <div class="bg-gradient-to-r from-[#002a52] to-[#0056B3] text-white p-4 flex items-center gap-3">
-                <img src="/storage/bcc_logo.png" alt="BCC" class="h-9 w-9 object-contain rounded-full bg-white p-0.5">
-                <div>
-                    <h3 class="font-bold text-sm">Got an Inquiry?</h3>
-                    <p class="text-xs text-blue-200 flex items-center gap-1.5"><span class="w-2 h-2 bg-green-400 rounded-full inline-block"></span> BCC Support Online</p>
-                </div>
-            </div>
-            <div class="p-4">
-                <p class="text-gray-600 text-sm mb-4">How can we help you today?</p>
-                <div class="flex gap-2">
-                    <input type="text" placeholder="Type your message..." class="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#0056B3] focus:ring-1 focus:ring-[#0056B3]">
-                    <button class="bg-[#F5B800] hover:bg-[#F5B800] text-[#002a52] w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-105 shrink-0">
-                        <i class="fas fa-paper-plane text-sm"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <button @click="chatOpen = !chatOpen" class="bg-[#F5B800] hover:bg-[#F5B800] text-[#002a52] w-14 h-14 rounded-full shadow-xl shadow-[#F5B800]/30 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:rotate-6">
-            <i class="fas fa-comments text-xl"></i>
-        </button>
-    </div>
 
 @endsection

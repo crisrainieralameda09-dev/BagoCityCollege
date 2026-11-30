@@ -142,5 +142,6 @@
     @include('partials.site-header')
     @yield('content')
     @include('partials.site-footer')
+    @include('partials.chat-widget')
 </body>
 </html>

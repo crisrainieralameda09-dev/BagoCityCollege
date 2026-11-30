@@ -15,6 +15,7 @@ use App\Models\HeroSlide;
 use App\Models\HistoryContent;
 use App\Models\EmergencyContent;
 use App\Models\EmergencyUnit;
+use App\Models\Faq;
 use App\Models\InstitutionalOfficer;
 use App\Models\MissionContent;
 use App\Models\NavigationItem;
@@ -203,6 +204,145 @@ class HomeController extends Controller
         ];
     }
 
+    public function chat(Request $request)
+    {
+        $query = trim((string) $request->query('q', ''));
+
+        if ($query === '') {
+            return response()->json(['answer' => null, 'link' => null, 'suggestions' => $this->chatSuggestions()]);
+        }
+
+        $ai = $this->chatWithGemini($query);
+        if ($ai) {
+            return response()->json($ai + ['suggestions' => $this->chatSuggestions()]);
+        }
+
+        $q = strtolower($query);
+        $words = array_filter(preg_split('/[^a-z0-9]+/', $q));
+
+        $best = null;
+        $bestScore = 0;
+
+        foreach (Faq::active()->orderBy('sort_order')->get() as $faq) {
+            $score = 0;
+            $haystack = strtolower($faq->question.' '.$faq->keywords.' '.$faq->answer);
+            foreach ($words as $word) {
+                if (str_contains($haystack, $word)) {
+                    $score += str_contains(strtolower($faq->keywords ?? ''), $word) ? 3 : 1;
+                }
+            }
+            // bonus for exact question match
+            if (str_contains(strtolower($faq->question), $q) || str_contains($q, strtolower($faq->question))) {
+                $score += 5;
+            }
+            if ($score > $bestScore) {
+                $bestScore = $score;
+                $best = $faq;
+            }
+        }
+
+        // Route to a nav module if the query names one
+        $navMatch = NavigationItem::where('is_active', true)
+            ->whereNotNull('url')->where('url', '!=', '#')
+            ->get()
+            ->first(function ($item) use ($words, $q) {
+                $label = strtolower($item->label);
+                foreach ($words as $word) {
+                    if (strlen($word) >= 3 && str_contains($label, $word)) {
+                        return true;
+                    }
+                }
+                return str_contains($label, $q) || str_contains($q, $label);
+            });
+
+        $answer = $bestScore >= 2 ? $best : null;
+        $link = $answer?->url ? ['url' => $answer->url, 'label' => $answer->link_label ?: 'Learn more'] : null;
+
+        if (! $answer && $navMatch) {
+            return response()->json([
+                'answer' => 'You can find "'.$navMatch->label.'" here:',
+                'link' => ['url' => $navMatch->url, 'label' => $navMatch->label],
+                'suggestions' => $this->chatSuggestions(),
+            ]);
+        }
+
+        if (! $answer) {
+            return response()->json([
+                'answer' => 'I\'m not sure about that yet. Try asking about admissions, scholarships, payments, or programs — or browse these pages:',
+                'link' => null,
+                'suggestions' => $this->chatSuggestions(),
+            ]);
+        }
+
+        return response()->json([
+            'answer' => $answer->answer,
+            'link' => $link,
+            'suggestions' => $this->chatSuggestions(),
+        ]);
+    }
+
+    private function chatSuggestions(): array
+    {
+        return Faq::active()->orderBy('sort_order')->limit(6)->pluck('question')->all();
+    }
+
+    private function chatWithGemini(string $query): ?array
+    {
+        $apiKey = config('services.gemini.api_key');
+        if (! $apiKey) {
+            return null;
+        }
+
+        $faqs = Faq::active()->orderBy('sort_order')->get()
+            ->map(fn ($f) => '- Q: '.$f->question.' | A: '.\Illuminate\Support\Str::limit($f->answer, 300).' | Page: '.($f->url ?: 'none'))->implode("\n");
+
+        $pages = NavigationItem::where('is_active', true)->whereNotNull('url')->where('url', '!=', '#')
+            ->get()->map(fn ($n) => '- '.$n->label.' → '.$n->url)->unique()->implode("\n");
+
+        $system = "You are TOTO, the official assistant chatbot of Bago City College (BCC) website. "
+            ."Answer visitor questions helpfully and briefly (2-4 sentences max) using the FAQ knowledge and page list below. "
+            ."When the question relates to a specific page/module, set link_url and link_label so the visitor can be routed there. "
+            ."Only use link URLs from the page list or FAQ pages; use null if none fits. "
+            ."If you don't know, say so politely and suggest browsing the site. "
+            ."Always respond with ONLY a JSON object in this exact format: "
+            .'{"answer":"...","link_url":"/path-or-null","link_label":"Button text or null"}'
+            ."\n\nFAQ KNOWLEDGE:\n".$faqs."\n\nWEBSITE PAGES:\n".$pages;
+
+        try {
+            $response = \Illuminate\Support\Facades\Http::timeout(20)->withoutVerifying()->post(
+                'https://generativelanguage.googleapis.com/v1beta/models/'.config('services.gemini.model').':generateContent?key='.$apiKey,
+                [
+                    'system_instruction' => ['parts' => [['text' => $system]]],
+                    'contents' => [['parts' => [['text' => $query]]]],
+                    'generationConfig' => ['temperature' => 0.4, 'maxOutputTokens' => 500],
+                ]
+            );
+
+            if (! $response->ok()) {
+                \Illuminate\Support\Facades\Log::warning('Gemini chat failed', ['status' => $response->status(), 'body' => substr($response->body(), 0, 500)]);
+                return null;
+            }
+
+            $text = $response->json('candidates.0.content.parts.0.text', '');
+            $text = trim(preg_replace('/^```(?:json)?|```$/m', '', $text));
+            $data = json_decode($text, true);
+
+            if (! is_array($data) || empty($data['answer'])) {
+                return ['answer' => $text ?: 'Sorry, I could not answer that right now.', 'link' => null];
+            }
+
+            $link = null;
+            if (! empty($data['link_url'])) {
+                $link = ['url' => $data['link_url'], 'label' => $data['link_label'] ?: 'Open page'];
+            }
+
+            return ['answer' => $data['answer'], 'link' => $link];
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Gemini chat exception', ['error' => $e->getMessage()]);
+            return null;
+        }
+    }
+
     public function historyMandate(): View
     {
         $collegeConfig = config('college');
@@ -374,6 +514,52 @@ class HomeController extends Controller
             'mainNavigation',
             'module'
         ));
+    }
+
+    public function admissionRequirements(): View
+    {
+        $collegeConfig = config('college');
+
+        $topNavigation = NavigationItem::byLocation('top')->topLevel()->active()->with('children')->get();
+        $mainNavigation = NavigationItem::byLocation('main')->topLevel()->active()->with('children')->get();
+
+        return view('admission-requirements', compact(
+            'collegeConfig',
+            'topNavigation',
+            'mainNavigation'
+        ));
+    }
+
+    public function communityExtensionServices(): View
+    {
+        $collegeConfig = config('college');
+
+        $topNavigation = NavigationItem::byLocation('top')->topLevel()->active()->with('children')->get();
+        $mainNavigation = NavigationItem::byLocation('main')->topLevel()->active()->with('children')->get();
+        $module = StudentModuleContent::payloadFor('community-extension-services');
+
+        return view('community-module', compact(
+            'collegeConfig',
+            'topNavigation',
+            'mainNavigation',
+            'module'
+        ) + ['pageTitle' => 'Community Extension Services']);
+    }
+
+    public function localGovernmentLinkages(): View
+    {
+        $collegeConfig = config('college');
+
+        $topNavigation = NavigationItem::byLocation('top')->topLevel()->active()->with('children')->get();
+        $mainNavigation = NavigationItem::byLocation('main')->topLevel()->active()->with('children')->get();
+        $module = StudentModuleContent::payloadFor('local-government-linkages');
+
+        return view('community-module', compact(
+            'collegeConfig',
+            'topNavigation',
+            'mainNavigation',
+            'module'
+        ) + ['pageTitle' => 'Local Government Linkages']);
     }
 
     public function officeOfStudentAffairs(): View

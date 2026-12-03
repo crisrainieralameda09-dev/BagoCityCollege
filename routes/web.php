@@ -68,6 +68,7 @@ Route::get('/scholarships/{scholarship}', [HomeController::class, 'scholarshipDe
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::get('/scholastech/student', [LoginController::class, 'scholastechStudent'])->name('scholastech.student');
 Route::get('/scholastech/faculty', [LoginController::class, 'scholastechFaculty'])->name('scholastech.faculty');
+Route::get('/grade-viewer', [LoginController::class, 'gradeViewer'])->name('grade-viewer');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 

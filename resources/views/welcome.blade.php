@@ -6,7 +6,7 @@
 
     <!-- Hero Carousel -->
     @if($heroSlides->count() > 0)
-    <section class="bcc-hero relative w-screen max-w-none overflow-hidden bg-gradient-to-br from-[#001f42] via-[#002a52] to-[#0056B3]" x-data="{
+    <section class="bcc-hero relative w-full max-w-[1870px] mx-auto overflow-hidden bg-[#001f42]" x-data="{
         currentSlide: 0,
         totalSlides: {{ $heroSlides->count() }},
         go(i) { this.currentSlide = (i + this.totalSlides) % this.totalSlides; },
@@ -22,40 +22,30 @@
         <div class="absolute top-10 right-[15%] w-40 h-40 rounded-full border border-[#F5B800]/20 pointer-events-none hidden lg:block"></div>
         <div class="absolute bottom-16 left-[42%] w-24 h-24 rounded-full border border-white/10 pointer-events-none hidden lg:block"></div>
 
-        <div class="relative grid">
-        @foreach($heroSlides as $index => $slide)
-        <div x-show="currentSlide === {{ $index }}" x-transition:enter="transition-opacity duration-700 ease-in-out" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-500 ease-in-out" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="col-start-1 row-start-1">
-            <div class="absolute inset-0 bg-cover bg-center opacity-[0.14]" style="background-image: url('{{ $slide->image_url }}')"></div>
-            <div class="absolute inset-0 bg-gradient-to-br from-[#001f42]/90 via-[#002a52]/80 to-[#0056B3]/70"></div>
-            <div class="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 md:pt-14 pb-16 md:pb-20 grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-12 items-center">
+        <div class="relative overflow-hidden h-[420px] md:h-[750px]">
+            <div class="flex h-full transition-transform duration-700 ease-in-out" :style="'transform: translateX(-' + (currentSlide * 100) + '%)'">
+            @foreach($heroSlides as $index => $slide)
+            <div class="w-full h-full flex-shrink-0 relative">
+                <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="relative w-full h-full max-w-[1870px] mx-auto px-4 sm:px-6 lg:px-8 py-12 flex items-center">
 
-                <!-- Text content -->
-                <div class="text-white order-2 lg:order-1">
-                    <span class="inline-flex items-center gap-2 bg-[#F5B800] text-[#002a52] text-[11px] font-extrabold uppercase tracking-[0.25em] px-4 py-1.5 rounded-full mb-5 shadow-lg shadow-black/20">
-                        <i class="fas fa-university"></i> Bago City College
-                    </span>
-                    <h1 class="text-3xl md:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.1] mb-4 drop-shadow-lg">{{ $slide->title }}</h1>
-                    @if($slide->subtitle)
-                    <p class="text-base md:text-lg mb-8 text-blue-100 max-w-xl leading-relaxed">{{ $slide->subtitle }}</p>
-                    @endif
-                    @if($slide->button_text)
-                    <a href="{{ $slide->button_link }}" class="group inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#F5B800] text-[#002a52] px-8 py-3.5 rounded-full font-bold text-sm tracking-wide shadow-xl shadow-black/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl">
-                        {{ $slide->button_text }}
-                        <i class="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
-                    </a>
-                    @endif
-                </div>
-
-                <!-- Image showcase -->
-                <div class="order-1 lg:order-2">
-                    <div class="relative rounded-[1.75rem] overflow-hidden border border-white/15 shadow-2xl shadow-black/40 bg-white/5 backdrop-blur-sm">
-                        <div class="absolute inset-0 bg-gradient-to-br from-[#F5B800]/10 via-transparent to-[#0056B3]/20 pointer-events-none"></div>
-                        <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" class="relative w-full h-[300px] sm:h-[380px] lg:h-[500px] xl:h-[540px] object-contain">
+                    <!-- Text content -->
+                    <div class="text-white max-w-2xl">
+                        <h1 class="text-3xl md:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.1] mb-4 drop-shadow-lg">{{ $slide->title }}</h1>
+                        @if($slide->subtitle)
+                        <p class="text-base md:text-lg mb-8 text-blue-100 max-w-xl leading-relaxed">{{ $slide->subtitle }}</p>
+                        @endif
+                        @if($slide->button_text)
+                        <a href="{{ $slide->button_link }}" class="group inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#F5B800] text-[#002a52] px-8 py-3.5 rounded-full font-bold text-sm tracking-wide shadow-xl shadow-black/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl">
+                            {{ $slide->button_text }}
+                            <i class="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                        </a>
+                        @endif
                     </div>
                 </div>
             </div>
-        </div>
-        @endforeach
+            @endforeach
+            </div>
         </div>
     </section>
     @endif
@@ -63,7 +53,7 @@
     <!-- Search Results -->
     @if($searchResults)
     <section class="py-12 bg-white border-b border-gray-100">
-        <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between mb-6">
                 <div>
                     <span class="text-[#F5B800] text-xs font-bold tracking-[0.25em] uppercase">Search</span>
@@ -117,7 +107,7 @@
     <!-- News & Announcements Section -->
     @if($announcements->count() > 0)
     @php $announcementPages = $announcements->chunk(3); @endphp
-    <section class="py-20 bg-[#f4f8fd]" x-data="{
+    <section id="bcc-news" class="pt-2 pb-20 bg-[#f4f8fd] scroll-mt-24" x-data="{
         current: 0,
         total: {{ $announcementPages->count() }},
         init() {
@@ -126,10 +116,9 @@
             }
         }
     }">
-        <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
                 <div>
-                    <span class="text-[#F5B800] text-xs font-bold tracking-[0.25em] uppercase">Stay Updated</span>
                     <h2 class="text-3xl md:text-4xl font-extrabold text-[#0056B3] mt-1">College News & Announcements</h2>
                     <div class="h-1 w-16 bg-[#F5B800] rounded-full mt-3"></div>
                 </div>

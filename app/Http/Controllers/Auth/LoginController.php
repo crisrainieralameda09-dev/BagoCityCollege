@@ -24,6 +24,22 @@ class LoginController extends Controller
         return view('auth.scholastech', ['isStudent' => false]);
     }
 
+    public function gradeViewer(): View
+    {
+        return view('auth.scholastech', [
+            'isStudent' => true,
+            'pageTitle' => 'Student Grade Viewer Login',
+            'brand' => 'Student Grade Viewer',
+            'systemLabel' => 'Grade & Academic Records',
+            'sideText' => 'Sign in to view your grades and academic records.',
+            'formHeading' => 'Grade Viewer Login',
+            'formSub' => 'Sign in with your student account to view your grades',
+            'switchPrompt' => 'Need full student portal access?',
+            'switchUrl' => route('scholastech.student'),
+            'switchLabel' => 'Go to ScholasTech Student Login',
+        ]);
+    }
+
     public function login(Request $request)
     {
         $credentials = $request->validate([

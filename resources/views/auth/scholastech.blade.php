@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $isStudent ? 'ScholasTech Student Login' : 'ScholasTech Faculty Login' }} - Bago City College</title>
+    <title>{{ $pageTitle ?? ($isStudent ? 'ScholasTech Student Login' : 'ScholasTech Faculty Login') }} - Bago City College</title>
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -121,16 +121,16 @@
                 </div>
 
                 <span class="accent-badge inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.25em] px-4 py-1.5 rounded-full mb-4">
-                    <i class="fas fa-graduation-cap"></i> ScholasTech
+                    <i class="fas fa-graduation-cap"></i> {{ $brand ?? 'ScholasTech' }}
                 </span>
 
                 <h1 class="text-4xl sm:text-5xl font-black tracking-wide title-gradient">BAGO CITY</h1>
                 <h1 class="text-4xl sm:text-5xl font-black tracking-wide text-white -mt-1">COLLEGE</h1>
                 <p class="mt-3 text-blue-100/90 text-sm sm:text-base tracking-[0.25em] uppercase font-semibold">
-                    {{ $isStudent ? 'Student Information System' : 'Faculty Information System' }}
+                    {{ $systemLabel ?? ($isStudent ? 'Student Information System' : 'Faculty Information System') }}
                 </p>
                 <p class="mt-2 text-blue-200/70 text-xs sm:text-sm max-w-sm">
-                    {{ $isStudent ? 'Sign in to view your grades, enrollment, and academic records.' : 'Sign in to manage classes, grades, and student records.' }}
+                    {{ $sideText ?? ($isStudent ? 'Sign in to view your grades, enrollment, and academic records.' : 'Sign in to manage classes, grades, and student records.') }}
                 </p>
             </div>
         </div>
@@ -141,8 +141,8 @@
 
                 <div class="text-center mb-8">
                     <img src="/storage/bcc_logo.png" alt="BCC Logo" class="h-20 w-20 object-contain mx-auto mb-4 drop-shadow-lg">
-                    <h2 class="text-2xl font-bold text-[#002a52]">{{ $isStudent ? 'Student Login' : 'Faculty Login' }}</h2>
-                    <p class="text-gray-500 mt-1">Sign in to your ScholasTech account</p>
+                    <h2 class="text-2xl font-bold text-[#002a52]">{{ $formHeading ?? ($isStudent ? 'Student Login' : 'Faculty Login') }}</h2>
+                    <p class="text-gray-500 mt-1">{{ $formSub ?? 'Sign in to your ScholasTech account' }}</p>
                 </div>
 
                 @if (session('error'))
@@ -193,10 +193,15 @@
 
                 <div class="mt-8 pt-6 border-t border-gray-200 text-center">
                     <p class="text-sm text-gray-600">
-                        {{ $isStudent ? 'Faculty or staff?' : 'Student?' }}
-                        <a href="{{ $isStudent ? route('scholastech.faculty') : route('scholastech.student') }}" class="switch-link font-semibold transition">
-                            {{ $isStudent ? 'Go to Faculty Login' : 'Go to Student Login' }}
-                        </a>
+                        @if(isset($switchPrompt))
+                            {{ $switchPrompt }}
+                            <a href="{{ $switchUrl }}" class="switch-link font-semibold transition">{{ $switchLabel }}</a>
+                        @else
+                            {{ $isStudent ? 'Faculty or staff?' : 'Student?' }}
+                            <a href="{{ $isStudent ? route('scholastech.faculty') : route('scholastech.student') }}" class="switch-link font-semibold transition">
+                                {{ $isStudent ? 'Go to Faculty Login' : 'Go to Student Login' }}
+                            </a>
+                        @endif
                     </p>
                 </div>
             </div>

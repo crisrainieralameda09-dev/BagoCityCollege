@@ -263,9 +263,8 @@
                         @php
                             $portals = [
                                 ['name' => 'ScholasTech', 'desc' => 'Faculty login portal — grades & records management.', 'url' => route('scholastech.faculty'), 'icon' => 'fa-graduation-cap'],
-                                ['name' => 'Student Grade Viewer', 'desc' => 'Alternative lightweight grade viewing page for students.', 'url' => 'https://bagocitycollege.com/public/records/grades', 'icon' => 'fa-star'],
-                                ['name' => 'Class Master', 'desc' => 'Class and instructional resources portal.', 'url' => 'https://class-master.bagocitycollege.com/', 'icon' => 'fa-chalkboard-teacher'],
-                                ['name' => 'Test Master', 'desc' => 'Assessment and testing portal.', 'url' => 'https://test-master.bagocitycollege.com/', 'icon' => 'fa-clipboard-check'],
+                                ['name' => 'ClassMaster V1', 'desc' => 'Class and instructional resources portal.', 'url' => 'https://class-master.bagocitycollege.com/', 'icon' => 'fa-chalkboard-teacher'],
+                                ['name' => 'ClassMaster V2', 'desc' => 'E-learning platform — courses & class materials (CenLearn).', 'url' => 'https://cenlearn.bccbsis.com/', 'icon' => 'fa-laptop'],
                                 ['name' => 'File Master', 'desc' => 'Document repository and shared files.', 'url' => 'https://file-master.bagocitycollege.com/', 'icon' => 'fa-folder-open'],
                                 ['name' => 'Alumni Network', 'desc' => 'Connections, updates, and alumni services.', 'url' => 'https://alumni.bagocitycollege.com/', 'icon' => 'fa-users'],
                                 ['name' => 'Mail Services', 'desc' => 'Official webmail access for communication.', 'url' => 'https://webmail.bagocitycollege.com/', 'icon' => 'fa-envelope'],
@@ -331,9 +330,9 @@
 
                         @php
                             $studentPortals = [
-                                ['name' => 'Student Grade Viewer', 'desc' => 'Lightweight grade viewing page.', 'url' => 'https://bagocitycollege.com/public/records/grades', 'icon' => 'fa-star'],
-                                ['name' => 'Class Master', 'desc' => 'Class & instructional resources.', 'url' => 'https://class-master.bagocitycollege.com/', 'icon' => 'fa-chalkboard-teacher'],
-                                ['name' => 'Test Master', 'desc' => 'Assessment & testing portal.', 'url' => 'https://test-master.bagocitycollege.com/', 'icon' => 'fa-clipboard-check'],
+                                ['name' => 'Student Grade Viewer', 'desc' => 'View your grades & academic records.', 'url' => route('grade-viewer'), 'icon' => 'fa-star'],
+                                ['name' => 'ClassMaster V1', 'desc' => 'Class & instructional resources.', 'url' => 'https://class-master.bagocitycollege.com/', 'icon' => 'fa-chalkboard-teacher'],
+                                ['name' => 'ClassMaster V2', 'desc' => 'E-learning platform — courses & class materials (CenLearn).', 'url' => 'https://cenlearn.bccbsis.com/', 'icon' => 'fa-laptop'],
                             ];
                         @endphp
                         @foreach($studentPortals as $portal)

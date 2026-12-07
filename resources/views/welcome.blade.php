@@ -6,7 +6,7 @@
 
     <!-- Hero Carousel -->
     @if($heroSlides->count() > 0)
-    <section class="bcc-hero relative w-full max-w-[1870px] mx-auto overflow-hidden bg-[#001f42]" x-data="{
+    <section class="bcc-hero relative w-full overflow-hidden bg-[#001f42]" x-data="{
         currentSlide: 0,
         totalSlides: {{ $heroSlides->count() }},
         go(i) { this.currentSlide = (i + this.totalSlides) % this.totalSlides; },
@@ -22,21 +22,21 @@
         <div class="absolute top-10 right-[15%] w-40 h-40 rounded-full border border-[#F5B800]/20 pointer-events-none hidden lg:block"></div>
         <div class="absolute bottom-16 left-[42%] w-24 h-24 rounded-full border border-white/10 pointer-events-none hidden lg:block"></div>
 
-        <div class="relative overflow-hidden h-[420px] md:h-[750px]">
-            <div class="flex h-full transition-transform duration-700 ease-in-out" :style="'transform: translateX(-' + (currentSlide * 100) + '%)'">
+        <div class="relative overflow-hidden h-auto md:aspect-[1364/529]">
+            <div class="flex w-full md:h-full md:absolute md:inset-0 transition-transform duration-700 ease-in-out" :style="'transform: translateX(-' + (currentSlide * 100) + '%)'">
             @foreach($heroSlides as $index => $slide)
-            <div class="w-full h-full flex-shrink-0 relative">
-                <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" class="absolute inset-0 w-full h-full object-cover object-center">
-                <div class="relative w-full h-full max-w-[1870px] mx-auto px-4 sm:px-6 lg:px-8 py-12 flex items-center">
+            <div class="w-full min-w-full md:h-full flex-shrink-0 relative overflow-hidden">
+                <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" class="block w-full h-auto max-w-full md:absolute md:inset-0 md:h-full md:object-cover md:object-center">
+                <div class="absolute inset-0 w-full h-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-6 md:py-12 flex items-center">
 
                     <!-- Text content -->
                     <div class="text-white max-w-2xl">
-                        <h1 class="text-3xl md:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.1] mb-4 drop-shadow-lg">{{ $slide->title }}</h1>
+                        <h1 class="text-base sm:text-2xl md:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.1] mb-1 sm:mb-2 md:mb-4 drop-shadow-lg">{{ $slide->title }}</h1>
                         @if($slide->subtitle)
-                        <p class="text-base md:text-lg mb-8 text-blue-100 max-w-xl leading-relaxed">{{ $slide->subtitle }}</p>
+                        <p class="text-[11px] sm:text-sm md:text-lg mb-2 sm:mb-4 md:mb-8 text-blue-100 max-w-xl leading-snug md:leading-relaxed line-clamp-2 sm:line-clamp-none">{{ $slide->subtitle }}</p>
                         @endif
                         @if($slide->button_text)
-                        <a href="{{ $slide->button_link }}" class="group inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#F5B800] text-[#002a52] px-8 py-3.5 rounded-full font-bold text-sm tracking-wide shadow-xl shadow-black/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl">
+                        <a href="{{ $slide->button_link }}" class="group inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#F5B800] text-[#002a52] px-3.5 py-1.5 sm:px-6 sm:py-2.5 md:px-8 md:py-3.5 rounded-full font-bold text-xs md:text-sm tracking-wide shadow-xl shadow-black/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl">
                             {{ $slide->button_text }}
                             <i class="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
                         </a>

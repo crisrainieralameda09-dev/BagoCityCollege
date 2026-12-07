@@ -97,54 +97,6 @@ class HeroSlideController extends Controller implements HasMiddleware
 
     private function storeSlideImage($file): string
     {
-        $targetW = 1510;
-        $targetH = 650;
-        $targetRatio = $targetW / $targetH;
-
-        $src = match ($file->getMimeType()) {
-            'image/png' => @imagecreatefrompng($file->getRealPath()),
-            'image/webp' => @imagecreatefromwebp($file->getRealPath()),
-            'image/gif' => @imagecreatefromgif($file->getRealPath()),
-            default => @imagecreatefromjpeg($file->getRealPath()),
-        };
-
-        if (! $src) {
-            return $file->store('slides', 'public');
-        }
-
-        $srcW = imagesx($src);
-        $srcH = imagesy($src);
-        $srcRatio = $srcW / $srcH;
-
-        if ($srcRatio > $targetRatio) {
-            $cropH = $srcH;
-            $cropW = (int) round($srcH * $targetRatio);
-            $cropX = (int) round(($srcW - $cropW) / 2);
-            $cropY = 0;
-        } else {
-            $cropW = $srcW;
-            $cropH = (int) round($srcW / $targetRatio);
-            $cropX = 0;
-            $cropY = (int) round(($srcH - $cropH) / 2);
-        }
-
-        $cropped = imagecrop($src, ['x' => $cropX, 'y' => $cropY, 'width' => $cropW, 'height' => $cropH]);
-        imagedestroy($src);
-        if (! $cropped) {
-            return $file->store('slides', 'public');
-        }
-
-        $resized = imagescale($cropped, $targetW, $targetH);
-        imagedestroy($cropped);
-        if (! $resized) {
-            return $file->store('slides', 'public');
-        }
-
-        $filename = 'slides/' . uniqid('slide_') . '.jpg';
-        $absolute = storage_path('app/public/' . $filename);
-        imagejpeg($resized, $absolute, 88);
-        imagedestroy($resized);
-
-        return $filename;
+        return $file->store('slides', 'public');
     }
 }

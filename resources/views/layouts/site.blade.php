@@ -74,7 +74,7 @@
 
         /* Row 2 — compact blue navigation bar */
         .bcc-bluebar-shell { max-width: 1300px; width: 100%; margin: 0 auto; }
-        .bcc-bluebar { background: linear-gradient(to bottom right, #001f42 0%, #002a52 50%, #0056B3 100%); border-bottom: 2px solid #F5B800; height: 42px; }
+        .bcc-bluebar { background: linear-gradient(to bottom right, #001f42 0%, #002a52 50%, #0056B3 100%); border-bottom: 2px solid #F5B800; height: 56px; }
         .bcc-bluebar-inner { height: 100%; display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; padding: 0 16px; }
         .bcc-bluebar-primary { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; gap: clamp(28px, 2.6vw, 48px); }
         .bcc-bluebar-primary .bcc-search-btn,

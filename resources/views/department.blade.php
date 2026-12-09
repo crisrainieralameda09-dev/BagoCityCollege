@@ -4,28 +4,35 @@
 
 @section('content')
     <!-- Page Banner -->
-    <section class="relative bg-[#002a52] text-white overflow-hidden">
+    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5 relative">
-            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] gap-4 items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] gap-8 items-center">
                 <div>
-                    <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-1">Academic Department</span>
-                    <h1 class="text-2xl md:text-3xl font-extrabold leading-tight">{{ $department->name }}</h1>
+                    <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
+                        <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
+                        <i class="fas fa-chevron-right text-[9px]"></i>
+                        <a href="{{ route('academics') }}" class="hover:text-[#F5B800] transition-colors">Academics</a>
+                        <i class="fas fa-chevron-right text-[9px]"></i>
+                        <span class="text-[#F5B800] font-semibold">{{ $department->name }}</span>
+                    </nav>
+                    <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Academic Department</span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">{{ $department->name }}</h1>
                     @if($department->tagline)
-                        <p class="text-blue-100 text-sm mt-1">{{ $department->tagline }}</p>
+                        <p class="text-blue-100 mt-3 text-lg">{{ $department->tagline }}</p>
                     @endif
                 </div>
 
                 @if($department->activePosters->count() > 0)
                     <div class="w-full max-w-sm mx-auto lg:mx-0 lg:max-w-none"
                          x-data="{ currentSlide: 0, totalSlides: {{ $department->activePosters->count() }}, init() { if (this.totalSlides > 1) { setInterval(() => { this.currentSlide = (this.currentSlide + 1) % this.totalSlides; }, 4000); } } }">
-                        <div class="relative h-32 md:h-36 rounded-2xl overflow-hidden border border-white/20 bg-white/10 shadow-2xl">
+                        <div class="relative h-44 md:h-52 rounded-2xl overflow-hidden border border-white/20 bg-white/10 shadow-2xl">
                             @foreach($department->activePosters as $index => $poster)
                                 <div x-show="currentSlide === {{ $index }}" x-transition:enter="transition-transform duration-500 ease-in-out" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition-transform duration-500 ease-in-out" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full" class="absolute inset-0">
                                     @if($poster->image_url)
                                         <img src="{{ $poster->image_url }}" alt="{{ $poster->title }}" class="absolute inset-0 h-full w-full object-cover">
                                     @endif
-                                    <div class="absolute inset-0 bg-gradient-to-t from-[#002a52]/90 via-[#002a52]/30 to-transparent"></div>
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#002a52]/90 via-[#0056B3]/30 to-transparent"></div>
                                     <div class="absolute inset-x-0 bottom-0 p-4">
                                         <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F5B800]">Poster &amp; Announcement</p>
                                         <h3 class="text-base md:text-lg font-extrabold leading-snug">{{ $poster->title }}</h3>
@@ -63,7 +70,7 @@
 
                     @if($department->description)
                         <div class="bg-white rounded-2xl shadow-lg shadow-blue-900/5 p-5 md:p-6 mb-6 border border-gray-100">
-                            <h2 class="text-2xl font-extrabold text-[#002a52] mb-4 flex items-center gap-3">
+                            <h2 class="text-2xl font-extrabold text-[#0056B3] mb-4 flex items-center gap-3">
                                 <i class="fas fa-info-circle text-[#F5B800]"></i>
                                 About This Department
                             </h2>
@@ -73,7 +80,7 @@
 
                     @if($department->curriculum)
                         <div class="bg-white rounded-2xl shadow-lg shadow-blue-900/5 p-5 md:p-6 mb-6 border border-gray-100">
-                            <h2 class="text-2xl font-extrabold text-[#002a52] mb-4 flex items-center gap-3">
+                            <h2 class="text-2xl font-extrabold text-[#0056B3] mb-4 flex items-center gap-3">
                                 <i class="fas fa-book text-[#F5B800]"></i>
                                 Curriculum Highlights
                             </h2>
@@ -83,7 +90,7 @@
 
                     @if($department->career_opportunities)
                         <div class="bg-white rounded-2xl shadow-lg shadow-blue-900/5 p-5 md:p-6 border border-gray-100">
-                            <h2 class="text-2xl font-extrabold text-[#002a52] mb-4 flex items-center gap-3">
+                            <h2 class="text-2xl font-extrabold text-[#0056B3] mb-4 flex items-center gap-3">
                                 <i class="fas fa-briefcase text-[#F5B800]"></i>
                                 Career Opportunities
                             </h2>
@@ -95,10 +102,10 @@
                 <!-- Sidebar -->
                 <div class="lg:col-span-1">
                     <div class="bg-white rounded-2xl shadow-lg shadow-blue-900/5 p-6 border border-gray-100 sticky top-24">
-                        <h3 class="text-lg font-extrabold text-[#002a52] mb-4">Department Info</h3>
+                        <h3 class="text-lg font-extrabold text-[#0056B3] mb-4">Department Info</h3>
                         <div class="space-y-4">
                             <div class="flex items-center gap-3">
-                                <i class="fas fa-university text-[#002a52] w-5"></i>
+                                <i class="fas fa-university text-[#0056B3] w-5"></i>
                                 <div>
                                     <p class="text-xs text-gray-500 uppercase tracking-wide">Department</p>
                                     <p class="font-semibold text-gray-800">{{ $department->name }}</p>
@@ -106,7 +113,7 @@
                             </div>
                             @if($department->tagline)
                                 <div class="flex items-center gap-3">
-                                    <i class="fas fa-tag text-[#002a52] w-5"></i>
+                                    <i class="fas fa-tag text-[#0056B3] w-5"></i>
                                     <div>
                                         <p class="text-xs text-gray-500 uppercase tracking-wide">Tagline</p>
                                         <p class="font-semibold text-gray-800">{{ $department->tagline }}</p>
@@ -126,7 +133,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-6">
                 <span class="text-[#F5B800] text-xs font-bold tracking-[0.25em] uppercase">Achievements</span>
-                <h2 class="text-2xl md:text-3xl font-extrabold text-[#002a52] mt-2">Department Achievements</h2>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-[#0056B3] mt-2">Department Achievements</h2>
                 <div class="h-1 w-16 bg-[#F5B800] rounded-full mt-3 mx-auto"></div>
             </div>
 
@@ -136,7 +143,7 @@
                     <div class="bg-gray-50 rounded-2xl shadow-lg overflow-hidden">
                         <div class="h-64 md:h-96 bg-cover bg-center" style="background-image: url('{{ $achievement->image_url }}')"></div>
                         <div class="p-5 md:p-6">
-                            <h3 class="text-xl font-extrabold text-[#002a52] mb-2">{{ $achievement->title }}</h3>
+                            <h3 class="text-xl font-extrabold text-[#0056B3] mb-2">{{ $achievement->title }}</h3>
                             @if($achievement->date)
                                 <p class="text-sm text-gray-500 mb-3">{{ $achievement->date->format('F d, Y') }}</p>
                             @endif
@@ -149,10 +156,10 @@
                 @endforeach
 
                 <!-- Navigation Arrows -->
-                <button @click="currentSlide = (currentSlide - 1 + totalSlides) % totalSlides" class="absolute left-5 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-[#002a52] w-12 h-12 rounded-full shadow-lg transition-all duration-300 hover:scale-110 z-10">
+                <button @click="currentSlide = (currentSlide - 1 + totalSlides) % totalSlides" class="absolute left-5 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-[#0056B3] w-12 h-12 rounded-full shadow-lg transition-all duration-300 hover:scale-110 z-10">
                     <i class="fas fa-chevron-left"></i>
                 </button>
-                <button @click="currentSlide = (currentSlide + 1) % totalSlides" class="absolute right-5 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-[#002a52] w-12 h-12 rounded-full shadow-lg transition-all duration-300 hover:scale-110 z-10">
+                <button @click="currentSlide = (currentSlide + 1) % totalSlides" class="absolute right-5 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-[#0056B3] w-12 h-12 rounded-full shadow-lg transition-all duration-300 hover:scale-110 z-10">
                     <i class="fas fa-chevron-right"></i>
                 </button>
             </div>
@@ -166,7 +173,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-6">
                 <span class="text-[#F5B800] text-xs font-bold tracking-[0.25em] uppercase">Posters & Announcements</span>
-                <h2 class="text-2xl md:text-3xl font-extrabold text-[#002a52] mt-2">Department Posters</h2>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-[#0056B3] mt-2">Department Posters</h2>
                 <div class="h-1 w-16 bg-[#F5B800] rounded-full mt-3 mx-auto"></div>
             </div>
 

@@ -1,12 +1,10 @@
 <!-- BCC Chatbot Widget -->
-<div id="bcc-chat" class="fixed bottom-4 left-4 right-4 md:left-auto md:bottom-5 md:right-5 z-20 font-sans">
+<div id="bcc-chat" class="fixed bottom-4 left-4 right-4 md:left-auto md:bottom-5 md:right-5 z-[9999] font-sans">
     <!-- Chat panel -->
-    <div id="bcc-chat-panel" class="hidden absolute bottom-16 left-0 right-0 md:left-auto md:bottom-24 md:right-0 md:w-[92vw] md:max-w-sm bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col">
+    <div id="bcc-chat-panel" class="hidden absolute bottom-20 left-0 right-0 md:left-auto md:bottom-24 md:right-0 md:w-[92vw] md:max-w-sm bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col" style="height: 480px; max-height: 70vh;">
         <!-- Header -->
         <div class="bg-[#002a52] px-4 py-3.5 flex items-center gap-3 flex-shrink-0">
-            <span class="w-10 h-10 rounded-full bg-[#F5B800] text-[#002a52] flex items-center justify-center flex-shrink-0">
-                <i class="fas fa-robot text-lg"></i>
-            </span>
+            <img src="/storage/bcc_logo.png" alt="BCC Logo" class="w-10 h-10 object-contain flex-shrink-0">
             <div class="min-w-0">
                 <p class="text-white font-bold text-sm leading-tight">BCC Infobot</p>
                 <p class="text-blue-200 text-[11px] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span>Campus AI Technology</p>
@@ -25,8 +23,8 @@
         <!-- Input -->
         <form id="bcc-chat-form" class="px-3 pb-3 pt-1 flex gap-2 flex-shrink-0 border-t border-gray-100 bg-white">
             <input type="text" id="bcc-chat-input" autocomplete="off" placeholder="Ask about admissions, fees, programs..."
-                class="min-w-0 flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm text-[#002a52] focus:outline-none focus:border-[#002a52] focus:ring-1 focus:ring-[#002a52]">
-            <button type="submit" class="w-9 h-9 rounded-full bg-[#002a52] hover:bg-[#002a52] text-white flex items-center justify-center transition flex-shrink-0" aria-label="Send">
+                class="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm text-[#002a52] focus:outline-none focus:border-[#002a52] focus:ring-1 focus:ring-[#002a52]">
+            <button type="submit" class="w-9 h-9 rounded-full bg-[#002a52] hover:bg-[#001f42] text-white flex items-center justify-center transition flex-shrink-0" aria-label="Send">
                 <i class="fas fa-paper-plane text-sm"></i>
             </button>
         </form>
@@ -44,16 +42,16 @@
     </style>
     <div class="relative flex md:inline-flex">
         <!-- Desktop callout bubble -->
-        <div id="bcc-chat-callout" class="hidden md:block opacity-0 scale-95 pointer-events-none absolute right-[72px] bottom-7 w-48 bg-[#0056B3] text-white rounded-2xl px-5 py-4 shadow-[0_14px_34px_rgba(0,42,82,0.45)] cursor-pointer select-none transition-all duration-300 hover:-translate-y-0.5">
+        <div id="bcc-chat-callout" class="hidden md:block opacity-0 scale-95 pointer-events-none absolute right-[72px] bottom-7 w-48 bg-[#002a52] text-white rounded-2xl px-5 py-4 shadow-[0_14px_34px_rgba(0,42,82,0.45)] cursor-pointer select-none transition-all duration-300 hover:-translate-y-0.5">
             <p class="text-2xl font-extrabold leading-[1.1] tracking-tight">Got an<br>Inquiry?</p>
             <p class="text-xs font-bold underline underline-offset-2 mt-1.5 text-white/95">click the chatbot icon</p>
-            <span class="absolute -right-1.5 bottom-5 w-3.5 h-3.5 bg-[#0056B3] rotate-45"></span>
+            <span class="absolute -right-1.5 bottom-5 w-3.5 h-3.5 bg-[#002a52] rotate-45"></span>
         </div>
 
         <span class="bcc-chat-pulse-ring absolute inset-0 rounded-full bg-[#60a5fa] pointer-events-none"></span>
-        <button id="bcc-chat-toggle" class="w-full h-12 md:w-14 md:h-14 rounded-full bg-[#0056B3] text-[#F5B800] shadow-[0_12px_28px_rgba(0,42,82,0.5)] flex items-center justify-center transition-transform hover:scale-105 relative" aria-label="Open chat">
+        <button id="bcc-chat-toggle" class="w-full h-12 md:w-14 md:h-14 rounded-full bg-[#002a52] text-[#F5B800] shadow-[0_12px_28px_rgba(0,42,82,0.5)] flex items-center justify-center transition-transform hover:scale-105 relative" aria-label="Open chat">
             <span id="bcc-chat-icon-open" class="inline-flex items-center gap-2.5 relative z-10">
-                <i class="fas fa-comment text-lg md:hidden text-white"></i>
+                <i class="fas fa-comments text-lg md:hidden text-white"></i>
                 <i class="fas fa-comments hidden md:inline text-2xl text-[#F5B800]"></i>
                 <span class="md:hidden text-white font-bold text-base tracking-wide">Got an Inquiry?</span>
             </span>
@@ -152,34 +150,15 @@
             });
     }
 
-    function showCallout() {
-        if (!callout || !panel.classList.contains('hidden')) return;
-        callout.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
-        callout.classList.add('opacity-100', 'scale-100');
-    }
-    function hideCallout() {
-        if (!callout) return;
-        callout.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
-        callout.classList.remove('opacity-100', 'scale-100');
-    }
-
-    var calloutHideTimer = null;
-    function scheduleCalloutCycle() {
-        showCallout();
-        clearTimeout(calloutHideTimer);
-        calloutHideTimer = setTimeout(hideCallout, 8000);
-    }
-
-    setTimeout(function () {
-        scheduleCalloutCycle();
-        setInterval(scheduleCalloutCycle, 20000);
-    }, 3000);
-
     function openChat() {
         panel.classList.remove('hidden');
         iconOpen.classList.add('hidden');
         iconClose.classList.remove('hidden');
-        hideCallout();
+        if (callout) {
+            callout.style.opacity = '0';
+            callout.style.transform = 'scale(0.95)';
+            callout.style.pointerEvents = 'none';
+        }
         greet();
         setTimeout(function () { input.focus(); }, 100);
     }
@@ -196,5 +175,14 @@
     closeBtn.addEventListener('click', closeChat);
     form.addEventListener('submit', function (e) { e.preventDefault(); send(); });
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+
+    // Show callout after a short delay on desktop
+    setTimeout(function () {
+        if (callout && panel.classList.contains('hidden')) {
+            callout.style.opacity = '1';
+            callout.style.transform = 'scale(1)';
+            callout.style.pointerEvents = 'auto';
+        }
+    }, 2500);
 })();
 </script>

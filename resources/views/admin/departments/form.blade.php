@@ -7,17 +7,27 @@
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    <style>*.bcc-no-focus, *:focus, *:focus-visible { outline: none !important; } * { -webkit-tap-highlight-color: transparent; }</style>
+<style>
+    html {
+        overscroll-behavior: none;
+        overscroll-behavior-y: none;
+    }
+    html, body {
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+</style>
 </head>
 <body class="bg-gray-100">
-<div class="bcc-admin-shell flex h-screen">
+<div class="flex h-screen">
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
     @include('partials.dashboard-topbar')
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="bg-white rounded-lg shadow p-5">
-            <h1 class="text-2xl font-bold text-[#002a52] mb-6">{{ $department->exists ? 'Edit Department' : 'Add Department' }}</h1>
+            <h1 class="text-2xl font-bold text-[#0056b3] mb-6">{{ $department->exists ? 'Edit Department' : 'Add Department' }}</h1>
 
             @if($errors->any())
                 <div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
@@ -35,35 +45,35 @@
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Department Name</label>
-                    <input type="text" name="name" value="{{ old('name', $department->name) }}" required placeholder="e.g. Information System" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
+                    <input type="text" name="name" value="{{ old('name', $department->name) }}" required placeholder="e.g. Information System" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Tagline</label>
-                    <input type="text" name="tagline" value="{{ old('tagline', $department->tagline) }}" placeholder="e.g. Shaping the Future of Technology" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
+                    <input type="text" name="tagline" value="{{ old('tagline', $department->tagline) }}" placeholder="e.g. Shaping the Future of Technology" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Description</label>
-                    <textarea name="description" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">{{ old('description', $department->description) }}</textarea>
+                    <textarea name="description" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">{{ old('description', $department->description) }}</textarea>
                     <p class="text-xs text-gray-500 mt-1">Full department description.</p>
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Curriculum Highlights</label>
-                    <textarea name="curriculum" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">{{ old('curriculum', $department->curriculum) }}</textarea>
+                    <textarea name="curriculum" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">{{ old('curriculum', $department->curriculum) }}</textarea>
                     <p class="text-xs text-gray-500 mt-1">Key courses and curriculum highlights.</p>
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Career Opportunities</label>
-                    <textarea name="career_opportunities" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">{{ old('career_opportunities', $department->career_opportunities) }}</textarea>
+                    <textarea name="career_opportunities" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">{{ old('career_opportunities', $department->career_opportunities) }}</textarea>
                     <p class="text-xs text-gray-500 mt-1">Potential career paths for graduates.</p>
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Department Image</label>
-                    <input type="file" name="image" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
+                    <input type="file" name="image" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                     @if($department->image_url)
                         <div class="mt-2">
                             <p class="text-xs text-gray-500 mb-1">Current image:</p>
@@ -74,19 +84,19 @@
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Sort Order</label>
-                    <input type="number" name="sort_order" value="{{ old('sort_order', $department->sort_order ?? 0) }}" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
+                    <input type="number" name="sort_order" value="{{ old('sort_order', $department->sort_order ?? 0) }}" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                     <p class="text-xs text-gray-500 mt-1">Lower numbers appear first.</p>
                 </div>
 
                 <div class="mb-6">
                     <label class="flex items-center">
-                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $department->exists ? $department->is_active : true) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#002a52] rounded">
+                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $department->exists ? $department->is_active : true) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
                         <span class="ml-2 text-gray-700">Active (show on website)</span>
                     </label>
                 </div>
 
                 <div class="flex gap-3">
-                    <button type="submit" class="flex-1 bg-[#002a52] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
+                    <button type="submit" class="flex-1 bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
                         <i class="fas fa-save mr-2"></i> {{ $department->exists ? 'Update Department' : 'Add Department' }}
                     </button>
                     <a href="{{ route('admin.departments.index') }}" class="px-5 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-md transition">Cancel</a>
@@ -96,7 +106,7 @@
             @if($department->exists)
             <!-- Posters Management -->
             <div class="mt-6 border-t pt-6">
-                <h3 class="text-lg font-bold text-[#002a52] mb-4">Department Posters</h3>
+                <h3 class="text-lg font-bold text-[#0056b3] mb-4">Department Posters</h3>
                 <p class="text-sm text-gray-600 mb-4">Upload posters and announcements for this department.</p>
 
                 <!-- Existing Posters -->
@@ -127,7 +137,7 @@
                             </div>
                         </div>
                         <div class="flex flex-col gap-2">
-                            <a href="{{ route('admin.departments.edit', $department) }}#poster-{{ $poster->id }}" class="text-[#002a52] hover:text-[#004494] text-sm font-semibold">Edit</a>
+                            <a href="{{ route('admin.departments.edit', $department) }}#poster-{{ $poster->id }}" class="text-[#0056b3] hover:text-[#004494] text-sm font-semibold">Edit</a>
                             <form method="POST" action="{{ route('admin.departments.posters.destroy', [$department, $poster]) }}" onsubmit="return confirm('Delete this poster?')">
                                 @csrf
                                 @method('DELETE')
@@ -147,32 +157,32 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-600 mb-1">Title</label>
-                                <input type="text" name="title" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">
+                                <input type="text" name="title" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-gray-600 mb-1">Date</label>
-                                <input type="date" name="date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">
+                                <input type="date" name="date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1">Image</label>
-                            <input type="file" name="image" required accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">
+                            <input type="file" name="image" required accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1">Description</label>
-                            <textarea name="description" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm"></textarea>
+                            <textarea name="description" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm"></textarea>
                         </div>
                         <div class="flex items-center gap-4">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-600 mb-1">Sort Order</label>
-                                <input type="number" name="sort_order" value="0" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm w-24">
+                                <input type="number" name="sort_order" value="0" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm w-24">
                             </div>
                             <div class="flex items-center mt-5">
-                                <input type="checkbox" name="is_active" value="1" checked class="form-checkbox h-4 w-4 text-[#002a52] rounded">
+                                <input type="checkbox" name="is_active" value="1" checked class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
                                 <span class="ml-2 text-sm text-gray-700">Active</span>
                             </div>
                         </div>
-                        <button type="submit" class="bg-[#002a52] hover:bg-[#004494] text-white font-bold py-2 px-4 rounded-md transition text-sm">
+                        <button type="submit" class="bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-2 px-4 rounded-md transition text-sm">
                             <i class="fas fa-plus mr-2"></i> Add Poster
                         </button>
                     </form>
@@ -181,7 +191,7 @@
 
             <!-- Achievements Management -->
             <div class="mt-6 border-t pt-6">
-                <h3 class="text-lg font-bold text-[#002a52] mb-4">Department Achievements</h3>
+                <h3 class="text-lg font-bold text-[#0056b3] mb-4">Department Achievements</h3>
                 <p class="text-sm text-gray-600 mb-4">Add photos of achievements, awards, and highlights for this department.</p>
 
                 <!-- Existing Achievements -->
@@ -212,7 +222,7 @@
                             </div>
                         </div>
                         <div class="flex flex-col gap-2">
-                            <a href="{{ route('admin.departments.edit', $department) }}#achievement-{{ $achievement->id }}" class="text-[#002a52] hover:text-[#004494] text-sm font-semibold">Edit</a>
+                            <a href="{{ route('admin.departments.edit', $department) }}#achievement-{{ $achievement->id }}" class="text-[#0056b3] hover:text-[#004494] text-sm font-semibold">Edit</a>
                             <form method="POST" action="{{ route('admin.departments.achievements.destroy', [$department, $achievement]) }}" onsubmit="return confirm('Delete this achievement?')">
                                 @csrf
                                 @method('DELETE')
@@ -232,32 +242,32 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-600 mb-1">Title</label>
-                                <input type="text" name="title" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">
+                                <input type="text" name="title" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-gray-600 mb-1">Date</label>
-                                <input type="date" name="date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">
+                                <input type="date" name="date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1">Image</label>
-                            <input type="file" name="image" required accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">
+                            <input type="file" name="image" required accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1">Description</label>
-                            <textarea name="description" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm"></textarea>
+                            <textarea name="description" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm"></textarea>
                         </div>
                         <div class="flex items-center gap-4">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-600 mb-1">Sort Order</label>
-                                <input type="number" name="sort_order" value="0" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm w-24">
+                                <input type="number" name="sort_order" value="0" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm w-24">
                             </div>
                             <div class="flex items-center mt-5">
-                                <input type="checkbox" name="is_active" value="1" checked class="form-checkbox h-4 w-4 text-[#002a52] rounded">
+                                <input type="checkbox" name="is_active" value="1" checked class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
                                 <span class="ml-2 text-sm text-gray-700">Active</span>
                             </div>
                         </div>
-                        <button type="submit" class="bg-[#002a52] hover:bg-[#004494] text-white font-bold py-2 px-4 rounded-md transition text-sm">
+                        <button type="submit" class="bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-2 px-4 rounded-md transition text-sm">
                             <i class="fas fa-plus mr-2"></i> Add Achievement
                         </button>
                     </form>

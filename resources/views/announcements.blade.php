@@ -4,12 +4,17 @@
 
 @section('content')
     <!-- Page Banner -->
-    <section class="relative bg-[#002a52] text-white overflow-hidden">
+    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5 relative">
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-1">Stay Updated</span>
-            <h1 class="text-2xl md:text-3xl font-extrabold leading-tight">College News &amp; Announcements</h1>
-            <p class="text-blue-100 text-sm mt-1 max-w-2xl">All official announcements and updates from {{ $collegeConfig['name'] ?? 'Bago City College' }}.</p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
+            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
+                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
+                <i class="fas fa-chevron-right text-[9px]"></i>
+                <span class="text-[#F5B800] font-semibold">News &amp; Announcements</span>
+            </nav>
+            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Stay Updated</span>
+            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">College News &amp; Announcements</h1>
+            <p class="text-blue-100 mt-2 max-w-2xl">All official announcements and updates from {{ $collegeConfig['name'] ?? 'Bago City College' }}.</p>
         </div>
         <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
     </section>
@@ -36,7 +41,7 @@
                                 <span class="text-xs font-semibold text-gray-500 uppercase tracking-wide">{{ $announcement->published_date->format('d M Y') }}</span>
                             </div>
                             @if($announcement->start_date || $announcement->end_date)
-                            <div class="flex items-center gap-2 mb-3 text-[11px] font-semibold text-[#002a52] bg-blue-50 border border-blue-100 rounded-lg px-3 py-1.5 w-fit">
+                            <div class="flex items-center gap-2 mb-3 text-[11px] font-semibold text-[#0056B3] bg-blue-50 border border-blue-100 rounded-lg px-3 py-1.5 w-fit">
                                 <i class="far fa-clock"></i>
                                 @if($announcement->start_date && $announcement->end_date)
                                     {{ $announcement->start_date->format('d M Y') }} – {{ $announcement->end_date->format('d M Y') }}
@@ -47,8 +52,8 @@
                                 @endif
                             </div>
                             @endif
-                            <h3 class="text-base font-bold text-[#002a52] mb-2 leading-snug group-hover:text-[#002a52] transition-colors duration-300">{{ $announcement->title }}</h3>
-                            <span class="inline-block text-[11px] font-bold text-[#002a52] bg-blue-50 border border-blue-100 px-3 py-1 rounded-full mb-4">{{ $announcement->publishing_department }}</span>
+                            <h3 class="text-base font-bold text-[#0056B3] mb-2 leading-snug group-hover:text-[#0056B3] transition-colors duration-300">{{ $announcement->title }}</h3>
+                            <span class="inline-block text-[11px] font-bold text-[#0056B3] bg-blue-50 border border-blue-100 px-3 py-1 rounded-full mb-4">{{ $announcement->publishing_department }}</span>
                             <p class="text-[13px] text-gray-500 leading-relaxed mb-4 line-clamp-3">{{ $announcement->content }}</p>
                             <span class="inline-flex items-center gap-2 text-[#F5B800] text-sm font-bold">
                                 <i class="fas fa-arrow-right text-xs"></i> Posted {{ $announcement->published_date->format('d F Y') }}

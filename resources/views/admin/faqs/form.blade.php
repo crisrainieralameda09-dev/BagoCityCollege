@@ -7,17 +7,27 @@
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    <style>*.bcc-no-focus, *:focus, *:focus-visible { outline: none !important; } * { -webkit-tap-highlight-color: transparent; }</style>
+<style>
+    html {
+        overscroll-behavior: none;
+        overscroll-behavior-y: none;
+    }
+    html, body {
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+</style>
 </head>
 <body class="bg-gray-100">
-<div class="bcc-admin-shell flex h-screen">
+<div class="flex h-screen">
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
     @include('partials.dashboard-topbar')
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="bg-white rounded-lg shadow p-5">
-            <h1 class="text-2xl font-bold text-[#002a52] mb-6">{{ $faq->exists ? 'Edit FAQ' : 'Add FAQ' }}</h1>
+            <h1 class="text-2xl font-bold text-[#0056b3] mb-6">{{ $faq->exists ? 'Edit FAQ' : 'Add FAQ' }}</h1>
 
             @if($errors->any())
                 <div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
@@ -35,49 +45,49 @@
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Question</label>
-                    <input type="text" name="question" value="{{ old('question', $faq->question) }}" required placeholder="e.g. How do I enroll?" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
+                    <input type="text" name="question" value="{{ old('question', $faq->question) }}" required placeholder="e.g. How do I enroll?" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                     <p class="text-xs text-gray-500 mt-1">The question visitors might ask the chatbot.</p>
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Answer</label>
-                    <textarea name="answer" rows="5" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">{{ old('answer', $faq->answer) }}</textarea>
+                    <textarea name="answer" rows="5" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">{{ old('answer', $faq->answer) }}</textarea>
                     <p class="text-xs text-gray-500 mt-1">The chatbot's reply shown to visitors.</p>
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Keywords</label>
-                    <input type="text" name="keywords" value="{{ old('keywords', $faq->keywords) }}" placeholder="e.g. enroll, admission, apply" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
+                    <input type="text" name="keywords" value="{{ old('keywords', $faq->keywords) }}" placeholder="e.g. enroll, admission, apply" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                     <p class="text-xs text-gray-500 mt-1">Comma-separated words that trigger this answer. More keywords = better matching.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">Link URL (routing)</label>
-                        <input type="text" name="url" value="{{ old('url', $faq->url) }}" placeholder="/scholarship-programs or https://..." class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
+                        <input type="text" name="url" value="{{ old('url', $faq->url) }}" placeholder="/scholarship-programs or https://..." class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                     </div>
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">Link Label</label>
-                        <input type="text" name="link_label" value="{{ old('link_label', $faq->link_label) }}" placeholder="e.g. View Scholarships" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
+                        <input type="text" name="link_label" value="{{ old('link_label', $faq->link_label) }}" placeholder="e.g. View Scholarships" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                     </div>
                 </div>
                 <p class="text-xs text-gray-500 mb-4 -mt-2">The chatbot shows a button that routes visitors to this page.</p>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Sort Order</label>
-                    <input type="number" name="sort_order" value="{{ old('sort_order', $faq->sort_order ?? 0) }}" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
+                    <input type="number" name="sort_order" value="{{ old('sort_order', $faq->sort_order ?? 0) }}" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                     <p class="text-xs text-gray-500 mt-1">Lower numbers appear first.</p>
                 </div>
 
                 <div class="mb-6">
                     <label class="flex items-center">
-                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $faq->exists ? $faq->is_active : true) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#002a52] rounded">
+                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $faq->exists ? $faq->is_active : true) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
                         <span class="ml-2 text-gray-700">Active (chatbot can use this FAQ)</span>
                     </label>
                 </div>
 
                 <div class="flex gap-3">
-                    <button type="submit" class="flex-1 bg-[#002a52] hover:bg-[#002a52] text-white font-bold py-3 px-4 rounded-md transition">
+                    <button type="submit" class="flex-1 bg-[#0056b3] hover:bg-[#002a52] text-white font-bold py-3 px-4 rounded-md transition">
                         <i class="fas fa-save mr-2"></i> {{ $faq->exists ? 'Update FAQ' : 'Add FAQ' }}
                     </button>
                     <a href="{{ route('admin.faqs.index') }}" class="px-5 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-md transition">Cancel</a>

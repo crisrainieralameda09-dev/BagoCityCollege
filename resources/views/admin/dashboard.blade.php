@@ -7,17 +7,27 @@
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+<style>*.bcc-no-focus, *:focus, *:focus-visible { outline: none !important; } * { -webkit-tap-highlight-color: transparent; }</style>
+<style>
+    html {
+        overscroll-behavior: none;
+        overscroll-behavior-y: none;
+    }
+    html, body {
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+</style>
 </head>
 <body class="bg-gray-100">
-<div class="bcc-admin-shell flex h-screen">
+<div class="flex h-screen">
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
     @include('partials.dashboard-topbar', ['title' => ($isSuperAdmin ?? false) ? 'Super Admin Dashboard' : 'Admin Dashboard'])
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <h1 class="text-3xl font-bold text-[#002a52] mb-6">
+        <h1 class="text-3xl font-bold text-[#0056b3] mb-6">
             {{ $isSuperAdmin ? 'Super Admin' : 'Admin' }} Dashboard
         </h1>
 
@@ -27,7 +37,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-gray-500 text-sm">Total Announcements</p>
-                        <p class="text-2xl font-bold text-[#002a52]">{{ $stats['total_announcements'] }}</p>
+                        <p class="text-2xl font-bold text-[#0056b3]">{{ $stats['total_announcements'] }}</p>
                     </div>
                     <i class="fas fa-newspaper text-[#D4AF37] text-2xl"></i>
                 </div>
@@ -36,7 +46,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-gray-500 text-sm">Active Announcements</p>
-                        <p class="text-2xl font-bold text-[#002a52]">{{ $stats['active_announcements'] }}</p>
+                        <p class="text-2xl font-bold text-[#0056b3]">{{ $stats['active_announcements'] }}</p>
                     </div>
                     <i class="fas fa-check-circle text-[#D4AF37] text-2xl"></i>
                 </div>
@@ -46,7 +56,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-gray-500 text-sm">Total Slides</p>
-                        <p class="text-2xl font-bold text-[#002a52]">{{ $stats['total_slides'] }}</p>
+                        <p class="text-2xl font-bold text-[#0056b3]">{{ $stats['total_slides'] }}</p>
                     </div>
                     <i class="fas fa-images text-[#D4AF37] text-2xl"></i>
                 </div>
@@ -55,7 +65,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-gray-500 text-sm">Active Slides</p>
-                        <p class="text-2xl font-bold text-[#002a52]">{{ $stats['active_slides'] }}</p>
+                        <p class="text-2xl font-bold text-[#0056b3]">{{ $stats['active_slides'] }}</p>
                     </div>
                     <i class="fas fa-check-circle text-[#D4AF37] text-2xl"></i>
                 </div>
@@ -65,7 +75,7 @@
 
         <!-- Recent Announcements -->
         <div class="bg-white rounded-lg shadow p-5">
-            <h2 class="text-xl font-bold text-[#002a52] mb-4">Recent Announcements</h2>
+            <h2 class="text-xl font-bold text-[#0056b3] mb-4">Recent Announcements</h2>
             @if($recentAnnouncements->count() > 0)
             <div class="space-y-4">
                 @foreach($recentAnnouncements as $announcement)
@@ -74,7 +84,7 @@
                         <h3 class="font-semibold text-gray-800">{{ $announcement->title }}</h3>
                         <p class="text-sm text-gray-500">{{ $announcement->publishing_department }} - {{ $announcement->published_date->format('d M Y') }}</p>
                     </div>
-                    <a href="{{ route('admin.announcements.edit', $announcement) }}" class="text-[#002a52] hover:text-[#007bff]">
+                    <a href="{{ route('admin.announcements.edit', $announcement) }}" class="text-[#0056b3] hover:text-[#007bff]">
                         <i class="fas fa-edit"></i>
                     </a>
                 </div>
@@ -88,7 +98,7 @@
         @if($isSuperAdmin)
         <!-- Active Hero Slides -->
         <div class="bg-white rounded-lg shadow p-5 mt-6">
-            <h2 class="text-xl font-bold text-[#002a52] mb-4">Active Hero Slides</h2>
+            <h2 class="text-xl font-bold text-[#0056b3] mb-4">Active Hero Slides</h2>
             @if($heroSlides->count() > 0)
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 @foreach($heroSlides as $slide)

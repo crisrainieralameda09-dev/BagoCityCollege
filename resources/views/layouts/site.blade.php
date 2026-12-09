@@ -436,7 +436,6 @@
             padding-left: 20px;
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
     <style>
         *.bcc-no-focus,
         *:focus,

@@ -9,6 +9,8 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        *:focus, *:focus-visible { outline: none !important; }
+        * { -webkit-tap-highlight-color: transparent; }
 
         .login-left {
             background:
@@ -57,7 +59,7 @@
         }
 
         .sign-in-btn {
-            background: linear-gradient(135deg, #002a52 0%, #002a52 100%);
+            background: linear-gradient(135deg, #002a52 0%, #0056B3 100%);
             box-shadow: 0 4px 14px rgba(0, 73, 144, 0.35), inset 0 1px 0 rgba(255,255,255,0.15);
             transition: transform 0.15s, box-shadow 0.2s;
         }
@@ -80,7 +82,6 @@
         }
         .back-link:hover { color: #F5B800; }
     </style>
-    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 </head>
 <body class="bg-[#002a52] min-h-screen">
     <div class="min-h-screen flex flex-col lg:flex-row">

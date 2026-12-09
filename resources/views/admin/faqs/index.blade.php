@@ -7,10 +7,20 @@
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    <style>*.bcc-no-focus, *:focus, *:focus-visible { outline: none !important; } * { -webkit-tap-highlight-color: transparent; }</style>
+<style>
+    html {
+        overscroll-behavior: none;
+        overscroll-behavior-y: none;
+    }
+    html, body {
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+</style>
 </head>
 <body class="bg-gray-100">
-<div class="bcc-admin-shell flex h-screen">
+<div class="flex h-screen">
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
@@ -18,7 +28,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h1 class="text-2xl font-bold text-[#002a52]">Chatbot FAQs</h1>
+                <h1 class="text-2xl font-bold text-[#0056b3]">Chatbot FAQs</h1>
                 <p class="text-sm text-gray-500 mt-1">{{ $faqs->count() }} question{{ $faqs->count() === 1 ? '' : 's' }} the website chatbot can answer</p>
             </div>
             <a href="{{ route('admin.faqs.create') }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-5 py-2.5 rounded-full text-sm font-bold transition">
@@ -31,13 +41,13 @@
         @endif
 
         <div class="bg-blue-50 border border-blue-100 rounded-lg px-4 py-3 mb-4 text-sm text-[#002a52]">
-            <i class="fas fa-info-circle text-[#002a52] mr-1.5"></i>
+            <i class="fas fa-info-circle text-[#0056b3] mr-1.5"></i>
             The chatbot matches visitor questions against the <strong>Keywords</strong> field (comma-separated). Add a <strong>Link URL</strong> so answers can route visitors to the right page.
         </div>
 
-        <div class="bg-white rounded-lg shadow overflow-x-auto" tabindex="0">
+        <div class="bg-white rounded-lg shadow overflow-hidden">
             <table class="w-full text-sm">
-                <thead class="bg-[#002a52] text-white">
+                <thead class="bg-[#0056b3] text-white">
                     <tr>
                         <th class="px-4 py-3 text-left font-semibold">Question</th>
                         <th class="px-4 py-3 text-left font-semibold hidden md:table-cell">Keywords</th>
@@ -54,7 +64,7 @@
                             <td class="px-4 py-3 text-gray-500 hidden md:table-cell max-w-xs truncate text-xs">{{ $faq->keywords }}</td>
                             <td class="px-4 py-3 text-gray-500 hidden lg:table-cell text-xs">
                                 @if($faq->url)
-                                    <span class="text-[#002a52]">{{ $faq->link_label ?: $faq->url }}</span>
+                                    <span class="text-[#0056b3]">{{ $faq->link_label ?: $faq->url }}</span>
                                 @else
                                     <span class="text-gray-400">—</span>
                                 @endif
@@ -69,7 +79,7 @@
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <div class="inline-flex gap-1">
-                                    <a href="{{ route('admin.faqs.edit', $faq) }}" class="w-8 h-8 rounded-full bg-[#002a52]/10 hover:bg-[#002a52] text-[#002a52] hover:text-white inline-flex items-center justify-center transition" title="Edit">
+                                    <a href="{{ route('admin.faqs.edit', $faq) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white inline-flex items-center justify-center transition" title="Edit">
                                         <i class="fas fa-edit text-xs"></i>
                                     </a>
                                     <form method="POST" action="{{ route('admin.faqs.destroy', $faq) }}" onsubmit="return confirm('Delete this FAQ?')" class="inline">
@@ -85,7 +95,7 @@
                     @empty
                         <tr>
                             <td colspan="6" class="px-4 py-10 text-center text-gray-500">
-                                No FAQs yet. <a href="{{ route('admin.faqs.create') }}" class="text-[#002a52] font-semibold hover:underline">Add your first FAQ</a>.
+                                No FAQs yet. <a href="{{ route('admin.faqs.create') }}" class="text-[#0056b3] font-semibold hover:underline">Add your first FAQ</a>.
                             </td>
                         </tr>
                     @endforelse

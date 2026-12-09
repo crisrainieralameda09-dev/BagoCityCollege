@@ -29,20 +29,20 @@
                 class="absolute bottom-16 left-[42%] w-24 h-24 rounded-full border border-white/10 pointer-events-none hidden lg:block">
             </div>
 
-            <div class="relative overflow-hidden">
-                <div class="flex w-full transition-transform duration-700 ease-in-out"
+            <div class="relative overflow-hidden h-auto md:aspect-[1364/529]">
+                <div class="flex w-full md:h-full md:absolute md:inset-0 transition-transform duration-700 ease-in-out"
                     :style="'transform: translateX(-' + (currentSlide * 100) + '%)'">
                     @foreach($heroSlides as $index => $slide)
-                        <div class="grid w-full min-w-full flex-shrink-0 relative md:aspect-[1364/529]" :inert="currentSlide !== {{ $index }}">
+                        <div class="w-full min-w-full md:h-full flex-shrink-0 relative overflow-hidden">
                             <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}"
-                                class="col-start-1 row-start-1 block w-full h-auto self-center md:absolute md:inset-0 md:h-full md:object-contain">
+                                class="block w-full h-auto max-w-full md:absolute md:inset-0 md:h-full md:object-cover md:object-center">
                             <div
-                                class="relative col-start-1 row-start-1 w-full max-w-[1520px] mx-auto {{ $heroSlides->count() > 1 ? 'px-14 md:px-20' : 'px-4 sm:px-6 lg:px-8' }} py-2 sm:py-4 flex items-center">
+                                class="absolute inset-0 w-full h-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-6 md:py-12 flex items-center">
 
                                 <!-- Text content -->
                                 <div class="text-white max-w-2xl">
                                     <h1
-                                        class="text-[clamp(1rem,3.5vw,3.4rem)] font-extrabold leading-[1.1] mb-1 sm:mb-2 md:mb-4 drop-shadow-lg">
+                                        class="text-base sm:text-2xl md:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.1] mb-1 sm:mb-2 md:mb-4 drop-shadow-lg">
                                         {{ $slide->title }}</h1>
                                     @if($slide->subtitle)
                                         <p
@@ -65,9 +65,13 @@
 
                 @if($heroSlides->count() > 1)
                     <button type="button" @click="prev()" aria-label="Previous slide"
-                        class="absolute inset-y-0 left-0 z-20 w-14 md:w-20 bg-transparent focus-visible:-outline-offset-2"></button>
+                        class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-14 md:h-14 text-white hover:text-[#F5B800] drop-shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110">
+                        <i class="fas fa-chevron-left text-lg md:text-3xl"></i>
+                    </button>
                     <button type="button" @click="next()" aria-label="Next slide"
-                        class="absolute inset-y-0 right-0 z-20 w-14 md:w-20 bg-transparent focus-visible:-outline-offset-2"></button>
+                        class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-14 md:h-14 text-white hover:text-[#F5B800] drop-shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110">
+                        <i class="fas fa-chevron-right text-lg md:text-3xl"></i>
+                    </button>
                 @endif
             </div>
         </section>
@@ -141,7 +145,7 @@
     <!-- News & Announcements Section -->
     @if($announcements->count() > 0)
         @php $announcementPages = $announcements->chunk(3); @endphp
-        <section id="bcc-news" class="pt-10 pb-4 sm:pb-6 bg-[#f4f8fd] scroll-mt-24" x-data="{
+        <section id="bcc-news" class="pt-10 pb-20 bg-[#f4f8fd] scroll-mt-24" x-data="{
                 current: 0,
                 total: {{ $announcementPages->count() }},
                 init() {
@@ -151,7 +155,7 @@
                 }
             }">
             <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4 sm:mb-6">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-10">
                     <div class="text-center sm:text-left">
                         <h2 class="text-3xl md:text-4xl font-extrabold text-[#002a52]">College News & Announcements</h2>
                         <div class="h-1 w-16 bg-[#F5B800] rounded-full mt-3 mx-auto sm:mx-0"></div>

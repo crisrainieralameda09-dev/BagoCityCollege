@@ -7,17 +7,27 @@
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    <style>*.bcc-no-focus, *:focus, *:focus-visible { outline: none !important; } * { -webkit-tap-highlight-color: transparent; }</style>
+<style>
+    html {
+        overscroll-behavior: none;
+        overscroll-behavior-y: none;
+    }
+    html, body {
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+</style>
 </head>
 <body class="bg-gray-100">
-<div class="bcc-admin-shell flex h-screen">
+<div class="flex h-screen">
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
     @include('partials.dashboard-topbar')
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="mb-6">
-            <h1 class="text-2xl font-bold text-[#002a52]">Emergency Response</h1>
+            <h1 class="text-2xl font-bold text-[#0056b3]">Emergency Response</h1>
             <p class="text-sm text-gray-500 mt-1">Manage the emergency advisory and emergency unit directory shown on the website.</p>
         </div>
 
@@ -42,16 +52,16 @@
                 @method('PUT')
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Advisory Title</label>
-                    <input type="text" name="title" value="{{ old('title', $advisory->title) }}" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
+                    <input type="text" name="title" value="{{ old('title', $advisory->title) }}" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Advisory Content</label>
-                    <textarea name="content" rows="8" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">{{ old('content', $advisory->content) }}</textarea>
+                    <textarea name="content" rows="8" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">{{ old('content', $advisory->content) }}</textarea>
                     <p class="text-xs text-gray-500 mt-1">Separate advisories with a blank line. Shown at the top of the Emergency Response page.</p>
                 </div>
                 <div class="mb-4">
                     <label class="flex items-center">
-                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $advisory->is_active) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#002a52] rounded">
+                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $advisory->is_active) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
                         <span class="ml-2 text-gray-700">Active (show on website)</span>
                     </label>
                 </div>
@@ -63,15 +73,15 @@
 
         <!-- Units Directory -->
         <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-bold text-[#002a52]"><i class="fas fa-phone-volume mr-2"></i>Emergency Units &amp; Contacts</h2>
-            <a href="{{ route('admin.emergency.units.create') }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-4 py-2 rounded-full text-sm font-bold transition">
+            <h2 class="text-lg font-bold text-[#0056b3]"><i class="fas fa-phone-volume mr-2"></i>Emergency Units &amp; Contacts</h2>
+            <a href="{{ route('admin.emergency.units.create') }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-4 py-2 rounded-full text-sm font-bold transition">
                 <i class="fas fa-plus"></i> Add Unit
             </a>
         </div>
 
-        <div class="bg-white rounded-lg shadow overflow-x-auto" tabindex="0">
+        <div class="bg-white rounded-lg shadow overflow-hidden">
             <table class="w-full text-sm">
-                <thead class="bg-[#002a52] text-white">
+                <thead class="bg-[#0056b3] text-white">
                     <tr>
                         <th class="px-4 py-3 text-left font-semibold">Unit</th>
                         <th class="px-4 py-3 text-left font-semibold">Landline</th>
@@ -86,7 +96,7 @@
                         <tr class="{{ $unit->is_active ? '' : 'opacity-60' }}">
                             <td class="px-4 py-3 font-bold text-gray-800">{{ $unit->name }}</td>
                             <td class="px-4 py-3 text-gray-600">
-                                @if($unit->landline)<div class="flex items-center gap-1.5"><i class="fas fa-phone text-[#002a52] text-xs"></i>{{ $unit->landline }}</div>@endif
+                                @if($unit->landline)<div class="flex items-center gap-1.5"><i class="fas fa-phone text-[#0056b3] text-xs"></i>{{ $unit->landline }}</div>@endif
                                 @if($unit->mobile)<div class="flex items-center gap-1.5 text-xs text-gray-400"><i class="fas fa-mobile-alt text-xs"></i>{{ $unit->mobile }}</div>@endif
                             </td>
                             <td class="px-4 py-3 text-gray-500 hidden md:table-cell">{{ $unit->address }}</td>
@@ -100,7 +110,7 @@
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <div class="inline-flex gap-1">
-                                    <a href="{{ route('admin.emergency.units.edit', $unit) }}" class="w-8 h-8 rounded-full bg-[#002a52]/10 hover:bg-[#002a52] text-[#002a52] hover:text-white inline-flex items-center justify-center transition" title="Edit">
+                                    <a href="{{ route('admin.emergency.units.edit', $unit) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white inline-flex items-center justify-center transition" title="Edit">
                                         <i class="fas fa-edit text-xs"></i>
                                     </a>
                                     <form method="POST" action="{{ route('admin.emergency.units.destroy', $unit) }}" onsubmit="return confirm('Delete {{ $unit->name }}?')" class="inline">

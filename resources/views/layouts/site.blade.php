@@ -24,8 +24,8 @@
 
         /* ===== Header — compact BCC layout ===== */
         .bcc-header-wrap {
-            padding: 0 28px;
-            max-width: 1500px;
+            padding: 0 24px;
+            max-width: 1560px;
             width: 100%;
             margin: 0 auto;
             position: relative;
@@ -63,11 +63,11 @@
 
         /* Row 1 — compact utility bar */
         .bcc-row1 {
-            min-height: 84px;
+            min-height: 88px;
             display: flex;
             align-items: center;
             justify-content: center;
-            column-gap: clamp(28px, 3.5vw, 64px);
+            column-gap: clamp(24px, 3vw, 52px);
         }
 
         .bcc-brand {
@@ -75,8 +75,8 @@
         }
 
         .bcc-brand-logo {
-            height: 56px;
-            width: 56px;
+            height: 58px;
+            width: 58px;
             object-fit: contain;
             border-radius: 50%;
         }
@@ -89,7 +89,7 @@
         }
 
         .bcc-brand-sub {
-            font-size: 16px;
+            font-size: 20px;
             font-weight: 600;
             line-height: 1.2;
             color: #000000;
@@ -99,13 +99,13 @@
             flex: 0 1 auto;
             min-width: 0;
             align-items: center;
-            gap: clamp(8px, 0.9vw, 14px);
+            gap: clamp(10px, 1.1vw, 18px);
         }
 
         .bcc-utility-link {
             flex: 0 0 auto;
             width: auto;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 500;
             color: #222;
             white-space: nowrap;
@@ -116,7 +116,7 @@
             border: none;
             cursor: pointer;
             font-family: inherit;
-            padding: 6px 3px;
+            padding: 6px 4px;
         }
 
         .bcc-utility-link:hover {
@@ -133,12 +133,12 @@
         .bcc-emergency {
             margin-left: 0;
             flex: 0 0 auto;
-            height: 28px;
-            padding: 0 16px;
+            height: 34px;
+            padding: 0 18px;
             border-radius: 9999px;
             background: #F5B800;
             color: #111827;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             white-space: nowrap;
             display: inline-flex;
@@ -268,7 +268,7 @@
 
         /* Row 2 — compact blue navigation bar */
         .bcc-bluebar-shell {
-            max-width: 1300px;
+            max-width: 1400px;
             width: 100%;
             margin: 0 auto;
             position: relative;
@@ -340,7 +340,7 @@
             border: none;
             cursor: pointer;
             color: #fff;
-            font-size: 16px;
+            font-size: 17px;
             padding: 0;
             margin-right: 0;
             transition: all 0.2s ease;
@@ -360,7 +360,7 @@
             align-items: center;
             gap: 4px;
             padding: 6px 4px;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             letter-spacing: 0.4px;
             text-transform: uppercase;

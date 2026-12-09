@@ -92,31 +92,31 @@ input, select, textarea, video, iframe {
 /* Keep the desktop composition proportional between the drawer breakpoint and the design width. */
 @media (min-width: 80rem) {
     :root {
-        --bcc-desktop-unit: clamp(.8rem, .84vw, 1rem);
+        --bcc-desktop-unit: clamp(.9rem, .95vw, 1.05rem);
     }
 
-    .bcc-header-shell .bcc-header-wrap { max-width: calc(93.75 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-header-wrap { max-width: min(100%, 1560px); }
     .bcc-header-shell .bcc-row1 {
-        min-height: calc(5.25 * var(--bcc-desktop-unit));
-        column-gap: calc(4 * var(--bcc-desktop-unit));
+        min-height: calc(5.5 * var(--bcc-desktop-unit));
+        column-gap: calc(2.75 * var(--bcc-desktop-unit));
     }
     .bcc-header-shell .bcc-brand-logo {
-        width: calc(3.5 * var(--bcc-desktop-unit));
-        height: calc(3.5 * var(--bcc-desktop-unit));
+        width: calc(3.625 * var(--bcc-desktop-unit));
+        height: calc(3.625 * var(--bcc-desktop-unit));
     }
-    .bcc-header-shell .bcc-brand-sub { font-size: var(--bcc-desktop-unit); }
-    .bcc-header-shell .bcc-utility-nav { gap: calc(.875 * var(--bcc-desktop-unit)); }
-    .bcc-header-shell .bcc-utility-link { font-size: calc(.9375 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-brand-sub { font-size: calc(1.22 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-utility-nav { gap: calc(1 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-utility-link { font-size: calc(1.02 * var(--bcc-desktop-unit)); }
     .bcc-header-shell .bcc-emergency {
-        height: calc(1.75 * var(--bcc-desktop-unit));
-        padding-inline: var(--bcc-desktop-unit);
-        font-size: calc(.75 * var(--bcc-desktop-unit));
+        height: calc(2.05 * var(--bcc-desktop-unit));
+        padding-inline: calc(1.15 * var(--bcc-desktop-unit));
+        font-size: calc(.85 * var(--bcc-desktop-unit));
     }
-    .bcc-header-shell .bcc-bluebar-shell { max-width: calc(81.25 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-bluebar-shell { max-width: min(calc(100% - 6rem), 1400px); }
     .bcc-header-shell .bcc-bluebar { min-height: calc(3.5 * var(--bcc-desktop-unit)); }
-    .bcc-header-shell .bcc-bluebar-primary { column-gap: calc(3 * var(--bcc-desktop-unit)); }
-    .bcc-header-shell .bcc-nav-link { font-size: calc(.8125 * var(--bcc-desktop-unit)); }
-    .bcc-header-shell .bcc-search-btn { font-size: var(--bcc-desktop-unit); }
+    .bcc-header-shell .bcc-bluebar-primary { column-gap: calc(2.75 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-nav-link { font-size: calc(.9 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-search-btn { font-size: calc(1.0625 * var(--bcc-desktop-unit)); }
 
     #bcc-news > div {
         max-width: calc(95 * var(--bcc-desktop-unit));

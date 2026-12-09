@@ -145,7 +145,7 @@
     <!-- News & Announcements Section -->
     @if($announcements->count() > 0)
         @php $announcementPages = $announcements->chunk(3); @endphp
-        <section id="bcc-news" class="pt-10 pb-20 bg-[#f4f8fd] scroll-mt-24" x-data="{
+        <section id="bcc-news" class="pt-2 pb-8 bg-[#f4f8fd] scroll-mt-24" x-data="{
                 current: 0,
                 total: {{ $announcementPages->count() }},
                 init() {
@@ -154,11 +154,11 @@
                     }
                 }
             }">
-            <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-10">
+            <div class="bcc-news-header max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4">
                     <div class="text-center sm:text-left">
                         <h2 class="text-3xl md:text-4xl font-extrabold text-[#002a52]">College News & Announcements</h2>
-                        <div class="h-1 w-16 bg-[#F5B800] rounded-full mt-3 mx-auto sm:mx-0"></div>
+                        <div class="h-1 w-16 bg-[#F5B800] rounded-full mt-2 mx-auto sm:mx-0"></div>
                     </div>
                     <a href="{{ route('announcements') }}"
                         class="group hidden sm:inline-flex items-center gap-2 border-2 border-[#002a52] text-[#002a52] hover:bg-[#002a52] hover:text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300">
@@ -166,6 +166,8 @@
                             class="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
                     </a>
                 </div>
+            </div>
+            <div class="bcc-news-cards max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="relative overflow-hidden">
                     <div class="flex transition-transform duration-500 ease-in-out"
                         :style="'transform: translateX(-' + (current * 100) + '%)'">

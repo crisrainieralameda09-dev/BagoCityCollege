@@ -42,14 +42,14 @@
     </style>
     <div class="relative flex md:inline-flex">
         <!-- Desktop callout bubble -->
-        <div id="bcc-chat-callout" class="hidden md:block opacity-0 scale-95 pointer-events-none absolute right-[72px] bottom-7 w-48 bg-[#002a52] text-white rounded-2xl px-5 py-4 shadow-[0_14px_34px_rgba(0,42,82,0.45)] cursor-pointer select-none transition-all duration-300 hover:-translate-y-0.5">
+        <div id="bcc-chat-callout" class="hidden md:block opacity-0 scale-95 pointer-events-none absolute right-[72px] bottom-7 w-48 bg-[#0ea5e9] text-white rounded-2xl px-5 py-4 shadow-[0_14px_34px_rgba(14,165,233,0.4)] cursor-pointer select-none transition-all duration-300 hover:-translate-y-0.5">
             <p class="text-2xl font-extrabold leading-[1.1] tracking-tight">Got an<br>Inquiry?</p>
             <p class="text-xs font-bold underline underline-offset-2 mt-1.5 text-white/95">click the chatbot icon</p>
-            <span class="absolute -right-1.5 bottom-5 w-3.5 h-3.5 bg-[#002a52] rotate-45"></span>
+            <span class="absolute -right-1.5 bottom-5 w-3.5 h-3.5 bg-[#0ea5e9] rotate-45"></span>
         </div>
 
-        <span class="bcc-chat-pulse-ring absolute inset-0 rounded-full bg-[#60a5fa] pointer-events-none"></span>
-        <button id="bcc-chat-toggle" class="w-full h-12 md:w-14 md:h-14 rounded-full bg-[#002a52] text-[#F5B800] shadow-[0_12px_28px_rgba(0,42,82,0.5)] flex items-center justify-center transition-transform hover:scale-105 relative" aria-label="Open chat">
+        <span class="bcc-chat-pulse-ring absolute inset-0 rounded-full bg-[#7dd3fc] pointer-events-none"></span>
+        <button id="bcc-chat-toggle" class="w-full h-12 md:w-14 md:h-14 rounded-full bg-[#0ea5e9] text-[#F5B800] shadow-[0_12px_28px_rgba(14,165,233,0.45)] flex items-center justify-center transition-transform hover:scale-105 relative" aria-label="Open chat">
             <span id="bcc-chat-icon-open" class="inline-flex items-center gap-2.5 relative z-10">
                 <i class="fas fa-comments text-lg md:hidden text-white"></i>
                 <i class="fas fa-comments hidden md:inline text-2xl text-[#F5B800]"></i>

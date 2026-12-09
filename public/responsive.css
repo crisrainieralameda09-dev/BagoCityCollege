@@ -118,9 +118,13 @@ input, select, textarea, video, iframe {
     .bcc-header-shell .bcc-nav-link { font-size: calc(.9 * var(--bcc-desktop-unit)); }
     .bcc-header-shell .bcc-search-btn { font-size: calc(1.0625 * var(--bcc-desktop-unit)); }
 
-    #bcc-news > div {
-        max-width: calc(95 * var(--bcc-desktop-unit));
-        padding-inline: calc(2 * var(--bcc-desktop-unit));
+    #bcc-news > .bcc-news-header {
+        max-width: min(calc(100% - 6rem), 1400px);
+        padding-inline: 0;
+    }
+    #bcc-news > .bcc-news-cards {
+        max-width: min(calc(100% - 2rem), 1600px);
+        padding-inline: 0;
     }
     #bcc-news h2 { font-size: calc(2.25 * var(--bcc-desktop-unit)); line-height: 1.12; }
     #bcc-chat-toggle {

@@ -4,17 +4,12 @@
 
 @section('content')
     <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
+    <section class="relative bg-[#002a52] text-white overflow-hidden">
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">Mission &amp; Vision</span>
-            </nav>
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Our Purpose</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Mission &amp; Vision</h1>
-            <p class="text-blue-100 mt-2 max-w-2xl">{{ $collegeConfig['name'] ?? 'Bago City College' }} · {{ $collegeConfig['contact']['address'] ?? 'Bago City, Negros Occidental' }}</p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5 relative">
+            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-1">Our Purpose</span>
+            <h1 class="text-2xl md:text-3xl font-extrabold leading-tight">Mission &amp; Vision</h1>
+            <p class="text-blue-100 text-sm mt-1 max-w-2xl">{{ $collegeConfig['name'] ?? 'Bago City College' }} · {{ $collegeConfig['contact']['address'] ?? 'Bago City, Negros Occidental' }}</p>
         </div>
         <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
     </section>

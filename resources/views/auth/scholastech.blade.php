@@ -15,7 +15,7 @@
             background:
                 radial-gradient(ellipse at 20% 15%, {{ $isStudent ? 'rgba(46,125,50,0.35)' : 'rgba(253,185,19,0.18)' }} 0%, transparent 45%),
                 radial-gradient(ellipse at 85% 85%, {{ $isStudent ? 'rgba(0,86,179,0.45)' : 'rgba(0,59,115,0.5)' }} 0%, transparent 45%),
-                linear-gradient(160deg, {{ $isStudent ? '#123c1e' : '#001f42' }} 0%, {{ $isStudent ? '#1b5e20' : '#0056B3' }} 45%, {{ $isStudent ? '#002a52' : '#002a52' }} 100%);
+                linear-gradient(160deg, {{ $isStudent ? '#123c1e' : '#002a52' }} 0%, {{ $isStudent ? '#1b5e20' : '#002a52' }} 45%, {{ $isStudent ? '#002a52' : '#002a52' }} 100%);
         }
 
         .emblem-ring {
@@ -55,7 +55,7 @@
         }
 
         .sign-in-btn {
-            background: {{ $isStudent ? 'linear-gradient(135deg,#1b5e20 0%,#2E7D32 55%,#0056B3 100%)' : 'linear-gradient(135deg,#F5B800 0%,#F5B800 100%)' }};
+            background: {{ $isStudent ? 'linear-gradient(135deg,#1b5e20 0%,#2E7D32 55%,#002a52 100%)' : 'linear-gradient(135deg,#F5B800 0%,#F5B800 100%)' }};
             color: {{ $isStudent ? '#ffffff' : '#002a52' }};
             box-shadow: 0 4px 14px {{ $isStudent ? 'rgba(27,94,32,0.4)' : 'rgba(253,185,19,0.35)' }}, inset 0 1px 0 rgba(255,255,255,0.2);
             transition: transform 0.15s, box-shadow 0.2s;

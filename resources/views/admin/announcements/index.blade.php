@@ -32,15 +32,15 @@
         @endif
 
         <div class="flex items-center justify-between mb-6">
-            <h1 class="text-2xl font-bold text-[#0056b3]">Announcements</h1>
-            <a href="{{ route('admin.announcements.create') }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-5 py-2.5 rounded-full text-sm font-bold transition">
+            <h1 class="text-2xl font-bold text-[#002a52]">Announcements</h1>
+            <a href="{{ route('admin.announcements.create') }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-5 py-2.5 rounded-full text-sm font-bold transition">
                 <i class="fas fa-plus"></i> Add Announcement
             </a>
         </div>
 
         <div class="bg-white rounded-lg shadow overflow-hidden">
             <table class="w-full">
-                <thead class="bg-[#0056b3] text-white">
+                <thead class="bg-[#002a52] text-white">
                     <tr>
                         <th class="px-5 py-2.5 text-left text-xs font-medium uppercase tracking-wider">Title</th>
                         <th class="px-5 py-2.5 text-left text-xs font-medium uppercase tracking-wider">Department</th>
@@ -70,7 +70,7 @@
                             @endif
                         </td>
                         <td class="px-5 py-3 whitespace-nowrap text-sm font-medium">
-                            <a href="{{ route('admin.announcements.edit', $announcement) }}" class="text-[#0056b3] hover:text-[#007bff] mr-3">
+                            <a href="{{ route('admin.announcements.edit', $announcement) }}" class="text-[#002a52] hover:text-[#007bff] mr-3">
                                 <i class="fas fa-edit"></i>
                             </a>
                             <form method="POST" action="{{ route('admin.announcements.destroy', $announcement) }}" onsubmit="return confirm('Are you sure?')" class="inline">

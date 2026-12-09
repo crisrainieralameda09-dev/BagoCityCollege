@@ -59,7 +59,7 @@
         }
 
         .sign-in-btn {
-            background: linear-gradient(135deg, #002a52 0%, #0056B3 100%);
+            background: linear-gradient(135deg, #002a52 0%, #002a52 100%);
             box-shadow: 0 4px 14px rgba(0, 73, 144, 0.35), inset 0 1px 0 rgba(255,255,255,0.15);
             transition: transform 0.15s, box-shadow 0.2s;
         }

@@ -27,10 +27,10 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h1 class="text-2xl font-bold text-[#0056b3]">Quality Assurance @ BCC</h1>
+                <h1 class="text-2xl font-bold text-[#002a52]">Quality Assurance @ BCC</h1>
                 <p class="text-sm text-gray-500 mt-1">{{ $services->count() }} item{{ $services->count() === 1 ? '' : 's' }} listed on the website</p>
             </div>
-            <a href="{{ route('admin.qa.create') }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-5 py-2.5 rounded-full text-sm font-bold transition">
+            <a href="{{ route('admin.qa.create') }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-5 py-2.5 rounded-full text-sm font-bold transition">
                 <i class="fas fa-plus"></i> Add Item
             </a>
         </div>
@@ -41,7 +41,7 @@
 
         <div class="bg-white rounded-lg shadow overflow-hidden">
             <table class="w-full text-sm">
-                <thead class="bg-[#0056b3] text-white">
+                <thead class="bg-[#002a52] text-white">
                     <tr>
                         <th class="px-4 py-3 text-left font-semibold w-12">#</th>
                         <th class="px-4 py-3 text-left font-semibold">Item</th>
@@ -55,7 +55,7 @@
                     @forelse($services as $service)
                         <tr class="{{ $service->is_active ? '' : 'opacity-60' }}">
                             <td class="px-4 py-3">
-                                <span class="w-8 h-8 rounded-lg bg-[#0056b3]/10 text-[#0056b3] flex items-center justify-center font-bold"><i class="fas {{ $service->icon }}"></i></span>
+                                <span class="w-8 h-8 rounded-lg bg-[#002a52]/10 text-[#002a52] flex items-center justify-center font-bold"><i class="fas {{ $service->icon }}"></i></span>
                             </td>
                             <td class="px-4 py-3 font-bold text-gray-800">{{ $service->name }}</td>
                             <td class="px-4 py-3 text-gray-500 hidden md:table-cell max-w-xs truncate">{{ $service->description }}</td>
@@ -69,7 +69,7 @@
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <div class="inline-flex gap-1">
-                                    <a href="{{ route('admin.qa.edit', $service) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white inline-flex items-center justify-center transition" title="Edit">
+                                    <a href="{{ route('admin.qa.edit', $service) }}" class="w-8 h-8 rounded-full bg-[#002a52]/10 hover:bg-[#002a52] text-[#002a52] hover:text-white inline-flex items-center justify-center transition" title="Edit">
                                         <i class="fas fa-edit text-xs"></i>
                                     </a>
                                     <form method="POST" action="{{ route('admin.qa.destroy', $service) }}" onsubmit="return confirm('Delete {{ $service->name }}?')" class="inline">
@@ -85,7 +85,7 @@
                     @empty
                         <tr>
                             <td colspan="6" class="px-4 py-10 text-center text-gray-500">
-                                No items yet. <a href="{{ route('admin.qa.create') }}" class="text-[#0056b3] font-semibold hover:underline">Add your first item</a>.
+                                No items yet. <a href="{{ route('admin.qa.create') }}" class="text-[#002a52] font-semibold hover:underline">Add your first item</a>.
                             </td>
                         </tr>
                     @endforelse

@@ -28,7 +28,7 @@
 
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h1 class="text-2xl font-bold text-[#0056b3]">Edit: {{ $label }}</h1>
+                <h1 class="text-2xl font-bold text-[#002a52]">Edit: {{ $label }}</h1>
                 <p class="text-sm text-gray-500 mt-1">Changes here update the public <strong>{{ $label }}</strong> page immediately.</p>
             </div>
             <a href="{{ route('admin.navigation.student-modules') }}" class="inline-flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-full text-sm font-bold transition">
@@ -48,7 +48,7 @@
                         <div x-data="{ items: {{ \Illuminate\Support\Js::from($value ?? []) }} }" class="border border-gray-200 rounded-lg p-4">
                             <div class="flex items-center justify-between mb-3">
                                 <label class="text-sm font-bold text-gray-700">{{ $field['label'] }}</label>
-                                <button type="button" @click="items.push({{ \Illuminate\Support\Js::from(collect($field['fields'])->map(fn($f) => [$f['name'] => ''])->all()) }})" class="text-xs font-bold text-[#0056b3] hover:text-[#003B73]">
+                                <button type="button" @click="items.push({{ \Illuminate\Support\Js::from(collect($field['fields'])->map(fn($f) => [$f['name'] => ''])->all()) }})" class="text-xs font-bold text-[#002a52] hover:text-[#002a52]">
                                     <i class="fas fa-plus"></i> Add {{ $field['item_label'] ?? 'Item' }}
                                 </button>
                             </div>
@@ -99,7 +99,7 @@
                     <input type="checkbox" name="is_active" value="1" {{ ($module?->is_active ?? true) ? 'checked' : '' }} class="w-4 h-4">
                     Module page is active
                 </label>
-                <button type="submit" class="bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-6 py-2.5 rounded-full text-sm font-bold transition">
+                <button type="submit" class="bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-6 py-2.5 rounded-full text-sm font-bold transition">
                     <i class="fas fa-save mr-1"></i> Save Changes
                 </button>
             </div>

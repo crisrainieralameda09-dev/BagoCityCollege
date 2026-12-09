@@ -20,7 +20,7 @@
 
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="bg-white rounded-lg shadow p-5">
-            <h1 class="text-2xl font-bold text-[#0056b3] mb-6">{{ $scholarship->exists ? 'Edit Scholarship' : 'Add Scholarship' }}</h1>
+            <h1 class="text-2xl font-bold text-[#002a52] mb-6">{{ $scholarship->exists ? 'Edit Scholarship' : 'Add Scholarship' }}</h1>
 
             @if($errors->any())
                 <div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
@@ -38,42 +38,42 @@
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Program Name</label>
-                    <input type="text" name="name" value="{{ old('name', $scholarship->name) }}" required placeholder="e.g. TES (Tertiary Education Subsidy)" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="text" name="name" value="{{ old('name', $scholarship->name) }}" required placeholder="e.g. TES (Tertiary Education Subsidy)" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Icon (Font Awesome class)</label>
-                    <input type="text" name="icon" value="{{ old('icon', $scholarship->icon ?: 'fa-graduation-cap') }}" placeholder="e.g. fa-graduation-cap, fa-award, fa-hand-holding-usd" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] font-mono text-sm">
+                    <input type="text" name="icon" value="{{ old('icon', $scholarship->icon ?: 'fa-graduation-cap') }}" placeholder="e.g. fa-graduation-cap, fa-award, fa-hand-holding-usd" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] font-mono text-sm">
                     <p class="text-xs text-gray-500 mt-1">Shown on the card. Browse icons at fontawesome.com/icons. Default: fa-graduation-cap.</p>
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Description</label>
-                    <textarea name="description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">{{ old('description', $scholarship->description) }}</textarea>
+                    <textarea name="description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">{{ old('description', $scholarship->description) }}</textarea>
                     <p class="text-xs text-gray-500 mt-1">Short summary shown on the card.</p>
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Details</label>
-                    <textarea name="details" rows="5" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] text-sm">{{ old('details', $scholarship->details) }}</textarea>
+                    <textarea name="details" rows="5" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] text-sm">{{ old('details', $scholarship->details) }}</textarea>
                     <p class="text-xs text-gray-500 mt-1">Eligibility, benefits, or contact details. Separate paragraphs with a blank line. Shown when the card is expanded.</p>
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Sort Order</label>
-                    <input type="number" name="sort_order" value="{{ old('sort_order', $scholarship->sort_order ?? 0) }}" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="number" name="sort_order" value="{{ old('sort_order', $scholarship->sort_order ?? 0) }}" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                     <p class="text-xs text-gray-500 mt-1">Lower numbers appear first on the page.</p>
                 </div>
 
                 <div class="mb-6">
                     <label class="flex items-center">
-                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $scholarship->exists ? $scholarship->is_active : true) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
+                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $scholarship->exists ? $scholarship->is_active : true) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#002a52] rounded">
                         <span class="ml-2 text-gray-700">Active (show on website)</span>
                     </label>
                 </div>
 
                 <div class="flex gap-3">
-                    <button type="submit" class="flex-1 bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
+                    <button type="submit" class="flex-1 bg-[#002a52] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
                         <i class="fas fa-save mr-2"></i> {{ $scholarship->exists ? 'Update Scholarship' : 'Add Scholarship' }}
                     </button>
                     <a href="{{ route('admin.scholarships.index') }}" class="px-5 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-md transition">Cancel</a>

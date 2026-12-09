@@ -39,47 +39,47 @@
                 @endif
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Title</label>
-                    <input type="text" name="title" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="text" name="title" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Subtitle</label>
-                    <textarea name="subtitle" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]"></textarea>
+                    <textarea name="subtitle" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]"></textarea>
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Image</label>
-                    <input type="file" name="image" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="file" name="image" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Button Text</label>
-                    <input type="text" name="button_text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="text" name="button_text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Button Link</label>
-                    <input type="text" name="button_link" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="text" name="button_link" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Sort Order</label>
-                    <input type="number" name="sort_order" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="number" name="sort_order" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="grid grid-cols-2 gap-4 mb-4">
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">Start Date</label>
-                        <input type="date" name="start_date" id="start_date" min="{{ now('Asia/Manila')->toDateString() }}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                        <input type="date" name="start_date" id="start_date" min="{{ now('Asia/Manila')->toDateString() }}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                         <p class="text-xs text-gray-500 mt-1">Leave empty for immediate start. Scheduled slides go live automatically at 8:00 AM on the start date.</p>
                     </div>
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">End Date</label>
-                        <input type="date" name="end_date" id="end_date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                        <input type="date" name="end_date" id="end_date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                         <p class="text-xs text-gray-500 mt-1">Leave empty for no expiration. Cannot be before the start date.</p>
                     </div>
                 </div>
                 <div class="mb-4">
                     <label class="flex items-center">
-                        <input type="checkbox" name="is_active" value="1" checked class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
+                        <input type="checkbox" name="is_active" value="1" checked class="form-checkbox h-4 w-4 text-[#002a52] rounded">
                         <span class="ml-2 text-gray-700">Active</span>
                     </label>
                 </div>
-                <button type="submit" class="w-full bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
+                <button type="submit" class="w-full bg-[#002a52] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
                     Create Slide
                 </button>
             </form>

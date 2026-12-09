@@ -4,17 +4,12 @@
 
 @section('content')
     <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
+    <section class="relative bg-[#002a52] text-white overflow-hidden">
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">Student Payment</span>
-            </nav>
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Student Services</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Student Payment</h1>
-            <p class="text-blue-100 mt-2 max-w-2xl">{{ $module['banner_subtitle'] }}</p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5 relative">
+            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-1">Student Services</span>
+            <h1 class="text-2xl md:text-3xl font-extrabold leading-tight">Student Payment</h1>
+            <p class="text-blue-100 text-sm mt-1 max-w-2xl">{{ $module['banner_subtitle'] }}</p>
         </div>
         <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
     </section>
@@ -25,7 +20,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
 
                 <!-- Poster -->
-                <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#001f42] via-[#0056B3] to-[#002a52] p-8 md:p-10 text-white shadow-2xl shadow-blue-900/20 flex flex-col justify-between min-h-[420px]">
+                <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#001f42] via-[#002a52] to-[#002a52] p-8 md:p-10 text-white shadow-2xl shadow-blue-900/20 flex flex-col justify-between min-h-[420px]">
                     <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-[#F5B800]/10"></div>
                     <div class="absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-white/5"></div>
 
@@ -50,17 +45,17 @@
                 <!-- Process -->
                 <div class="bg-white rounded-3xl shadow-xl shadow-blue-900/5 border border-gray-100 p-6 md:p-10 flex flex-col">
                     <span class="text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase">{{ $module['steps_label'] }}</span>
-                    <h2 class="text-2xl md:text-3xl font-extrabold text-[#0056B3] mt-1 mb-6">{{ $module['steps_title'] }}</h2>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-[#002a52] mt-1 mb-6">{{ $module['steps_title'] }}</h2>
 
                     <div class="space-y-5 flex-1">
                         @foreach($module['steps'] as $i => $step)
                             <div class="flex gap-4">
                                 <div class="flex flex-col items-center">
-                                    <span class="w-11 h-11 rounded-xl bg-[#0056B3] text-[#F5B800] flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-900/20">
+                                    <span class="w-11 h-11 rounded-xl bg-[#002a52] text-[#F5B800] flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-900/20">
                                         <i class="fas {{ $step['icon'] }}"></i>
                                     </span>
                                     @if(!$loop->last)
-                                        <span class="w-0.5 flex-1 bg-gradient-to-b from-[#0056B3]/40 to-transparent mt-2"></span>
+                                        <span class="w-0.5 flex-1 bg-gradient-to-b from-[#002a52]/40 to-transparent mt-2"></span>
                                     @endif
                                 </div>
                                 <div class="pb-2">

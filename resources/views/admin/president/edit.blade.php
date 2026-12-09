@@ -43,40 +43,40 @@
                 @method('PUT')
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Page Title</label>
-                    <input type="text" name="title" value="{{ old('title', $president->title) }}" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="text" name="title" value="{{ old('title', $president->title) }}" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">President Name</label>
-                        <input type="text" name="name" value="{{ old('name', $president->name) }}" placeholder="e.g. Dr. Rowena V. Bañes" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                        <input type="text" name="name" value="{{ old('name', $president->name) }}" placeholder="e.g. Dr. Rowena V. Bañes" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                     </div>
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">Position</label>
-                        <input type="text" name="position" value="{{ old('position', $president->position) }}" placeholder="e.g. President / College President" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                        <input type="text" name="position" value="{{ old('position', $president->position) }}" placeholder="e.g. President / College President" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                     </div>
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">President Photo</label>
                     @if($president->image_url)
-                        <div class="w-32 h-32 rounded-full bg-white border-4 border-[#0056b3] overflow-hidden mx-auto mb-2">
+                        <div class="w-32 h-32 rounded-full bg-white border-4 border-[#002a52] overflow-hidden mx-auto mb-2">
                             <img src="{{ $president->image_url }}" alt="President" class="w-full h-full object-cover">
                         </div>
                     @endif
-                    <input type="file" name="image" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="file" name="image" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                     <p class="text-xs text-gray-500 mt-1">Shown inside the white circle beside the biography. JPG, PNG, WebP — max 10MB. Square photos look best. Leave empty to keep the current image.</p>
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Biography / Message Content</label>
-                    <textarea name="content" rows="14" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] font-mono text-sm">{{ old('content', $president->content) }}</textarea>
+                    <textarea name="content" rows="14" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] font-mono text-sm">{{ old('content', $president->content) }}</textarea>
                     <p class="text-xs text-gray-500 mt-1">Separate paragraphs with a blank line. Tip: a line containing only "Message", "Biography", or "Background" becomes a section heading.</p>
                 </div>
                 <div class="mb-6">
                     <label class="flex items-center">
-                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $president->is_active) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
+                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $president->is_active) ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#002a52] rounded">
                         <span class="ml-2 text-gray-700">Active (show on website)</span>
                     </label>
                 </div>
-                <button type="submit" class="w-full bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
+                <button type="submit" class="w-full bg-[#002a52] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
                     <i class="fas fa-save mr-2"></i> Save College President
                 </button>
             </form>

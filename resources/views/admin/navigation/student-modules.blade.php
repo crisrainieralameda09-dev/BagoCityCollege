@@ -27,10 +27,10 @@
 
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h1 class="text-2xl font-bold text-[#0056b3]">Website Modules</h1>
+                <h1 class="text-2xl font-bold text-[#002a52]">Website Modules</h1>
                 <p class="text-sm text-gray-500 mt-1">Modules shown inside the <strong>Students</strong> and <strong>Extension &amp; Community</strong> dropdowns on the website navbar. Edit labels, links, order, and visibility.</p>
             </div>
-            <a href="{{ route('admin.navigation.create', ['location' => 'top']) }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-5 py-2.5 rounded-full text-sm font-bold transition">
+            <a href="{{ route('admin.navigation.create', ['location' => 'top']) }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-5 py-2.5 rounded-full text-sm font-bold transition">
                 <i class="fas fa-plus"></i> Add Module
             </a>
         </div>
@@ -44,7 +44,7 @@
 
         @foreach($moduleGroups as $group)
         @if($group['parent'] && $group['parent']->children->count() > 0)
-            <h2 class="text-lg font-bold text-[#0056b3] mt-8 mb-3">{{ $group['title'] }} <span class="text-sm font-normal text-gray-400">dropdown</span></h2>
+            <h2 class="text-lg font-bold text-[#002a52] mt-8 mb-3">{{ $group['title'] }} <span class="text-sm font-normal text-gray-400">dropdown</span></h2>
             <div class="bg-white rounded-lg shadow divide-y divide-gray-100">
                 @foreach($group['parent']->children as $child)
                 <div class="px-5 py-4 flex items-center justify-between gap-4">
@@ -67,11 +67,11 @@
                                 ->first(fn ($k) => "/{$k}" === $child->url);
                         @endphp
                         @if($contentKey)
-                            <a href="{{ route('admin.student-modules.edit', $contentKey) }}" class="inline-flex items-center gap-1.5 bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white px-3 py-1.5 rounded-full text-xs font-bold transition" title="Edit page content">
+                            <a href="{{ route('admin.student-modules.edit', $contentKey) }}" class="inline-flex items-center gap-1.5 bg-[#002a52]/10 hover:bg-[#002a52] text-[#002a52] hover:text-white px-3 py-1.5 rounded-full text-xs font-bold transition" title="Edit page content">
                                 <i class="fas fa-pen"></i> Content
                             </a>
                         @endif
-                        <a href="{{ route('admin.navigation.edit', $child) }}" class="w-9 h-9 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white flex items-center justify-center transition" title="Edit link">
+                        <a href="{{ route('admin.navigation.edit', $child) }}" class="w-9 h-9 rounded-full bg-[#002a52]/10 hover:bg-[#002a52] text-[#002a52] hover:text-white flex items-center justify-center transition" title="Edit link">
                             <i class="fas fa-edit text-sm"></i>
                         </a>
                         <form method="POST" action="{{ route('admin.navigation.destroy', $child) }}" onsubmit="return confirm('Delete this module?')" class="inline">
@@ -96,7 +96,7 @@
         @endif
 
         <div class="mt-6 bg-white rounded-lg shadow p-5">
-            <h2 class="text-lg font-bold text-[#0056b3] mb-2">How it works</h2>
+            <h2 class="text-lg font-bold text-[#002a52] mb-2">How it works</h2>
             <ul class="text-sm text-gray-600 space-y-1.5 list-disc list-inside">
                 <li>Each module links to a page URL (e.g. <code>/student-payment</code>) or stays hidden with the <strong>Active</strong> checkbox off.</li>
                 <li><strong>Portal</strong> badges open the portal modal instead of a page — do not change their special URLs (<code>#bcc-student-portal</code>).</li>

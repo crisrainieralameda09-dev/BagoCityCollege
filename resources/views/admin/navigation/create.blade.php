@@ -30,15 +30,15 @@
                 @csrf
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Label</label>
-                    <input type="text" name="label" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="text" name="label" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">URL</label>
-                    <input type="text" name="url" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="text" name="url" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Type</label>
-                    <select name="type" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <select name="type" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                         <option value="link">Link</option>
                         <option value="dropdown">Dropdown</option>
                         <option value="section">Section</option>
@@ -46,14 +46,14 @@
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Location</label>
-                    <select name="location" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <select name="location" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                         <option value="top" {{ old('location', $location ?? request('location', 'top')) === 'top' ? 'selected' : '' }}>Top Bar</option>
                         <option value="main" {{ old('location', $location ?? request('location')) === 'main' ? 'selected' : '' }}>Main Navigation</option>
                     </select>
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Parent Item</label>
-                    <select name="parent_id" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <select name="parent_id" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                         <option value="">None (Top Level)</option>
                         @foreach($parentItems as $parent)
                         <option value="{{ $parent->id }}">{{ $parent->label }}</option>
@@ -62,15 +62,15 @@
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Sort Order</label>
-                    <input type="number" name="sort_order" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="number" name="sort_order" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="mb-4">
                     <label class="flex items-center">
-                        <input type="checkbox" name="is_active" value="1" checked class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
+                        <input type="checkbox" name="is_active" value="1" checked class="form-checkbox h-4 w-4 text-[#002a52] rounded">
                         <span class="ml-2 text-gray-700">Active</span>
                     </label>
                 </div>
-                <button type="submit" class="w-full bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
+                <button type="submit" class="w-full bg-[#002a52] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
                     Create Navigation Item
                 </button>
             </form>

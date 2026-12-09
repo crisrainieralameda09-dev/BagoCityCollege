@@ -27,10 +27,10 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h1 class="text-2xl font-bold text-[#0056b3]">Institutional Officers</h1>
+                <h1 class="text-2xl font-bold text-[#002a52]">Institutional Officers</h1>
                 <p class="text-sm text-gray-500 mt-1">{{ $officers->count() }} official{{ $officers->count() === 1 ? '' : 's' }} · {{ $departmentHeads->count() }} department head{{ $departmentHeads->count() === 1 ? '' : 's' }} · {{ $additionalOfficials->count() }} additional official{{ $additionalOfficials->count() === 1 ? '' : 's' }}</p>
             </div>
-            <a href="{{ route('admin.officers.create') }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-5 py-2.5 rounded-full text-sm font-bold transition">
+            <a href="{{ route('admin.officers.create') }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-5 py-2.5 rounded-full text-sm font-bold transition">
                 <i class="fas fa-plus"></i> Add Officer
             </a>
         </div>
@@ -41,28 +41,28 @@
 
         <!-- College Officials -->
         <div class="mb-6">
-            <h2 class="text-lg font-bold text-[#0056b3] mb-4 flex items-center gap-2">
+            <h2 class="text-lg font-bold text-[#002a52] mb-4 flex items-center gap-2">
                 <i class="fas fa-user-tie"></i> College Officials
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 @forelse($officers as $officer)
                     <div class="bg-white rounded-lg shadow p-5 flex items-center gap-4 {{ $officer->is_active ? '' : 'opacity-60' }}">
-                        <div class="w-16 h-16 rounded-full bg-white border-4 border-[#0056B3] overflow-hidden flex items-center justify-center flex-shrink-0">
+                        <div class="w-16 h-16 rounded-full bg-white border-4 border-[#002a52] overflow-hidden flex items-center justify-center flex-shrink-0">
                             @if($officer->photo_url)
                                 <img src="{{ $officer->photo_url }}" alt="{{ $officer->name }}" class="w-full h-full object-cover object-top">
                             @else
-                                <span class="font-extrabold text-lg text-[#0056B3]">{{ $officer->initials() }}</span>
+                                <span class="font-extrabold text-lg text-[#002a52]">{{ $officer->initials() }}</span>
                             @endif
                         </div>
                         <div class="min-w-0 flex-1">
                             <p class="font-bold text-gray-800 truncate">{{ $officer->name }}</p>
-                            <p class="text-xs font-semibold text-[#0056B3] truncate">{{ $officer->position }}</p>
+                            <p class="text-xs font-semibold text-[#002a52] truncate">{{ $officer->position }}</p>
                             @unless($officer->is_active)
                                 <span class="text-[10px] font-bold uppercase text-red-500">Inactive</span>
                             @endunless
                         </div>
                         <div class="flex gap-1 flex-shrink-0">
-                            <a href="{{ route('admin.officers.edit', $officer) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white flex items-center justify-center transition" title="Edit">
+                            <a href="{{ route('admin.officers.edit', $officer) }}" class="w-8 h-8 rounded-full bg-[#002a52]/10 hover:bg-[#002a52] text-[#002a52] hover:text-white flex items-center justify-center transition" title="Edit">
                                 <i class="fas fa-edit text-xs"></i>
                             </a>
                             <form method="POST" action="{{ route('admin.officers.destroy', $officer) }}" onsubmit="return confirm('Delete {{ $officer->name }}?')">
@@ -76,7 +76,7 @@
                     </div>
                 @empty
                     <div class="col-span-full bg-white rounded-lg shadow p-10 text-center text-gray-500">
-                        No officials yet. <a href="{{ route('admin.officers.create') }}" class="text-[#0056b3] font-semibold hover:underline">Add your first official</a>.
+                        No officials yet. <a href="{{ route('admin.officers.create') }}" class="text-[#002a52] font-semibold hover:underline">Add your first official</a>.
                     </div>
                 @endforelse
             </div>
@@ -84,22 +84,22 @@
 
         <!-- Department Heads -->
         <div>
-            <h2 class="text-lg font-bold text-[#0056b3] mb-4 flex items-center gap-2">
+            <h2 class="text-lg font-bold text-[#002a52] mb-4 flex items-center gap-2">
                 <i class="fas fa-chalkboard-teacher"></i> Department Heads
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 @forelse($departmentHeads as $head)
                     <div class="bg-white rounded-lg shadow p-5 flex items-center gap-4 {{ $head->is_active ? '' : 'opacity-60' }}">
-                        <div class="w-16 h-16 rounded-full bg-white border-4 border-[#0056B3] overflow-hidden flex items-center justify-center flex-shrink-0">
+                        <div class="w-16 h-16 rounded-full bg-white border-4 border-[#002a52] overflow-hidden flex items-center justify-center flex-shrink-0">
                             @if($head->photo_url)
                                 <img src="{{ $head->photo_url }}" alt="{{ $head->name }}" class="w-full h-full object-cover object-top">
                             @else
-                                <span class="font-extrabold text-lg text-[#0056B3]">{{ $head->initials() }}</span>
+                                <span class="font-extrabold text-lg text-[#002a52]">{{ $head->initials() }}</span>
                             @endif
                         </div>
                         <div class="min-w-0 flex-1">
                             <p class="font-bold text-gray-800 truncate">{{ $head->name }}</p>
-                            <p class="text-xs font-semibold text-[#0056B3] truncate">{{ $head->position }}</p>
+                            <p class="text-xs font-semibold text-[#002a52] truncate">{{ $head->position }}</p>
                             @if($head->department)
                                 <p class="text-xs text-gray-500 truncate">{{ $head->department }}</p>
                             @endif
@@ -108,7 +108,7 @@
                             @endunless
                         </div>
                         <div class="flex gap-1 flex-shrink-0">
-                            <a href="{{ route('admin.officers.edit', $head) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white flex items-center justify-center transition" title="Edit">
+                            <a href="{{ route('admin.officers.edit', $head) }}" class="w-8 h-8 rounded-full bg-[#002a52]/10 hover:bg-[#002a52] text-[#002a52] hover:text-white flex items-center justify-center transition" title="Edit">
                                 <i class="fas fa-edit text-xs"></i>
                             </a>
                             <form method="POST" action="{{ route('admin.officers.destroy', $head) }}" onsubmit="return confirm('Delete {{ $head->name }}?')">
@@ -122,35 +122,35 @@
                     </div>
                 @empty
                     <div class="col-span-full bg-white rounded-lg shadow p-10 text-center text-gray-500">
-                        No department heads yet. <a href="{{ route('admin.officers.create') }}" class="text-[#0056b3] font-semibold hover:underline">Add your first department head</a>.
+                        No department heads yet. <a href="{{ route('admin.officers.create') }}" class="text-[#002a52] font-semibold hover:underline">Add your first department head</a>.
                     </div>
                 @endforelse
             </div>
         </div>
         <!-- Additional College Officials -->
         <div class="mt-6">
-            <h2 class="text-lg font-bold text-[#0056b3] mb-4 flex items-center gap-2">
+            <h2 class="text-lg font-bold text-[#002a52] mb-4 flex items-center gap-2">
                 <i class="fas fa-user-plus"></i> Additional College Officials
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 @forelse($additionalOfficials as $official)
                     <div class="bg-white rounded-lg shadow p-5 flex items-center gap-4 {{ $official->is_active ? '' : 'opacity-60' }}">
-                        <div class="w-16 h-16 rounded-full bg-white border-4 border-[#0056B3] overflow-hidden flex items-center justify-center flex-shrink-0">
+                        <div class="w-16 h-16 rounded-full bg-white border-4 border-[#002a52] overflow-hidden flex items-center justify-center flex-shrink-0">
                             @if($official->photo_url)
                                 <img src="{{ $official->photo_url }}" alt="{{ $official->name }}" class="w-full h-full object-cover object-top">
                             @else
-                                <span class="font-extrabold text-lg text-[#0056B3]">{{ $official->initials() }}</span>
+                                <span class="font-extrabold text-lg text-[#002a52]">{{ $official->initials() }}</span>
                             @endif
                         </div>
                         <div class="min-w-0 flex-1">
                             <p class="font-bold text-gray-800 truncate">{{ $official->name }}</p>
-                            <p class="text-xs font-semibold text-[#0056B3] truncate">{{ $official->position }}</p>
+                            <p class="text-xs font-semibold text-[#002a52] truncate">{{ $official->position }}</p>
                             @unless($official->is_active)
                                 <span class="text-[10px] font-bold uppercase text-red-500">Inactive</span>
                             @endunless
                         </div>
                         <div class="flex gap-1 flex-shrink-0">
-                            <a href="{{ route('admin.officers.edit', $official) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white flex items-center justify-center transition" title="Edit">
+                            <a href="{{ route('admin.officers.edit', $official) }}" class="w-8 h-8 rounded-full bg-[#002a52]/10 hover:bg-[#002a52] text-[#002a52] hover:text-white flex items-center justify-center transition" title="Edit">
                                 <i class="fas fa-edit text-xs"></i>
                             </a>
                             <form method="POST" action="{{ route('admin.officers.destroy', $official) }}" onsubmit="return confirm('Delete {{ $official->name }}?')">
@@ -164,7 +164,7 @@
                     </div>
                 @empty
                     <div class="col-span-full bg-white rounded-lg shadow p-10 text-center text-gray-500">
-                        No additional officials yet. <a href="{{ route('admin.officers.create') }}" class="text-[#0056b3] font-semibold hover:underline">Add your first additional official</a>.
+                        No additional officials yet. <a href="{{ route('admin.officers.create') }}" class="text-[#002a52] font-semibold hover:underline">Add your first additional official</a>.
                     </div>
                 @endforelse
             </div>

@@ -26,7 +26,7 @@
 
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="mb-6">
-            <h1 class="text-2xl font-bold text-[#0056b3]">Mission &amp; Vision</h1>
+            <h1 class="text-2xl font-bold text-[#002a52]">Mission &amp; Vision</h1>
             <p class="text-sm text-gray-500 mt-1">College-wide mission and vision statements for Bago City College.</p>
         </div>
 
@@ -48,38 +48,38 @@
             @method('PUT')
             <div class="space-y-8">
                 <!-- Mission Statement Card -->
-                <div class="bg-white rounded-lg shadow p-5 border-t-4" style="border-top-color: #0056B3">
-                    <h2 class="text-lg font-bold mb-4" style="color: #0056B3">
+                <div class="bg-white rounded-lg shadow p-5 border-t-4" style="border-top-color: #002a52">
+                    <h2 class="text-lg font-bold mb-4" style="color: #002a52">
                         <i class="fas fa-bullseye mr-2"></i>Mission Statement
                     </h2>
                     <div class="mb-4">
                         <label class="block text-gray-700 text-sm font-bold mb-2">Mission Content</label>
-                        <textarea name="mission_content" rows="8" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] font-mono text-sm">{{ old('mission_content', $missionContent['mission'] ?? '') }}</textarea>
+                        <textarea name="mission_content" rows="8" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] font-mono text-sm">{{ old('mission_content', $missionContent['mission'] ?? '') }}</textarea>
                         <p class="text-xs text-gray-500 mt-1">Enter the mission statement content. This will appear in the Mission Statement card on the public page.</p>
                     </div>
                 </div>
 
                 <!-- Vision Statement Card -->
-                <div class="bg-white rounded-lg shadow p-5 border-t-4" style="border-top-color: #0056B3">
-                    <h2 class="text-lg font-bold mb-4" style="color: #0056B3">
+                <div class="bg-white rounded-lg shadow p-5 border-t-4" style="border-top-color: #002a52">
+                    <h2 class="text-lg font-bold mb-4" style="color: #002a52">
                         <i class="fas fa-eye mr-2"></i>Vision Statement
                     </h2>
                     <div class="mb-4">
                         <label class="block text-gray-700 text-sm font-bold mb-2">Vision Content</label>
-                        <textarea name="vision_content" rows="8" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3] font-mono text-sm">{{ old('vision_content', $missionContent['vision'] ?? '') }}</textarea>
+                        <textarea name="vision_content" rows="8" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52] font-mono text-sm">{{ old('vision_content', $missionContent['vision'] ?? '') }}</textarea>
                         <p class="text-xs text-gray-500 mt-1">Enter the vision statement content. This will appear in the Vision Statement card on the public page.</p>
                     </div>
                 </div>
 
                 <!-- Shared Settings -->
                 <div class="bg-white rounded-lg shadow p-5 border-t-4" style="border-top-color: #F5B800">
-                    <h2 class="text-lg font-bold mb-4" style="color: #0056B3">
+                    <h2 class="text-lg font-bold mb-4" style="color: #002a52">
                         <i class="fas fa-cog mr-2"></i>Settings
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-gray-700 text-sm font-bold mb-2">Color Theme</label>
-                            <select name="theme" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                            <select name="theme" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                                 @foreach(\App\Models\MissionContent::THEMES as $key => $theme)
                                     <option value="{{ $key }}" {{ old('theme', $mission->theme ?? 'blue-white') === $key ? 'selected' : '' }}>{{ $theme['label'] }}</option>
                                 @endforeach
@@ -91,16 +91,16 @@
                         @if($mission->image_url)
                             <div class="h-40 bg-cover bg-center rounded mb-2 border border-gray-200" style="background-image: url('{{ $mission->image_url }}')"></div>
                         @endif
-                        <input type="file" name="image" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                        <input type="file" name="image" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                         <p class="text-xs text-gray-500 mt-1">Optional. JPG, PNG, WebP — max 10MB. Leave empty to keep the current image.</p>
                     </div>
                     <div class="mb-4">
                         <label class="flex items-center">
-                            <input type="checkbox" name="is_active" value="1" {{ old('is_active', $mission->is_active) ? 'checked' : '' }} class="form-checkbox h-4 w-4 rounded" style="color: #0056B3">
+                            <input type="checkbox" name="is_active" value="1" {{ old('is_active', $mission->is_active) ? 'checked' : '' }} class="form-checkbox h-4 w-4 rounded" style="color: #002a52">
                             <span class="ml-2 text-gray-700">Active (show on website)</span>
                         </label>
                     </div>
-                    <button type="submit" class="px-6 py-2.5 text-white font-bold rounded-md transition" style="background: #0056B3">
+                    <button type="submit" class="px-6 py-2.5 text-white font-bold rounded-md transition" style="background: #002a52">
                         <i class="fas fa-save mr-2"></i> Save Mission &amp; Vision
                     </button>
                 </div>

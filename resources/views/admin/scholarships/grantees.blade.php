@@ -37,7 +37,7 @@
 
         <div class="flex items-center justify-between">
             <div>
-                <h1 class="text-2xl font-bold text-[#0056b3]">Scholars / Grantees</h1>
+                <h1 class="text-2xl font-bold text-[#002a52]">Scholars / Grantees</h1>
                 <p class="text-sm text-gray-500 mt-1">{{ $scholarship->name }} — {{ $scholarship->grantees->count() }} scholar{{ $scholarship->grantees->count() === 1 ? '' : 's' }} listed</p>
             </div>
             <div class="flex gap-2">
@@ -53,18 +53,18 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Add manually -->
             <div class="bg-white rounded-lg shadow p-5">
-                <h2 class="text-lg font-bold text-[#0056b3] mb-4"><i class="fas fa-user-plus mr-2"></i>Add Scholar</h2>
+                <h2 class="text-lg font-bold text-[#002a52] mb-4"><i class="fas fa-user-plus mr-2"></i>Add Scholar</h2>
                 <form method="POST" action="{{ route('admin.scholarships.grantees.store', $scholarship) }}" class="space-y-3">
                     @csrf
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-1">Full Name</label>
-                        <input type="text" name="name" required placeholder="e.g. Juan Dela Cruz" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:border-[#0056b3]">
+                        <input type="text" name="name" required placeholder="e.g. Juan Dela Cruz" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:border-[#002a52]">
                     </div>
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-1">Details <span class="font-normal text-gray-400">(optional)</span></label>
-                        <textarea name="details" rows="3" placeholder="e.g. BSIT 3rd Year, SY 2025-2026" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:border-[#0056b3]"></textarea>
+                        <textarea name="details" rows="3" placeholder="e.g. BSIT 3rd Year, SY 2025-2026" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:border-[#002a52]"></textarea>
                     </div>
-                    <button type="submit" class="w-full bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-2.5 rounded-md text-sm transition">
+                    <button type="submit" class="w-full bg-[#002a52] hover:bg-[#004494] text-white font-bold py-2.5 rounded-md text-sm transition">
                         <i class="fas fa-plus mr-1"></i> Add Scholar
                     </button>
                 </form>
@@ -72,14 +72,14 @@
 
             <!-- Import -->
             <div class="bg-white rounded-lg shadow p-5">
-                <h2 class="text-lg font-bold text-[#0056b3] mb-2"><i class="fas fa-file-import mr-2"></i>Import from Excel / CSV</h2>
+                <h2 class="text-lg font-bold text-[#002a52] mb-2"><i class="fas fa-file-import mr-2"></i>Import from Excel / CSV</h2>
                 <p class="text-xs text-gray-500 mb-4 leading-relaxed">
                     Upload a <strong>.csv</strong> file (in Excel: <em>File → Save As → CSV UTF-8</em>). The first row must be headers. A column named like <em>Name/Scholar/Student</em> becomes the scholar name; a column like <em>Details/Course/Year</em> becomes details; all other columns are shown as extra table columns automatically.
                 </p>
                 <form method="POST" action="{{ route('admin.scholarships.grantees.import', $scholarship) }}" enctype="multipart/form-data" class="space-y-3">
                     @csrf
-                    <input type="file" name="file" accept=".csv,.txt" required class="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-[#0056b3]/10 file:text-[#0056b3] file:font-bold hover:file:bg-[#0056b3] hover:file:text-white transition">
-                    <button type="submit" class="w-full bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] font-bold py-2.5 rounded-md text-sm transition">
+                    <input type="file" name="file" accept=".csv,.txt" required class="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-[#002a52]/10 file:text-[#002a52] file:font-bold hover:file:bg-[#002a52] hover:file:text-white transition">
+                    <button type="submit" class="w-full bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] font-bold py-2.5 rounded-md text-sm transition">
                         <i class="fas fa-upload mr-1"></i> Import Scholars
                     </button>
                 </form>
@@ -92,7 +92,7 @@
 
             <!-- Info -->
             <div class="bg-white rounded-lg shadow p-5">
-                <h2 class="text-lg font-bold text-[#0056b3] mb-4"><i class="fas fa-list mr-2"></i>Scholar List</h2>
+                <h2 class="text-lg font-bold text-[#002a52] mb-4"><i class="fas fa-list mr-2"></i>Scholar List</h2>
                 <ul class="text-sm text-gray-600 space-y-2 list-disc list-inside">
                     <li>This table appears publicly on the <strong>Scholarship Programs</strong> page when a card is clicked.</li>
                     <li>Imported extra columns (e.g. Course, Year, Amount) show automatically — no setup needed.</li>
@@ -108,7 +108,7 @@
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
-                    <thead class="bg-[#0056b3] text-white">
+                    <thead class="bg-[#002a52] text-white">
                         <tr>
                             <th class="px-4 py-3 text-left font-semibold w-12">#</th>
                             <th class="px-4 py-3 text-left font-semibold">Name</th>

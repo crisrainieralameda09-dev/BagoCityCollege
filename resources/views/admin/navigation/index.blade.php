@@ -34,8 +34,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white rounded-lg shadow p-5">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-xl font-bold text-[#0056b3]">Top Navigation</h2>
-                    <a href="{{ route('admin.navigation.create', ['location' => 'top']) }}" class="inline-flex items-center gap-1.5 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-3 py-1.5 rounded-full text-xs font-bold transition"><i class="fas fa-plus"></i> Add</a>
+                    <h2 class="text-xl font-bold text-[#002a52]">Top Navigation</h2>
+                    <a href="{{ route('admin.navigation.create', ['location' => 'top']) }}" class="inline-flex items-center gap-1.5 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-3 py-1.5 rounded-full text-xs font-bold transition"><i class="fas fa-plus"></i> Add</a>
                 </div>
                 @foreach($topNavigation as $item)
                 <div class="border-b border-gray-200 py-3">
@@ -47,7 +47,7 @@
                             @endif
                         </div>
                         <div class="flex gap-2">
-                            <a href="{{ route('admin.navigation.edit', $item) }}" class="text-[#0056b3] hover:text-[#007bff]">
+                            <a href="{{ route('admin.navigation.edit', $item) }}" class="text-[#002a52] hover:text-[#007bff]">
                                 <i class="fas fa-edit"></i>
                             </a>
                             <form method="POST" action="{{ route('admin.navigation.destroy', $item) }}" onsubmit="return confirm('Are you sure?')" class="inline">
@@ -65,7 +65,7 @@
                         <div class="text-sm text-gray-600 flex items-center justify-between">
                             <span>{{ $child->label }}</span>
                             <div class="flex gap-2">
-                                <a href="{{ route('admin.navigation.edit', $child) }}" class="text-[#0056b3] hover:text-[#007bff]">
+                                <a href="{{ route('admin.navigation.edit', $child) }}" class="text-[#002a52] hover:text-[#007bff]">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <form method="POST" action="{{ route('admin.navigation.destroy', $child) }}" onsubmit="return confirm('Delete this item?')" class="inline">
@@ -86,8 +86,8 @@
 
             <div class="bg-white rounded-lg shadow p-5">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-xl font-bold text-[#0056b3]">Main Navigation</h2>
-                    <a href="{{ route('admin.navigation.create', ['location' => 'main']) }}" class="inline-flex items-center gap-1.5 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-3 py-1.5 rounded-full text-xs font-bold transition"><i class="fas fa-plus"></i> Add</a>
+                    <h2 class="text-xl font-bold text-[#002a52]">Main Navigation</h2>
+                    <a href="{{ route('admin.navigation.create', ['location' => 'main']) }}" class="inline-flex items-center gap-1.5 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-3 py-1.5 rounded-full text-xs font-bold transition"><i class="fas fa-plus"></i> Add</a>
                 </div>
                 @foreach($mainNavigation as $item)
                 <div class="border-b border-gray-200 py-3">
@@ -99,7 +99,7 @@
                             @endif
                         </div>
                         <div class="flex gap-2">
-                            <a href="{{ route('admin.navigation.edit', $item) }}" class="text-[#0056b3] hover:text-[#007bff]">
+                            <a href="{{ route('admin.navigation.edit', $item) }}" class="text-[#002a52] hover:text-[#007bff]">
                                 <i class="fas fa-edit"></i>
                             </a>
                             <form method="POST" action="{{ route('admin.navigation.destroy', $item) }}" onsubmit="return confirm('Are you sure?')" class="inline">
@@ -117,7 +117,7 @@
                         <div class="text-sm text-gray-600 flex items-center justify-between">
                             <span>{{ $child->label }}</span>
                             <div class="flex gap-2">
-                                <a href="{{ route('admin.navigation.edit', $child) }}" class="text-[#0056b3] hover:text-[#007bff]">
+                                <a href="{{ route('admin.navigation.edit', $child) }}" class="text-[#002a52] hover:text-[#007bff]">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <form method="POST" action="{{ route('admin.navigation.destroy', $child) }}" onsubmit="return confirm('Delete this item?')" class="inline">

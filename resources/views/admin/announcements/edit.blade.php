@@ -40,11 +40,11 @@
                 @endif
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Title</label>
-                    <input type="text" name="title" value="{{ $announcement->title }}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="text" name="title" value="{{ $announcement->title }}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Content</label>
-                    <textarea name="content" rows="5" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">{{ $announcement->content }}</textarea>
+                    <textarea name="content" rows="5" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">{{ $announcement->content }}</textarea>
                 </div>
                 <div class="mb-4">
                     @if($announcement->image_url)
@@ -52,39 +52,39 @@
                     <div class="h-32 bg-cover bg-center rounded mb-2" style="background-image: url('{{ $announcement->image_url }}')"></div>
                     @endif
                     <label class="block text-gray-700 text-sm font-bold mb-2">New Image (optional)</label>
-                    <input type="file" name="image" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="file" name="image" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Publishing Department</label>
-                    <input type="text" name="publishing_department" value="{{ $announcement->publishing_department }}" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="text" name="publishing_department" value="{{ $announcement->publishing_department }}" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2">Published Date</label>
-                    <input type="date" name="published_date" value="{{ $announcement->published_date->format('Y-m-d') }}" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                    <input type="date" name="published_date" value="{{ $announcement->published_date->format('Y-m-d') }}" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
                 <div class="grid grid-cols-2 gap-4 mb-4">
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">Start Date</label>
-                        <input type="date" name="start_date" value="{{ old('start_date', $announcement->start_date?->format('Y-m-d')) }}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                        <input type="date" name="start_date" value="{{ old('start_date', $announcement->start_date?->format('Y-m-d')) }}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                     </div>
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">End Date</label>
-                        <input type="date" name="end_date" value="{{ old('end_date', $announcement->end_date?->format('Y-m-d')) }}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                        <input type="date" name="end_date" value="{{ old('end_date', $announcement->end_date?->format('Y-m-d')) }}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                     </div>
                 </div>
                 <div class="mb-4">
                     <label class="flex items-center">
-                        <input type="checkbox" name="is_featured" value="1" {{ $announcement->is_featured ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
+                        <input type="checkbox" name="is_featured" value="1" {{ $announcement->is_featured ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#002a52] rounded">
                         <span class="ml-2 text-gray-700">Featured</span>
                     </label>
                 </div>
                 <div class="mb-4">
                     <label class="flex items-center">
-                        <input type="checkbox" name="is_active" value="1" {{ $announcement->is_active ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#0056b3] rounded">
+                        <input type="checkbox" name="is_active" value="1" {{ $announcement->is_active ? 'checked' : '' }} class="form-checkbox h-4 w-4 text-[#002a52] rounded">
                         <span class="ml-2 text-gray-700">Active</span>
                     </label>
                 </div>
-                <button type="submit" class="w-full bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
+                <button type="submit" class="w-full bg-[#002a52] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
                     Update Announcement
                 </button>
             </form>

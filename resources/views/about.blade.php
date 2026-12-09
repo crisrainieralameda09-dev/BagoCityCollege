@@ -4,17 +4,12 @@
 
 @section('content')
     <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
+    <section class="relative bg-[#002a52] text-white overflow-hidden">
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">About Us</span>
-            </nav>
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Who We Are</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">{{ $aboutContent->title ?? ($collegeConfig['name'] ?? 'Bago City College') }}</h1>
-            <p class="text-blue-100 mt-2 max-w-2xl">{{ $collegeConfig['abbreviation'] ?? 'BCC' }} · Bago City, Negros Occidental</p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5 relative">
+            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-1">Who We Are</span>
+            <h1 class="text-2xl md:text-3xl font-extrabold leading-tight">{{ $aboutContent->title ?? ($collegeConfig['name'] ?? 'Bago City College') }}</h1>
+            <p class="text-blue-100 text-sm mt-1 max-w-2xl">{{ $collegeConfig['abbreviation'] ?? 'BCC' }} · Bago City, Negros Occidental</p>
         </div>
         <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
     </section>
@@ -75,7 +70,7 @@
                                             <div class="text-[15px] leading-[1.8] text-gray-700 text-justify space-y-4">
                                                 @foreach($slide as $item)
                                                     @if($item['heading'])
-                                                        <h3 class="text-lg font-extrabold text-[#0056B3]">{{ $item['text'] }}</h3>
+                                                        <h3 class="text-lg font-extrabold text-[#002a52]">{{ $item['text'] }}</h3>
                                                     @else
                                                         <p>{{ $item['text'] }}</p>
                                                     @endif
@@ -88,7 +83,7 @@
                                 @if(count($aboutSlides) > 1)
                                     <div class="mt-6 flex items-center justify-between gap-4 border-t border-gray-100 pt-4">
                                         <span class="text-xs font-bold text-gray-400" x-text="String(currentSlide + 1).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0')"></span>
-                                        <button type="button" @click="currentSlide = (currentSlide + 1) % totalSlides" class="inline-flex items-center gap-2 bg-[#0056B3] hover:bg-[#002a52] text-white text-sm font-bold px-5 py-2.5 rounded-full transition-colors">
+                                        <button type="button" @click="currentSlide = (currentSlide + 1) % totalSlides" class="inline-flex items-center gap-2 bg-[#002a52] hover:bg-[#002a52] text-white text-sm font-bold px-5 py-2.5 rounded-full transition-colors">
                                             Next
                                             <i class="fas fa-arrow-right text-xs"></i>
                                         </button>

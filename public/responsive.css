@@ -123,7 +123,7 @@ input, select, textarea, video, iframe {
         padding-inline: calc(2 * var(--bcc-desktop-unit));
     }
     #bcc-news h2 { font-size: calc(2.25 * var(--bcc-desktop-unit)); line-height: 1.12; }
-    .bcc-hero button[aria-label$="slide"], #bcc-chat-toggle {
+    #bcc-chat-toggle {
         width: calc(3.5 * var(--bcc-desktop-unit));
         height: calc(3.5 * var(--bcc-desktop-unit));
     }

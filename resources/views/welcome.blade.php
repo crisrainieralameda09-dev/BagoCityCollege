@@ -65,13 +65,9 @@
 
                 @if($heroSlides->count() > 1)
                     <button type="button" @click="prev()" aria-label="Previous slide"
-                        class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-14 md:h-14 text-white hover:text-[#F5B800] drop-shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110">
-                        <i class="fas fa-chevron-left text-lg md:text-3xl"></i>
-                    </button>
+                        class="absolute inset-y-0 left-0 z-20 w-14 md:w-20 bg-transparent focus-visible:-outline-offset-2"></button>
                     <button type="button" @click="next()" aria-label="Next slide"
-                        class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-14 md:h-14 text-white hover:text-[#F5B800] drop-shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110">
-                        <i class="fas fa-chevron-right text-lg md:text-3xl"></i>
-                    </button>
+                        class="absolute inset-y-0 right-0 z-20 w-14 md:w-20 bg-transparent focus-visible:-outline-offset-2"></button>
                 @endif
             </div>
         </section>

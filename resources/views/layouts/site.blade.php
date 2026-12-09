@@ -282,20 +282,21 @@
         }
 
         .bcc-bluebar-inner {
-            padding: 0 16px;
+            padding: 0 88px;
             height: 100%;
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
             flex-wrap: nowrap;
         }
 
         .bcc-bluebar-primary {
             display: flex;
             align-items: center;
-            flex: 0 1 auto;
+            flex: 1 1 auto;
+            justify-content: space-between;
             min-width: 0;
-            gap: clamp(28px, 2.6vw, 48px);
+            gap: clamp(16px, 2vw, 32px);
         }
 
         .bcc-bluebar-primary .bcc-search-btn,

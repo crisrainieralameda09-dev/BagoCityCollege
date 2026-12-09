@@ -155,7 +155,7 @@
                 }
             }">
             <div class="bcc-news-header max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
                     <div class="text-center sm:text-left">
                         <h2 class="text-3xl md:text-4xl font-extrabold text-[#002a52]">College News & Announcements</h2>
                         <div class="h-1 w-16 bg-[#F5B800] rounded-full mt-2 mx-auto sm:mx-0"></div>

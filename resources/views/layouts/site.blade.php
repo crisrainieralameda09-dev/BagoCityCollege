@@ -436,29 +436,7 @@
             padding-left: 20px;
         }
     </style>
-    <style>
-        *.bcc-no-focus,
-        *:focus,
-        *:focus-visible {
-            outline: none !important;
-        }
-
-        * {
-            -webkit-tap-highlight-color: transparent;
-        }
-    </style>
-    <style>
-        html {
-            overscroll-behavior: none;
-            overscroll-behavior-y: none;
-        }
-
-        html,
-        body {
-            overflow-x: hidden;
-            -webkit-overflow-scrolling: touch;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 </head>
 
 <body class="bg-white min-h-screen flex flex-col">

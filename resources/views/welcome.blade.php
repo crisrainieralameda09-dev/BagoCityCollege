@@ -29,20 +29,20 @@
                 class="absolute bottom-16 left-[42%] w-24 h-24 rounded-full border border-white/10 pointer-events-none hidden lg:block">
             </div>
 
-            <div class="relative overflow-hidden h-auto md:aspect-[1364/529]">
-                <div class="flex w-full md:h-full md:absolute md:inset-0 transition-transform duration-700 ease-in-out"
+            <div class="relative overflow-hidden">
+                <div class="flex w-full transition-transform duration-700 ease-in-out"
                     :style="'transform: translateX(-' + (currentSlide * 100) + '%)'">
                     @foreach($heroSlides as $index => $slide)
-                        <div class="w-full min-w-full md:h-full flex-shrink-0 relative overflow-hidden">
+                        <div class="grid w-full min-w-full flex-shrink-0 relative md:aspect-[1364/529]" :inert="currentSlide !== {{ $index }}">
                             <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}"
-                                class="block w-full h-auto max-w-full md:absolute md:inset-0 md:h-full md:object-cover md:object-center">
+                                class="col-start-1 row-start-1 block w-full h-auto self-center md:absolute md:inset-0 md:h-full md:object-contain">
                             <div
-                                class="absolute inset-0 w-full h-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-6 md:py-12 flex items-center">
+                                class="relative col-start-1 row-start-1 w-full max-w-[1520px] mx-auto {{ $heroSlides->count() > 1 ? 'px-14 md:px-20' : 'px-4 sm:px-6 lg:px-8' }} py-2 sm:py-4 flex items-center">
 
                                 <!-- Text content -->
                                 <div class="text-white max-w-2xl">
                                     <h1
-                                        class="text-base sm:text-2xl md:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.1] mb-1 sm:mb-2 md:mb-4 drop-shadow-lg">
+                                        class="text-[clamp(1rem,3.5vw,3.4rem)] font-extrabold leading-[1.1] mb-1 sm:mb-2 md:mb-4 drop-shadow-lg">
                                         {{ $slide->title }}</h1>
                                     @if($slide->subtitle)
                                         <p

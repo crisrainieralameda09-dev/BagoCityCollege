@@ -7,15 +7,11 @@
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>*.bcc-no-focus, *:focus, *:focus-visible { outline: none !important; } * { -webkit-tap-highlight-color: transparent; }</style>
-<style>
-    html { overscroll-behavior: none; overscroll-behavior-y: none; }
-    html, body { overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-</style>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 </head>
 <body class="bg-gray-100" x-data="moduleForm()">
-<div class="flex h-screen">
+<div class="bcc-admin-shell flex h-screen">
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 

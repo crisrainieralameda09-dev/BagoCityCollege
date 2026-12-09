@@ -8,8 +8,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        *:focus, *:focus-visible { outline: none !important; }
-        * { -webkit-tap-highlight-color: transparent; }
 
         .panel-bg {
             background:
@@ -84,6 +82,7 @@
         }
         .switch-link:hover { color: {{ $isStudent ? '#1b5e20' : '#F5B800' }}; }
     </style>
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 </head>
 <body class="bg-[#002a52] min-h-screen">
     <div class="min-h-screen flex flex-col lg:flex-row">

@@ -7,28 +7,18 @@
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>*.bcc-no-focus, *:focus, *:focus-visible { outline: none !important; } * { -webkit-tap-highlight-color: transparent; }</style>
-<style>
-    html {
-        overscroll-behavior: none;
-        overscroll-behavior-y: none;
-    }
-    html, body {
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
-    }
-</style>
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 </head>
 <body class="bg-gray-100">
     <nav class="bg-[#002a52] text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
+            <div class="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
                 <div class="flex items-center gap-3">
                     <img src="/storage/bcc_logo.png" alt="BCC Logo" class="h-10 w-10 object-contain rounded-full bg-white p-1">
                     <span class="font-bold text-xl">BCC Student Portal</span>
                 </div>
                 <div class="flex items-center gap-4">
-                    <span class="text-sm">{{ $user->name }}</span>
+                    <span class="min-w-0 break-words text-sm">{{ $user->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="text-sm hover:text-[#007bff]">Logout</button>

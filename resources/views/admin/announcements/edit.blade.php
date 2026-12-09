@@ -7,20 +7,10 @@
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>*.bcc-no-focus, *:focus, *:focus-visible { outline: none !important; } * { -webkit-tap-highlight-color: transparent; }</style>
-<style>
-    html {
-        overscroll-behavior: none;
-        overscroll-behavior-y: none;
-    }
-    html, body {
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
-    }
-</style>
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 </head>
 <body class="bg-gray-100">
-<div class="flex h-screen">
+<div class="bcc-admin-shell flex h-screen">
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
@@ -62,7 +52,7 @@
                     <label class="block text-gray-700 text-sm font-bold mb-2">Published Date</label>
                     <input type="date" name="published_date" value="{{ $announcement->published_date->format('Y-m-d') }}" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">
                 </div>
-                <div class="grid grid-cols-2 gap-4 mb-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">Start Date</label>
                         <input type="date" name="start_date" value="{{ old('start_date', $announcement->start_date?->format('Y-m-d')) }}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#002a52]">

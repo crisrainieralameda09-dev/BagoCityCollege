@@ -1,7 +1,7 @@
 <!-- BCC Chatbot Widget -->
 <div id="bcc-chat" class="fixed bottom-4 left-4 right-4 md:left-auto md:bottom-5 md:right-5 z-20 font-sans">
     <!-- Chat panel -->
-    <div id="bcc-chat-panel" class="hidden absolute bottom-16 left-0 right-0 md:left-auto md:bottom-24 md:right-0 md:w-[92vw] md:max-w-sm bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col" style="height: 480px; max-height: 70vh;">
+    <div id="bcc-chat-panel" class="hidden absolute bottom-16 left-0 right-0 md:left-auto md:bottom-24 md:right-0 md:w-[92vw] md:max-w-sm bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col">
         <!-- Header -->
         <div class="bg-[#002a52] px-4 py-3.5 flex items-center gap-3 flex-shrink-0">
             <span class="w-10 h-10 rounded-full bg-[#F5B800] text-[#002a52] flex items-center justify-center flex-shrink-0">
@@ -25,7 +25,7 @@
         <!-- Input -->
         <form id="bcc-chat-form" class="px-3 pb-3 pt-1 flex gap-2 flex-shrink-0 border-t border-gray-100 bg-white">
             <input type="text" id="bcc-chat-input" autocomplete="off" placeholder="Ask about admissions, fees, programs..."
-                class="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm text-[#002a52] focus:outline-none focus:border-[#002a52] focus:ring-1 focus:ring-[#002a52]">
+                class="min-w-0 flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm text-[#002a52] focus:outline-none focus:border-[#002a52] focus:ring-1 focus:ring-[#002a52]">
             <button type="submit" class="w-9 h-9 rounded-full bg-[#002a52] hover:bg-[#002a52] text-white flex items-center justify-center transition flex-shrink-0" aria-label="Send">
                 <i class="fas fa-paper-plane text-sm"></i>
             </button>

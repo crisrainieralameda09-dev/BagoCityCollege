@@ -4,7 +4,7 @@
     x-data="{ mobileMenuOpen: false, searchOpen: false, aboutOpen: false, portalOpen: false, studentPortalOpen: false }"
     x-effect="document.documentElement.style.overflowY = (portalOpen || studentPortalOpen) ? 'hidden' : ''"
     class="bcc-header-shell">
-    <div class="bcc-header-wrap hidden lg:block">
+    <div class="bcc-header-wrap hidden xl:block">
 
         <!-- Row 1: White utility bar — brand left, links center, emergency right -->
         <div class="bcc-row1 border-b border-gray-100">
@@ -15,7 +15,7 @@
             </a>
 
             <!-- Center utility navigation -->
-            <nav class="bcc-utility-nav hidden lg:flex">
+            <nav class="bcc-utility-nav hidden xl:flex">
                 @foreach($topNavigation as $navItem)
                     @if($navItem->type === 'dropdown')
                         <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
@@ -59,7 +59,7 @@
         <nav class="bcc-bluebar">
             <div class="bcc-bluebar-inner relative">
                 <!-- Mobile brand inside blue bar (centered) -->
-                <a href="{{ url('/') }}" class="flex lg:hidden items-center justify-center gap-2 absolute left-1/2 -translate-x-1/2 max-w-[calc(100%-84px)]">
+                <a href="{{ url('/') }}" class="flex xl:hidden items-center justify-center gap-2 absolute left-1/2 -translate-x-1/2 max-w-[calc(100%-84px)]">
                     <img src="/storage/bcc_logo.png" alt="BCC Logo" class="h-8 w-8 object-contain flex-shrink-0">
                     <span
                         class="text-white font-semibold text-sm truncate">{{ $collegeConfig['name'] ?? 'Bago City College' }}</span>

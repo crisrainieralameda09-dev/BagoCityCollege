@@ -9,8 +9,6 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        *:focus, *:focus-visible { outline: none !important; }
-        * { -webkit-tap-highlight-color: transparent; }
 
         .login-left {
             background:
@@ -82,6 +80,7 @@
         }
         .back-link:hover { color: #F5B800; }
     </style>
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 </head>
 <body class="bg-[#002a52] min-h-screen">
     <div class="min-h-screen flex flex-col lg:flex-row">

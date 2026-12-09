@@ -7,20 +7,10 @@
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>*.bcc-no-focus, *:focus, *:focus-visible { outline: none !important; } * { -webkit-tap-highlight-color: transparent; }</style>
-<style>
-    html {
-        overscroll-behavior: none;
-        overscroll-behavior-y: none;
-    }
-    html, body {
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
-    }
-</style>
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 </head>
 <body class="bg-gray-100">
-<div class="flex h-screen">
+<div class="bcc-admin-shell flex h-screen">
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
@@ -39,7 +29,7 @@
             <div class="mb-4 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded">{{ session('success') }}</div>
         @endif
 
-        <div class="bg-white rounded-lg shadow overflow-hidden">
+        <div class="bg-white rounded-lg shadow overflow-x-auto" tabindex="0">
             <table class="w-full text-sm">
                 <thead class="bg-[#002a52] text-white">
                     <tr>

@@ -239,13 +239,16 @@
                 <form method="POST" action="{{ route('login.post') }}" class="space-y-5">
                     @csrf
                     <div>
-                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                        <label for="login" class="block text-sm font-semibold text-gray-700 mb-2">Username / User Code</label>
                         <div class="relative">
-                            <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                            <input type="email" id="email" name="email" required
+                            <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="login" name="login" required
                                 class="input-ice w-full pl-11 pr-4 py-3.5 rounded-xl text-gray-800 placeholder-gray-400"
-                                placeholder="Enter your email" value="{{ old('email') }}">
+                                placeholder="Enter your username or user code" value="{{ old('login') ?: old('email') }}">
                         </div>
+                        @error('login')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                        @enderror
                         @error('email')
                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -284,13 +287,7 @@
                 </div>
 
                 <div class="mt-8 pt-6 border-t border-gray-200">
-                    <p class="text-xs text-gray-400 text-center mb-3 font-semibold uppercase tracking-wider">Test Accounts</p>
-                    <div class="text-xs text-gray-500 space-y-1.5 text-center">
-                        <p><span class="font-semibold text-gray-600">Super Admin:</span> superadmin@bagocitycollege.edu.ph / password</p>
-                        <p><span class="font-semibold text-gray-600">Admin:</span> admin@bagocitycollege.edu.ph / password</p>
-                        <p><span class="font-semibold text-gray-600">Faculty:</span> faculty@bagocitycollege.edu.ph / password</p>
-                        <p><span class="font-semibold text-gray-600">Student:</span> student@bagocitycollege.edu.ph / password</p>
-                    </div>
+                    <p class="text-xs text-gray-400 text-center">Sign in with your Technopal user code and password.</p>
                 </div>
             </div>
         </div>

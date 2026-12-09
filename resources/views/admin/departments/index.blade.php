@@ -14,15 +14,18 @@
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
+    @include('partials.dashboard-topbar')
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="flex items-center justify-between mb-6">
             <div>
                 <h1 class="text-2xl font-bold text-[#002a52]">Departments</h1>
                 <p class="text-sm text-gray-500 mt-1">{{ $departments->count() }} department{{ $departments->count() === 1 ? '' : 's' }} listed</p>
             </div>
+            @if($canCreate)
             <a href="{{ route('admin.departments.create') }}" class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-5 py-2.5 rounded-full text-sm font-bold transition">
                 <i class="fas fa-plus"></i> Add Department
             </a>
+            @endif
         </div>
 
         @if(session('success'))
@@ -73,7 +76,11 @@
                     @empty
                         <tr>
                             <td colspan="6" class="px-4 py-10 text-center text-gray-500">
-                                No departments yet. <a href="{{ route('admin.departments.create') }}" class="text-[#002a52] font-semibold hover:underline">Add your first department</a>.
+                                @if($canCreate)
+                                    No departments yet. <a href="{{ route('admin.departments.create') }}" class="text-[#002a52] font-semibold hover:underline">Add your first department</a>.
+                                @else
+                                    No departments assigned to you.
+                                @endif
                             </td>
                         </tr>
                     @endforelse

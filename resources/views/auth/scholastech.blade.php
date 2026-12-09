@@ -152,13 +152,15 @@
 
                 <form method="POST" action="{{ route('login.post') }}" class="space-y-5">
                     @csrf
+                    <input type="hidden" name="portal" value="scholastech">
+                    <input type="hidden" name="expected_role" value="{{ $isStudent ? 'Student' : 'Faculty' }}">
                     <div>
-                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">{{ $isStudent ? 'Student ID Number or Email' : 'Employee ID or Email' }}</label>
                         <div class="relative">
-                            <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                            <input type="email" id="email" name="email" required
+                            <i class="fas fa-id-card absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="email" name="login" required autocomplete="username"
                                 class="input-ice w-full pl-11 pr-4 py-3.5 rounded-xl text-gray-800 placeholder-gray-400"
-                                placeholder="Enter your email" value="{{ old('email') }}">
+                                placeholder="Enter your {{ $isStudent ? 'student ID' : 'employee ID' }} or email" value="{{ old('login', old('email')) }}">
                         </div>
                         @error('email')
                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>

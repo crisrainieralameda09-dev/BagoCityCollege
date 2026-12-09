@@ -82,7 +82,7 @@
         }
 
         .bcc-brand-name {
-            font-size: 34px;
+            font-size: 26px;
             font-weight: 700;
             line-height: 1.1;
             color: #002a52;
@@ -172,7 +172,7 @@
             }
 
             .bcc-brand-name {
-                font-size: 30px;
+                font-size: 23px;
             }
 
             .bcc-brand-sub {
@@ -195,7 +195,7 @@
             }
 
             .bcc-brand-name {
-                font-size: 28px;
+                font-size: 21px;
             }
 
             .bcc-brand-sub {
@@ -248,7 +248,7 @@
             }
 
             .bcc-brand-name {
-                font-size: 22px;
+                font-size: 18px;
             }
 
             .bcc-brand-sub {
@@ -437,6 +437,29 @@
         }
     </style>
     <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    <style>
+        *.bcc-no-focus,
+        *:focus,
+        *:focus-visible {
+            outline: none !important;
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+    <style>
+        html {
+            overscroll-behavior: none;
+            overscroll-behavior-y: none;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
 </head>
 
 <body class="bg-white min-h-screen flex flex-col">

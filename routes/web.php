@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\InstitutionalOfficerController;
 use App\Http\Controllers\Admin\HistoryContentController;
 use App\Http\Controllers\Admin\MissionContentController;
 use App\Http\Controllers\Admin\PresidentContentController;
+use App\Http\Controllers\Admin\ResearchJournalController;
 use App\Http\Controllers\Admin\QaServiceController;
 use App\Http\Controllers\Admin\ScholarshipController;
 use App\Http\Controllers\Admin\ScholarshipGranteeController;
@@ -25,6 +26,8 @@ use App\Http\Controllers\Admin\SupportServiceController;
 use App\Http\Controllers\Admin\NavigationItemController;
 use App\Http\Controllers\Admin\StudentModuleContentController;
 use App\Http\Controllers\Admin\WorkAtBccController;
+use App\Http\Controllers\Admin\AccessControlController;
+use App\Http\Controllers\Admin\CourierPostController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Faculty\DashboardController as FacultyDashboardController;
 use App\Http\Controllers\HomeController;
@@ -42,7 +45,7 @@ Route::get('/support-services', [HomeController::class, 'supportServices'])->nam
 Route::get('/quality-assurance', [HomeController::class, 'qualityAssurance'])->name('quality-assurance');
 Route::get('/emergency-response', [HomeController::class, 'emergencyResponse'])->name('emergency-response');
 Route::get('/search', [HomeController::class, 'search'])->name('search');
-Route::get('/chat', [HomeController::class, 'chat'])->name('chat');
+Route::get('/chat', [HomeController::class, 'chat'])->middleware('throttle:30,1')->name('chat');
 Route::get('/announcements', [HomeController::class, 'announcements'])->name('announcements');
 Route::get('/career-development', [HomeController::class, 'careerDevelopment'])->name('career-development');
 Route::get('/guidance-counseling', [HomeController::class, 'guidanceCounseling'])->name('guidance-counseling');
@@ -58,9 +61,12 @@ Route::get('/local-government-linkages', [HomeController::class, 'localGovernmen
 Route::get('/student-payment', [HomeController::class, 'studentPayment'])->name('student-payment');
 Route::get('/office-of-student-affairs', [HomeController::class, 'officeOfStudentAffairs'])->name('office-of-student-affairs');
 Route::get('/student-organizations', [HomeController::class, 'studentOrganizations'])->name('student-organizations');
-Route::get('/bcc-chronicle', [HomeController::class, 'bccChronicle'])->name('bcc-chronicle');
+Route::get('/courier', [HomeController::class, 'bccChronicle'])->name('courier');
+Route::redirect('/bcc-chronicle', '/courier');
 Route::get('/college-yearbook', [HomeController::class, 'collegeYearbook'])->name('college-yearbook');
 Route::get('/office-of-administration', [HomeController::class, 'officeOfAdministration'])->name('office-of-administration');
+Route::get('/research-journal', [HomeController::class, 'researchJournal'])->name('research-journal');
+Route::get('/research-journal/{researchJournal}', [HomeController::class, 'researchJournalShow'])->name('research-journal.show');
 Route::get('/scholarship-programs', [HomeController::class, 'scholarshipPrograms'])->name('scholarship-programs');
 Route::get('/scholarships/{scholarship}', [HomeController::class, 'scholarshipDetail'])->name('scholarship-detail');
 
@@ -69,7 +75,7 @@ Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::get('/scholastech/student', [LoginController::class, 'scholastechStudent'])->name('scholastech.student');
 Route::get('/scholastech/faculty', [LoginController::class, 'scholastechFaculty'])->name('scholastech.faculty');
 Route::get('/grade-viewer', [LoginController::class, 'gradeViewer'])->name('grade-viewer');
-Route::post('/login', [LoginController::class, 'login'])->name('login.post');
+Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:5,1')->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
 // Dashboard routes
@@ -82,7 +88,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     // Hero Slides (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('hero-slides')->name('hero-slides.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('hero-slides')->name('hero-slides.')->group(function () {
         Route::get('/', [HeroSlideController::class, 'index'])->name('index');
         Route::get('/create', [HeroSlideController::class, 'create'])->name('create');
         Route::post('/', [HeroSlideController::class, 'store'])->name('store');
@@ -120,7 +126,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Scholarship Programs (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('scholarships')->name('scholarships.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('scholarships')->name('scholarships.')->group(function () {
         Route::get('/', [ScholarshipController::class, 'index'])->name('index');
         Route::get('/create', [ScholarshipController::class, 'create'])->name('create');
         Route::post('/', [ScholarshipController::class, 'store'])->name('store');
@@ -134,37 +140,65 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Office of Administration content (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('administration')->name('administration.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('administration')->name('administration.')->group(function () {
         Route::get('/', [AdministrationContentController::class, 'edit'])->name('edit');
         Route::put('/', [AdministrationContentController::class, 'update'])->name('update');
     });
 
+    // BCC Research Journal (Super Admin only)
+    Route::middleware('role:Super Admin|Admin')->prefix('research-journals')->name('research-journals.')->group(function () {
+        Route::get('/', [ResearchJournalController::class, 'index'])->name('index');
+        Route::get('/create', [ResearchJournalController::class, 'create'])->name('create');
+        Route::post('/', [ResearchJournalController::class, 'store'])->name('store');
+        Route::get('/{researchJournal}/edit', [ResearchJournalController::class, 'edit'])->name('edit');
+        Route::put('/{researchJournal}', [ResearchJournalController::class, 'update'])->name('update');
+        Route::delete('/{researchJournal}', [ResearchJournalController::class, 'destroy'])->name('destroy');
+    });
+
+    // The Courier posts (Super Admin only, max 10 photos per post)
+    Route::middleware('role:Super Admin|Admin')->prefix('courier-posts')->name('courier-posts.')->group(function () {
+        Route::get('/', [CourierPostController::class, 'index'])->name('index');
+        Route::post('/', [CourierPostController::class, 'store'])->name('store');
+        Route::put('/{courierPost}', [CourierPostController::class, 'update'])->name('update');
+        Route::delete('/{courierPost}', [CourierPostController::class, 'destroy'])->name('destroy');
+        Route::delete('/{courierPost}/photos/{photo}', [CourierPostController::class, 'destroyPhoto'])->name('photo.destroy');
+    });
+
+    // User Access Control (Super Admin only)
+    Route::middleware('role:Super Admin')->prefix('access-control')->name('access-control.')->group(function () {
+        Route::get('/', [AccessControlController::class, 'index'])->name('index');
+        Route::post('/tp-users', [AccessControlController::class, 'storeTpUser'])->name('tp-users.store');
+        Route::post('/sync', [AccessControlController::class, 'sync'])->name('sync');
+        Route::get('/preview', [AccessControlController::class, 'preview'])->name('preview');
+        Route::post('/', [AccessControlController::class, 'update'])->name('update');
+    });
+
     // About Page content (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('about')->name('about.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('about')->name('about.')->group(function () {
         Route::get('/', [AboutContentController::class, 'edit'])->name('edit');
         Route::put('/', [AboutContentController::class, 'update'])->name('update');
     });
 
     // History & Mandate content (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('history')->name('history.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('history')->name('history.')->group(function () {
         Route::get('/', [HistoryContentController::class, 'edit'])->name('edit');
         Route::put('/', [HistoryContentController::class, 'update'])->name('update');
     });
 
     // Mission & Vision content (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('mission')->name('mission.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('mission')->name('mission.')->group(function () {
         Route::get('/', [MissionContentController::class, 'edit'])->name('edit');
         Route::put('/{mission}', [MissionContentController::class, 'update'])->name('update');
     });
 
     // College President content (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('president')->name('president.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('president')->name('president.')->group(function () {
         Route::get('/', [PresidentContentController::class, 'edit'])->name('edit');
         Route::put('/', [PresidentContentController::class, 'update'])->name('update');
     });
 
     // Institutional Officers (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('officers')->name('officers.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('officers')->name('officers.')->group(function () {
         Route::get('/', [InstitutionalOfficerController::class, 'index'])->name('index');
         Route::get('/create', [InstitutionalOfficerController::class, 'create'])->name('create');
         Route::post('/', [InstitutionalOfficerController::class, 'store'])->name('store');
@@ -174,7 +208,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Institutional Support Services (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('services')->name('services.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('services')->name('services.')->group(function () {
         Route::get('/', [SupportServiceController::class, 'index'])->name('index');
         Route::get('/create', [SupportServiceController::class, 'create'])->name('create');
         Route::post('/', [SupportServiceController::class, 'store'])->name('store');
@@ -184,7 +218,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Quality Assurance (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('qa')->name('qa.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('qa')->name('qa.')->group(function () {
         Route::get('/', [QaServiceController::class, 'index'])->name('index');
         Route::get('/create', [QaServiceController::class, 'create'])->name('create');
         Route::post('/', [QaServiceController::class, 'store'])->name('store');
@@ -204,7 +238,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Emergency Response (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('emergency')->name('emergency.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('emergency')->name('emergency.')->group(function () {
         Route::get('/', [EmergencyController::class, 'index'])->name('index');
         Route::put('/advisory', [EmergencyController::class, 'updateAdvisory'])->name('advisory.update');
         Route::get('/units/create', [EmergencyUnitController::class, 'create'])->name('units.create');
@@ -215,7 +249,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Career Development (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('career-services')->name('career-services.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('career-services')->name('career-services.')->group(function () {
         Route::get('/', [CareerServiceController::class, 'index'])->name('index');
         Route::get('/create', [CareerServiceController::class, 'create'])->name('create');
         Route::post('/', [CareerServiceController::class, 'store'])->name('store');
@@ -225,7 +259,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Guidance & Counseling (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('guidance-services')->name('guidance-services.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('guidance-services')->name('guidance-services.')->group(function () {
         Route::get('/', [GuidanceCounselingServiceController::class, 'index'])->name('index');
         Route::get('/create', [GuidanceCounselingServiceController::class, 'create'])->name('create');
         Route::post('/', [GuidanceCounselingServiceController::class, 'store'])->name('store');
@@ -235,7 +269,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Work at BCC (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('work-at-bcc')->name('work-at-bcc.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('work-at-bcc')->name('work-at-bcc.')->group(function () {
         Route::get('/', [WorkAtBccController::class, 'index'])->name('index');
         Route::get('/create', [WorkAtBccController::class, 'create'])->name('create');
         Route::post('/', [WorkAtBccController::class, 'store'])->name('store');
@@ -245,7 +279,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Downloads (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('downloads')->name('downloads.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('downloads')->name('downloads.')->group(function () {
         Route::get('/', [DownloadController::class, 'index'])->name('index');
         Route::get('/create', [DownloadController::class, 'create'])->name('create');
         Route::post('/', [DownloadController::class, 'store'])->name('store');
@@ -255,7 +289,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Directory (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('directory')->name('directory.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('directory')->name('directory.')->group(function () {
         Route::get('/', [DirectoryController::class, 'index'])->name('index');
         Route::get('/create', [DirectoryController::class, 'create'])->name('create');
         Route::post('/', [DirectoryController::class, 'store'])->name('store');
@@ -265,7 +299,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Academic Programs (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('academic-programs')->name('academic-programs.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('academic-programs')->name('academic-programs.')->group(function () {
         Route::get('/', [AcademicProgramController::class, 'index'])->name('index');
         Route::get('/create', [AcademicProgramController::class, 'create'])->name('create');
         Route::post('/', [AcademicProgramController::class, 'store'])->name('store');
@@ -275,7 +309,7 @@ Route::middleware(['auth', 'role:Super Admin|Admin'])->prefix('admin')->name('ad
     });
 
     // Departments (Super Admin only)
-    Route::middleware('role:Super Admin')->prefix('departments')->name('departments.')->group(function () {
+    Route::middleware('role:Super Admin|Admin')->prefix('departments')->name('departments.')->group(function () {
         Route::get('/', [DepartmentController::class, 'index'])->name('index');
         Route::get('/create', [DepartmentController::class, 'create'])->name('create');
         Route::post('/', [DepartmentController::class, 'store'])->name('store');

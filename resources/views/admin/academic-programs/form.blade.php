@@ -14,6 +14,7 @@
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
+    @include('partials.dashboard-topbar')
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="bg-white rounded-lg shadow p-5">
             <h1 class="text-2xl font-bold text-[#002a52] mb-6">{{ $program->exists ? 'Edit Program' : 'Add Program' }}</h1>

@@ -281,6 +281,13 @@ class HomeController extends Controller
         ]);
     }
 
+    private function isSafeUrl(string $url): bool
+    {
+        // Only allow site-relative paths or https URLs — blocks javascript:/data: injection.
+        return str_starts_with($url, '/') && ! str_starts_with($url, '//')
+            || str_starts_with($url, 'https://');
+    }
+
     private function chatSuggestions(): array
     {
         return Faq::active()->orderBy('sort_order')->limit(6)->pluck('question')->all();
@@ -299,7 +306,7 @@ class HomeController extends Controller
         $pages = NavigationItem::where('is_active', true)->whereNotNull('url')->where('url', '!=', '#')
             ->get()->map(fn ($n) => '- '.$n->label.' → '.$n->url)->unique()->implode("\n");
 
-        $system = "You are TOTO, the official assistant chatbot of Bago City College (BCC) website. "
+        $system = "You are BCC Infobot, the official assistant chatbot of Bago City College (BCC) website. "
             ."Answer visitor questions helpfully and briefly (2-4 sentences max) using the FAQ knowledge and page list below. "
             ."When the question relates to a specific page/module, set link_url and link_label so the visitor can be routed there. "
             ."Only use link URLs from the page list or FAQ pages; use null if none fits. "
@@ -309,7 +316,11 @@ class HomeController extends Controller
             ."\n\nFAQ KNOWLEDGE:\n".$faqs."\n\nWEBSITE PAGES:\n".$pages;
 
         try {
-            $response = \Illuminate\Support\Facades\Http::timeout(20)->withoutVerifying()->post(
+            $http = \Illuminate\Support\Facades\Http::timeout(20);
+            if (app()->environment('local')) {
+                $http = $http->withoutVerifying();
+            }
+            $response = $http->post(
                 'https://generativelanguage.googleapis.com/v1beta/models/'.config('services.gemini.model').':generateContent?key='.$apiKey,
                 [
                     'system_instruction' => ['parts' => [['text' => $system]]],
@@ -332,7 +343,7 @@ class HomeController extends Controller
             }
 
             $link = null;
-            if (! empty($data['link_url'])) {
+            if (! empty($data['link_url']) && $this->isSafeUrl($data['link_url'])) {
                 $link = ['url' => $data['link_url'], 'label' => $data['link_label'] ?: 'Open page'];
             }
 
@@ -603,7 +614,7 @@ class HomeController extends Controller
         $module = StudentModuleContent::payloadFor('bcc-chronicle');
 
         $aboutContent = AboutContent::where('is_active', true)->first();
-        $announcements = Announcement::active()->latest('published_date')->take(6)->get();
+        $posts = \App\Models\CourierPost::with('photos')->active()->get();
 
         return view('bcc-chronicle', compact(
             'collegeConfig',
@@ -611,8 +622,29 @@ class HomeController extends Controller
             'mainNavigation',
             'module',
             'aboutContent',
-            'announcements'
+            'posts'
         ));
+    }
+
+    public function researchJournal(): View
+    {
+        $collegeConfig = config('college');
+        $topNavigation = NavigationItem::byLocation('top')->topLevel()->active()->with('children')->get();
+        $mainNavigation = NavigationItem::byLocation('main')->topLevel()->active()->with('children')->get();
+        $journals = \App\Models\ResearchJournal::active()->get();
+
+        return view('research-journal', compact('collegeConfig', 'topNavigation', 'mainNavigation', 'journals'));
+    }
+
+    public function researchJournalShow(\App\Models\ResearchJournal $researchJournal): View
+    {
+        abort_unless($researchJournal->is_active, 404);
+
+        $collegeConfig = config('college');
+        $topNavigation = NavigationItem::byLocation('top')->topLevel()->active()->with('children')->get();
+        $mainNavigation = NavigationItem::byLocation('main')->topLevel()->active()->with('children')->get();
+
+        return view('research-journal-show', compact('collegeConfig', 'topNavigation', 'mainNavigation', 'researchJournal'));
     }
 
     public function officeOfAdministration(): View

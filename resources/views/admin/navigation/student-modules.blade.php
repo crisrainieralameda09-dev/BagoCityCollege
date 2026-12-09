@@ -14,6 +14,7 @@
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
+    @include('partials.dashboard-topbar')
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         @if(session('success'))
         <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">

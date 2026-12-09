@@ -35,6 +35,14 @@ return [
         ],
     ],
 
+    'technopal' => [
+        'url' => env('TECHNOPAL_API_URL'),
+        'method' => env('TECHNOPAL_API_METHOD', 'GET'),
+        'token' => env('TECHNOPAL_API_TOKEN'),
+        'payload' => [],
+        'app_url' => env('TECHNOPAL_APP_URL', 'https://bagocitycollege.com'),
+    ],
+
     'gemini' => [
         'api_key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-2.5-flash'),

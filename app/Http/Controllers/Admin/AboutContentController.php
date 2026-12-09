@@ -14,7 +14,7 @@ class AboutContentController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
     {
-        return ['role:Super Admin'];
+        return ['role:Super Admin|Admin'];
     }
 
     public function edit(): View

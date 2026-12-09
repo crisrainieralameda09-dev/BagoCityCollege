@@ -121,7 +121,7 @@
                 </span>
                 <div>
                     <h3 class="font-extrabold text-lg">Need help or have questions?</h3>
-                    <p class="text-blue-100 text-sm mt-1">Visit the Office of Administration for details, or ask TOTO — the BCC assistant — using the chat button at the bottom right of the page.</p>
+                    <p class="text-blue-100 text-sm mt-1">Visit the Office of Administration for details, or ask BCC Infobot — the BCC assistant — using the chat button at the bottom right of the page.</p>
                 </div>
                 <a href="{{ route('office-of-administration') }}" class="md:ml-auto inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-5 py-2.5 rounded-full text-sm font-bold transition flex-shrink-0">
                     Office of Administration <i class="fas fa-arrow-right text-xs"></i>

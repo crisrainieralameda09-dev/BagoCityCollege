@@ -13,7 +13,7 @@ class GuidanceCounselingServiceController extends Controller implements HasMiddl
 {
     public static function middleware(): array
     {
-        return ['role:Super Admin'];
+        return ['role:Super Admin|Admin'];
     }
 
     public function index(): View

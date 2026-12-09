@@ -17,23 +17,31 @@ class DepartmentController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
     {
-        return ['role:Super Admin'];
+        return ['role:Super Admin|Admin'];
     }
 
     // Department CRUD
     public function index(): View
     {
-        $departments = Department::orderBy('sort_order')->orderBy('name')->get();
-        return view('admin.departments.index', compact('departments'));
+        $query = Department::orderBy('sort_order')->orderBy('name');
+        $allowedSlugs = $this->allowedDepartmentSlugs();
+        if ($allowedSlugs !== null) {
+            $query->whereIn('slug', $allowedSlugs);
+        }
+        $departments = $query->get();
+        $canCreate = $this->canManageAllDepartments();
+        return view('admin.departments.index', compact('departments', 'canCreate'));
     }
 
     public function create(): View
     {
+        abort_unless($this->canManageAllDepartments(), 403);
         return view('admin.departments.form', ['department' => new Department()]);
     }
 
     public function store(Request $request): RedirectResponse
     {
+        abort_unless($this->canManageAllDepartments(), 403);
         $data = $this->validatedDepartment($request);
         $data['slug'] = Str::slug($data['name']);
 
@@ -48,12 +56,14 @@ class DepartmentController extends Controller implements HasMiddleware
 
     public function edit(Department $department): View
     {
+        $this->authorizeDepartment($department);
         $department->load(['posters', 'achievements']);
         return view('admin.departments.form', compact('department'));
     }
 
     public function update(Request $request, Department $department): RedirectResponse
     {
+        $this->authorizeDepartment($department);
         $data = $this->validatedDepartment($request);
         $data['slug'] = Str::slug($data['name']);
 
@@ -71,6 +81,7 @@ class DepartmentController extends Controller implements HasMiddleware
 
     public function destroy(Department $department): RedirectResponse
     {
+        $this->authorizeDepartment($department);
         if ($department->image_path && !str_starts_with($department->image_path, 'http')) {
             Storage::disk('public')->delete($department->image_path);
         }
@@ -98,6 +109,7 @@ class DepartmentController extends Controller implements HasMiddleware
     // Poster Management
     public function storePoster(Request $request, Department $department): RedirectResponse
     {
+        $this->authorizeDepartment($department);
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
@@ -119,6 +131,7 @@ class DepartmentController extends Controller implements HasMiddleware
 
     public function updatePoster(Request $request, Department $department, DepartmentPoster $poster): RedirectResponse
     {
+        $this->authorizeDepartment($department);
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
@@ -145,6 +158,7 @@ class DepartmentController extends Controller implements HasMiddleware
 
     public function destroyPoster(Department $department, DepartmentPoster $poster): RedirectResponse
     {
+        $this->authorizeDepartment($department);
         if ($poster->image_path && !str_starts_with($poster->image_path, 'http')) {
             Storage::disk('public')->delete($poster->image_path);
         }
@@ -157,6 +171,7 @@ class DepartmentController extends Controller implements HasMiddleware
     // Achievement Management
     public function storeAchievement(Request $request, Department $department): RedirectResponse
     {
+        $this->authorizeDepartment($department);
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
@@ -178,6 +193,7 @@ class DepartmentController extends Controller implements HasMiddleware
 
     public function updateAchievement(Request $request, Department $department, DepartmentAchievement $achievement): RedirectResponse
     {
+        $this->authorizeDepartment($department);
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
@@ -204,6 +220,7 @@ class DepartmentController extends Controller implements HasMiddleware
 
     public function destroyAchievement(Department $department, DepartmentAchievement $achievement): RedirectResponse
     {
+        $this->authorizeDepartment($department);
         if ($achievement->image_path && !str_starts_with($achievement->image_path, 'http')) {
             Storage::disk('public')->delete($achievement->image_path);
         }
@@ -211,6 +228,39 @@ class DepartmentController extends Controller implements HasMiddleware
         $achievement->delete();
 
         return redirect()->route('admin.departments.edit', $department)->with('success', 'Achievement deleted successfully.');
+    }
+
+    /**
+     * Slugs of departments the current user may manage.
+     * Returns null when unrestricted (Super Admin, Admin role, or no grants).
+     */
+    private function allowedDepartmentSlugs(): ?array
+    {
+        $user = auth()->user();
+        if (! $user || $user->hasRole('Super Admin')) {
+            return null;
+        }
+
+        $keys = \App\Models\ModuleAccess::keysForUser($user);
+        if (count($keys) === 0 || in_array('academics', $keys)) {
+            return null;
+        }
+
+        return array_values(array_filter(array_map(
+            fn ($k) => str_starts_with($k, 'dept.') ? substr($k, 5) : null,
+            $keys
+        )));
+    }
+
+    private function canManageAllDepartments(): bool
+    {
+        return $this->allowedDepartmentSlugs() === null;
+    }
+
+    private function authorizeDepartment(Department $department): void
+    {
+        $allowed = $this->allowedDepartmentSlugs();
+        abort_if($allowed !== null && ! in_array($department->slug, $allowed), 403);
     }
 
     private function validatedDepartment(Request $request): array

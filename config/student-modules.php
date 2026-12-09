@@ -82,13 +82,13 @@ return [
     ],
 
     'bcc-chronicle' => [
-        'label' => 'The BCC Chronicle',
+        'label' => 'The Courier',
         'payload' => [
             'banner_subtitle' => 'The student voice of Bago City College — stories, announcements, and campus happenings.',
             'section_label' => 'Latest Stories',
-            'section_title' => 'From the Chronicle',
+            'section_title' => 'From the Courier',
             'empty_title' => 'No stories yet',
-            'empty_text' => 'The BCC Chronicle will feature the latest campus stories and announcements soon.',
+            'empty_text' => 'The Courier will feature the latest campus stories and announcements soon.',
         ],
     ],
 

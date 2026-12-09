@@ -8,8 +8,8 @@
                 <i class="fas fa-robot text-lg"></i>
             </span>
             <div class="min-w-0">
-                <p class="text-white font-bold text-sm leading-tight">TOTO</p>
-                <p class="text-blue-200 text-[11px] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span>BCC Assistant — Online</p>
+                <p class="text-white font-bold text-sm leading-tight">BCC Infobot</p>
+                <p class="text-blue-200 text-[11px] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span>Campus AI Technology</p>
             </div>
             <button id="bcc-chat-close" class="ml-auto text-white/70 hover:text-white transition-colors" aria-label="Close chat">
                 <i class="fas fa-times text-lg"></i>
@@ -91,7 +91,8 @@
         bubble.innerHTML = esc(text).replace(/\n/g, '<br>');
         if (link && link.url) {
             var a = document.createElement('a');
-            a.href = link.url;
+            var safeUrl = (link.url.charAt(0) === '/' || link.url.indexOf('https://') === 0) ? link.url : '#';
+            a.href = safeUrl;
             a.className = 'mt-2 inline-flex items-center gap-1.5 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] text-xs font-bold px-3 py-1.5 rounded-full transition';
             a.innerHTML = '<i class="fas fa-arrow-right text-[10px]"></i> ' + esc(link.label || 'Open page');
             bubble.appendChild(document.createElement('br'));
@@ -120,7 +121,7 @@
     function greet() {
         if (greeted) return;
         greeted = true;
-        addMsg('Hi! I\'m TOTO, your BCC assistant. Ask me about admissions, scholarships, payments, programs, or any college service — I can also take you to the right page.', true);
+        addMsg('Hi! I\'m BCC Infobot, your BCC assistant. Ask me about admissions, scholarships, payments, programs, or any college service — I can also take you to the right page.', true);
         fetch(@json(route('chat')), { headers: { 'Accept': 'application/json' } })
             .then(function (r) { return r.json(); })
             .then(function (d) { renderSuggestions(d.suggestions); })

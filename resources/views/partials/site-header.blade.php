@@ -1,5 +1,44 @@
 <!-- Sticky two-tier header -->
-@php $departments = \App\Models\Department::active()->get(); @endphp
+@php
+    $departments = \App\Models\Department::active()->get();
+    $navUser = auth()->user();
+    $navRestrictedKeys = [];
+    $navRestricted = false;
+    if ($navUser && ! $navUser->hasRole('Super Admin')) {
+        $navRestrictedKeys = \App\Models\ModuleAccess::keysForUser($navUser);
+        $navRestricted = count($navRestrictedKeys) > 0;
+    }
+    $navDeptSlugs = $navRestricted
+        ? array_values(array_filter(array_map(fn ($k) => str_starts_with($k, 'dept.') ? substr($k, 5) : null, $navRestrictedKeys)))
+        : [];
+    if ($navRestricted) {
+        $departments = $departments->filter(fn ($d) => in_array($d->slug, $navDeptSlugs))->values();
+    }
+    $navProgDeptCache = [];
+    $navItemAllowed = function ($url) use ($navRestricted, $navRestrictedKeys, $navDeptSlugs, &$navProgDeptCache) {
+        if (! $navRestricted || ! $url) {
+            return true;
+        }
+        if (preg_match('~^/academics/([^/?#]+)~', $url, $m)) {
+            if (! array_key_exists($m[1], $navProgDeptCache)) {
+                $navItem = \App\Models\NavigationItem::where('url', '/academics/' . $m[1])->first();
+                $deptSlug = null;
+                if ($navItem && $navItem->parent) {
+                    $dept = \App\Models\Department::where('name', $navItem->parent->label)->first();
+                    $deptSlug = $dept?->slug;
+                }
+                $navProgDeptCache[$m[1]] = $deptSlug;
+            }
+            $deptSlug = $navProgDeptCache[$m[1]];
+
+            return ($deptSlug && in_array($deptSlug, $navDeptSlugs)) || in_array('academics', $navRestrictedKeys);
+        }
+        if (preg_match('~^/departments/([^/?#]+)~', $url, $m)) {
+            return in_array($m[1], $navDeptSlugs);
+        }
+        return true;
+    };
+@endphp
 <header
     x-data="{ mobileMenuOpen: false, searchOpen: false, aboutOpen: false, portalOpen: false, studentPortalOpen: false }"
     x-effect="document.documentElement.style.overflowY = (portalOpen || studentPortalOpen) ? 'hidden' : ''"
@@ -11,7 +50,7 @@
             <!-- Brand -->
             <a href="{{ url('/') }}" class="bcc-brand flex items-center gap-2.5 flex-shrink-0">
                 <img src="/storage/bcc_logo.png" alt="BCC Logo" class="bcc-brand-logo">
-                <span class="bcc-brand-sub">{{ $collegeConfig['name'] ?? 'Bago City College' }}</span>
+                <span class="bcc-brand-name">{{ $collegeConfig['name'] ?? 'Bago City College' }}</span>
             </a>
 
             <!-- Center utility navigation -->
@@ -29,7 +68,7 @@
                                 x-transition:leave-end="opacity-0"
                                 class="absolute left-1/2 -translate-x-1/2 top-full z-50 pt-1">
                                 <div class="w-56 bg-white rounded-lg shadow-xl border border-gray-100 py-2">
-                                    @foreach($navItem->children as $child)
+                                    @foreach($navItem->children->where('is_active', true)->filter(fn ($c) => $navItemAllowed($c->url)) as $child)
                                         @if($child->url === '#bcc-portal')
                                             <button @click="portalOpen = true; open = false"
                                                 class="bcc-drop-link w-full text-left">{{ $child->label }}</button>
@@ -62,7 +101,7 @@
                 <a href="{{ url('/') }}" class="flex xl:hidden items-center justify-center gap-2 absolute left-1/2 -translate-x-1/2 max-w-[calc(100%-84px)]">
                     <img src="/storage/bcc_logo.png" alt="BCC Logo" class="h-8 w-8 object-contain flex-shrink-0">
                     <span
-                        class="text-white font-semibold text-sm truncate">{{ $collegeConfig['name'] ?? 'Bago City College' }}</span>
+                        class="text-white font-bold text-base truncate">{{ $collegeConfig['name'] ?? 'Bago City College' }}</span>
                 </a>
 
                 <div class="bcc-bluebar-primary">
@@ -96,7 +135,7 @@
                                                         class="bcc-drop-link">{{ $department->name }}</a>
                                                 @endforeach
                                             @else
-                                                @foreach($navItem->children as $child)
+                                                @foreach($navItem->children->where('is_active', true)->filter(fn ($c) => $navItemAllowed($c->url)) as $child)
                                                     <a href="{{ $child->url }}" class="bcc-drop-link">{{ $child->label }}</a>
                                                 @endforeach
                                             @endif
@@ -243,7 +282,7 @@
                                         class="block px-3 py-2 text-[14px] text-blue-100 hover:text-white hover:bg-white/10 rounded transition">{{ $department->name }}</a>
                                 @endforeach
                             @else
-                                @foreach($navItem->children as $child)
+                                @foreach($navItem->children->where('is_active', true)->filter(fn ($c) => $navItemAllowed($c->url)) as $child)
                                     <a href="{{ $child->url }}"
                                         class="block px-3 py-2 text-[14px] text-blue-100 hover:text-white hover:bg-white/10 rounded transition">{{ $child->label }}</a>
                                 @endforeach
@@ -267,7 +306,7 @@
                     <div class="mb-2">
                         <p class="px-3 py-1.5 text-white/90 font-semibold text-base">{{ $navItem->label }}</p>
                         <div class="pl-4 space-y-0.5">
-                            @foreach($navItem->children as $child)
+                            @foreach($navItem->children->where('is_active', true)->filter(fn ($c) => $navItemAllowed($c->url)) as $child)
                                 @if($child->url === '#bcc-portal')
                                     <button @click="portalOpen = true; mobileMenuOpen = false"
                                         class="block w-full text-left px-3 py-1.5 text-[14px] text-blue-100 hover:text-white transition">{{ $child->label }}</button>

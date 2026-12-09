@@ -14,6 +14,8 @@
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
+    @include('partials.dashboard-topbar', ['title' => ($isSuperAdmin ?? false) ? 'Super Admin Dashboard' : 'Admin Dashboard'])
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <h1 class="text-3xl font-bold text-[#002a52] mb-6">
             {{ $isSuperAdmin ? 'Super Admin' : 'Admin' }} Dashboard

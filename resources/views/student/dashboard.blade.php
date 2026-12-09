@@ -14,7 +14,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
                 <div class="flex items-center gap-3">
-                    <img src="/storage/bcc_logo.png" alt="BCC Logo" class="h-10 w-10 object-contain rounded-full bg-white p-1">
+                    <img src="/storage/bcc_logo.png" alt="BCC Logo" class="h-10 w-10 object-contain">
                     <span class="font-bold text-xl">BCC Student Portal</span>
                 </div>
                 <div class="flex items-center gap-4">

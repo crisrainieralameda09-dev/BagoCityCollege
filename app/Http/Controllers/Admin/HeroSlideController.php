@@ -14,7 +14,7 @@ class HeroSlideController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
     {
-        return ['role:Super Admin'];
+        return ['role:Super Admin|Admin'];
     }
 
     public function index(): View
@@ -97,6 +97,8 @@ class HeroSlideController extends Controller implements HasMiddleware
 
     private function storeSlideImage($file): string
     {
+        // Store the original file untouched — the hero displays it at its
+        // natural aspect ratio (no crop, no resize, no distortion).
         return $file->store('slides', 'public');
     }
 }

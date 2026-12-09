@@ -14,6 +14,7 @@
 @include('admin.partials.sidebar')
 <div class="flex-1 min-w-0 overflow-y-auto">
 
+    @include('partials.dashboard-topbar')
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="mb-6">
             <h1 class="text-2xl font-bold text-[#002a52]">Mission &amp; Vision</h1>

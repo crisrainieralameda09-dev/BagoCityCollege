@@ -14,7 +14,7 @@ class InstitutionalOfficerController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
     {
-        return ['role:Super Admin'];
+        return ['role:Super Admin|Admin'];
     }
 
     public function index(): View

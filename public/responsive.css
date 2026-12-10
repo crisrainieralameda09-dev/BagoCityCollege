@@ -1,0 +1,137 @@
+/* Shared reflow rules for public pages and standalone dashboards. */
+:root {
+    --bcc-viewport-height: 100vh;
+}
+@supports (height: 100dvh) {
+    :root { --bcc-viewport-height: 100dvh; }
+}
+
+:focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+}
+
+.grid > *, fieldset, .flex > input, .flex > select {
+    min-inline-size: 0;
+}
+
+h1, h2, h3, p, td, label {
+    overflow-wrap: anywhere;
+}
+
+input, select, textarea, video, iframe {
+    max-inline-size: 100%;
+}
+
+.bcc-admin-shell, .bcc-admin-shell > aside {
+    height: var(--bcc-viewport-height);
+}
+
+.bcc-admin-shell > .flex-1 {
+    container-type: inline-size;
+}
+
+@container (max-width: 48rem) {
+    .bcc-admin-shell .grid.md\:grid-cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 32rem) {
+    .bcc-admin-shell .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .bcc-admin-shell .grid > * {
+        grid-column: auto;
+    }
+    .bcc-admin-shell .flex.justify-between {
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+}
+
+.fixed.inset-0.flex.items-center > .bg-white {
+    max-block-size: calc(var(--bcc-viewport-height) - 2rem);
+    overflow-y: auto;
+}
+
+#bcc-chat-panel {
+    height: min(30rem, 70vh, calc(var(--bcc-viewport-height) - 8rem));
+}
+#bcc-chat-messages {
+    min-block-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.bcc-header-shell .bcc-row1, .bcc-header-shell .bcc-utility-nav {
+    flex-wrap: wrap;
+}
+.bcc-header-shell .bcc-bluebar {
+    height: auto;
+    min-height: 3.5rem;
+}
+.bcc-header-shell .bcc-bluebar-inner {
+    min-height: inherit;
+}
+.bcc-header-shell .bcc-bluebar-primary {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: .25rem;
+}
+
+@media (max-width: 79.999rem) {
+    .bcc-header-shell .bcc-bluebar-inner { justify-content: space-between; }
+}
+@media (max-width: 39.999rem) {
+    .bcc-header-shell .bcc-bluebar { min-height: 2.875rem; }
+}
+@media (max-height: 35rem) {
+    #bcc-chat-callout { display: none; }
+}
+
+/* Keep the desktop composition proportional between the drawer breakpoint and the design width. */
+@media (min-width: 80rem) {
+    :root {
+        --bcc-desktop-unit: clamp(.8rem, .84vw, 1rem);
+    }
+
+    .bcc-header-shell .bcc-header-wrap { max-width: calc(93.75 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-row1 {
+        min-height: calc(5.25 * var(--bcc-desktop-unit));
+        column-gap: calc(4 * var(--bcc-desktop-unit));
+    }
+    .bcc-header-shell .bcc-brand-logo {
+        width: calc(3.5 * var(--bcc-desktop-unit));
+        height: calc(3.5 * var(--bcc-desktop-unit));
+    }
+    .bcc-header-shell .bcc-brand-sub { font-size: var(--bcc-desktop-unit); }
+    .bcc-header-shell .bcc-utility-nav { gap: calc(.875 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-utility-link { font-size: calc(.9375 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-emergency {
+        height: calc(1.75 * var(--bcc-desktop-unit));
+        padding-inline: var(--bcc-desktop-unit);
+        font-size: calc(.75 * var(--bcc-desktop-unit));
+    }
+    .bcc-header-shell .bcc-bluebar-shell { max-width: calc(81.25 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-bluebar { min-height: calc(3.5 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-bluebar-primary { column-gap: calc(3 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-nav-link { font-size: calc(.8125 * var(--bcc-desktop-unit)); }
+    .bcc-header-shell .bcc-search-btn { font-size: var(--bcc-desktop-unit); }
+
+    #bcc-news > div {
+        max-width: calc(95 * var(--bcc-desktop-unit));
+        padding-inline: calc(2 * var(--bcc-desktop-unit));
+    }
+    #bcc-news h2 { font-size: calc(2.25 * var(--bcc-desktop-unit)); line-height: 1.12; }
+    #bcc-chat-toggle {
+        width: calc(3.5 * var(--bcc-desktop-unit));
+        height: calc(3.5 * var(--bcc-desktop-unit));
+    }
+    #bcc-chat-callout {
+        width: calc(12 * var(--bcc-desktop-unit));
+        right: calc(4.5 * var(--bcc-desktop-unit));
+        padding: var(--bcc-desktop-unit) calc(1.25 * var(--bcc-desktop-unit));
+    }
+    #bcc-chat-callout p:first-child { font-size: calc(1.5 * var(--bcc-desktop-unit)); }
+    #bcc-chat-callout p + p { font-size: calc(.75 * var(--bcc-desktop-unit)); }
+}

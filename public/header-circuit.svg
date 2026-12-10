@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" width="360" height="140" fill="none">
+  <style>
+    .pulse { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse { opacity: 1; animation: travel 5s linear infinite; }
+      .delayed { animation-delay: -2.5s; }
+      @keyframes travel { from { stroke-dashoffset: 12; } to { stroke-dashoffset: -100; } }
+    }
+  </style>
+  <defs>
+    <path id="upper" pathLength="100" d="M0 24 H64 L88 48 H172 L194 26 H276"/>
+    <path id="lower" pathLength="100" d="M0 118 H120 L146 92 H242 L266 116 H330"/>
+  </defs>
+  <g stroke="#4b5563" stroke-linecap="square">
+    <use href="#upper" stroke-width="4"/>
+    <path d="M0 36 H56 L78 58 H164 L188 34 H260 M16 48 H48 L68 68 H142" stroke-width="1.5"/>
+    <path d="M0 78 H92 L114 56 H204 L224 76 H298" stroke-width="2.5"/>
+    <path d="M0 90 H84 L106 68 H196 L218 90 H282" stroke-width="1.4"/>
+    <path d="M24 106 H76 L98 84 H158" stroke-width="1.5"/>
+    <use href="#lower" stroke-width="3.5"/>
+    <path d="M0 128 H114 L138 104 H234" stroke-width="1.5"/>
+  </g>
+  <g fill="#4b5563">
+    <path d="M22 14h4v4h-4z M30 14h4v4h-4z M38 14h4v4h-4z M46 14h4v4h-4z M146 110h4v4h-4z M154 110h4v4h-4z M162 110h4v4h-4z M170 110h4v4h-4z"/>
+    <path d="M110 16h8l10 10h-8z M124 16h8l10 10h-8z M138 16h8l10 10h-8z M152 16h8l10 10h-8z M248 124h8l10 -10h-8z M262 124h8l10 -10h-8z M276 124h8l10 -10h-8z"/>
+    <circle cx="16" cy="48" r="3"/><circle cx="24" cy="106" r="3"/>
+  </g>
+  <g stroke="#0085ac" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 100">
+    <use href="#upper" class="pulse"/><use href="#lower" class="pulse delayed"/>
+  </g>
+  <g fill="white" stroke="#4b5563" stroke-width="1.8">
+    <circle cx="276" cy="26" r="3.5"/><circle cx="260" cy="34" r="3"/>
+    <circle cx="142" cy="68" r="3"/><circle cx="298" cy="76" r="3.5"/>
+    <circle cx="282" cy="90" r="3"/><circle cx="158" cy="84" r="3"/>
+    <circle cx="330" cy="116" r="3.5"/><circle cx="234" cy="104" r="3"/>
+  </g>
+</svg>

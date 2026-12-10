@@ -1,0 +1,41 @@
+<?php
+
+// Registry of controllable website modules for per-user access control.
+// 'route' is matched against the current route name; 'prefix' routes match by URI prefix.
+
+return [
+    'home' => ['label' => 'Home', 'route' => 'home'],
+    'history-mandate' => ['label' => 'History & Mandate', 'route' => 'history-mandate'],
+    'mission-vision' => ['label' => 'Mission & Vision', 'route' => 'mission-vision'],
+    'president' => ['label' => 'Office of the President', 'route' => 'president'],
+    'about' => ['label' => 'About BCC', 'route' => 'about'],
+    'institutional-officers' => ['label' => 'Institutional Officers', 'route' => 'institutional-officers'],
+    'support-services' => ['label' => 'Support Services', 'route' => 'support-services'],
+    'quality-assurance' => ['label' => 'Quality Assurance', 'route' => 'quality-assurance'],
+    'emergency-response' => ['label' => 'Emergency Response', 'route' => 'emergency-response'],
+    'announcements' => ['label' => 'Announcements', 'route' => 'announcements'],
+    'career-development' => ['label' => 'Career Development', 'route' => 'career-development'],
+    'guidance-counseling' => ['label' => 'Guidance & Counseling', 'route' => 'guidance-counseling'],
+    'work-at-bcc' => ['label' => 'Work at BCC', 'route' => 'work-at-bcc'],
+    'downloads' => ['label' => 'Downloads', 'route' => 'downloads'],
+    'directory' => ['label' => 'Directory', 'route' => 'directory'],
+    'academics' => ['label' => 'Academics', 'route' => 'academics'],
+    'academic-program' => ['label' => 'Academic Program (detail)', 'route' => 'academic-program'],
+    'department' => ['label' => 'Department (detail)', 'route' => 'department'],
+    'admission-requirements' => ['label' => 'Admission Requirements', 'route' => 'admission-requirements'],
+    'community-extension-services' => ['label' => 'Community Extension Services', 'route' => 'community-extension-services'],
+    'local-government-linkages' => ['label' => 'External Linkages', 'route' => 'local-government-linkages'],
+    'student-payment' => ['label' => 'Student Payment', 'route' => 'student-payment'],
+    'office-of-student-affairs' => ['label' => 'Office of Student Affairs', 'route' => 'office-of-student-affairs'],
+    'student-organizations' => ['label' => 'Student Organizations', 'route' => 'student-organizations'],
+    'bcc-chronicle' => ['label' => 'The BCC Chronicle', 'route' => 'bcc-chronicle'],
+    'college-yearbook' => ['label' => 'College Yearbook', 'route' => 'college-yearbook'],
+    'scholarship-programs' => ['label' => 'Scholarship Programs', 'route' => 'scholarship-programs'],
+    'scholarship-detail' => ['label' => 'Scholarship (detail)', 'route' => 'scholarship-detail'],
+    'office-of-administration' => ['label' => 'Office of Admission', 'route' => 'office-of-administration'],
+    'scholastech-student' => ['label' => 'ScholasTech Student Login', 'route' => 'scholastech.student'],
+    'scholastech-faculty' => ['label' => 'ScholasTech Faculty Login', 'route' => 'scholastech.faculty'],
+    'grade-viewer' => ['label' => 'Student Grade Viewer', 'route' => 'grade-viewer'],
+    'research-journal' => ['label' => 'BCC Research Journal', 'route' => 'research-journal'],
+    'courier' => ['label' => 'The Courier', 'route' => 'courier'],
+];

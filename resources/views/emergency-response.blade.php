@@ -1,0 +1,90 @@
+@extends('layouts.site')
+
+@section('title', 'Emergency Response - Bago City College')
+
+@section('content')
+    @include('partials.college-page-banner', [
+        'bannerVariant' => 'emergency',
+        'breadcrumb' => 'Emergency Response',
+        'eyebrow' => '24/7 Assistance',
+        'heading' => 'Emergency Response',
+        'subtitle' => 'Emergency advisories and contact directory for '.($collegeConfig['name'] ?? 'Bago City College').'. In case of emergency, call the numbers below immediately.',
+    ])
+
+    <section class="bg-gray-50 py-8 sm:py-12 lg:py-14">
+        <div class="mx-auto max-w-[100rem] space-y-7 px-4 sm:px-6 lg:space-y-9 lg:px-10">
+
+            <!-- Advisory -->
+            @if($advisory && count($advisory->paragraphs()) > 0)
+                <div class="bg-white rounded-2xl shadow-xl shadow-red-900/5 overflow-hidden border border-red-100">
+                    <div class="bg-gradient-to-r from-[#b91c1c] to-[#7f1d1d] px-5 sm:px-8 lg:px-10 py-4 flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-[#F5B800] text-[#7f1d1d] flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </span>
+                        <h2 class="text-white text-lg md:text-xl font-extrabold">{{ $advisory->title }}</h2>
+                    </div>
+                    <div class="px-5 py-6 sm:px-8 lg:px-10 lg:py-8">
+                        <div class="space-y-4 text-[14px] leading-[1.8] text-gray-700">
+                            @foreach($advisory->paragraphs() as $para)
+                                <p>{{ $para }}</p>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            <!-- Emergency Units Directory -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-10 h-10 rounded-xl bg-[#b91c1c] text-white flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-phone-volume"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-extrabold text-[#7f1d1d]">Emergency Units &amp; Hotlines</h2>
+                        <p class="text-xs text-gray-500">Tap a number to call</p>
+                    </div>
+                    <div class="flex-1 h-px ml-4 bg-gradient-to-r from-[#b91c1c]/40 to-transparent"></div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                    @forelse($units as $unit)
+                        <div class="bg-white rounded-2xl shadow-lg shadow-blue-900/5 overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                            <div class="h-2 bg-gradient-to-r from-[#7f1d1d] via-[#b91c1c] to-[#F5B800]"></div>
+                            <div class="px-5 pt-5 pb-5">
+                                <div class="flex items-start gap-4">
+                                    <span class="w-12 h-12 rounded-xl bg-[#b91c1c]/10 text-[#b91c1c] flex items-center justify-center flex-shrink-0">
+                                        <i class="fas {{ $unit->icon }}"></i>
+                                    </span>
+                                    <div class="min-w-0 flex-1">
+                                        <h3 class="font-extrabold text-gray-800 leading-snug">{{ $unit->name }}</h3>
+                                        @if($unit->address)
+                                            <p class="text-[12px] text-gray-500 mt-0.5 flex items-center gap-1"><i class="fas fa-map-marker-alt text-[10px]"></i>{{ $unit->address }}</p>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="mt-4 space-y-2">
+                                    @if($unit->landline)
+                                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $unit->landline) }}" class="flex items-center justify-between bg-[#b91c1c] hover:bg-[#991b1b] text-white rounded-xl px-4 py-2.5 transition group">
+                                            <span class="text-[12px] font-bold uppercase tracking-wide flex items-center gap-2"><i class="fas fa-phone"></i> Landline</span>
+                                            <span class="font-extrabold">{{ $unit->landline }}</span>
+                                        </a>
+                                    @endif
+                                    @if($unit->mobile)
+                                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $unit->mobile) }}" class="flex items-center justify-between bg-gray-100 hover:bg-[#F5B800] hover:text-[#7f1d1d] text-gray-700 rounded-xl px-4 py-2.5 transition">
+                                            <span class="text-[12px] font-bold uppercase tracking-wide flex items-center gap-2"><i class="fas fa-mobile-alt"></i> Mobile</span>
+                                            <span class="font-extrabold">{{ $unit->mobile }}</span>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="col-span-full bg-white rounded-2xl shadow p-8 text-center text-gray-500">
+                            Emergency contacts directory coming soon.
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection

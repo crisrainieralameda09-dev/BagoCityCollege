@@ -1,0 +1,170 @@
+<?php
+
+return [
+    'student-payment' => [
+        'label' => 'Student Payment',
+        'payload' => [
+            'banner_subtitle' => 'Pay your tuition and school fees conveniently through our online payment channels.',
+            'poster_badge' => 'Bago City College',
+            'poster_title' => "Pay Your Fees\nOnline, Anytime.",
+            'poster_text' => 'Settle tuition, miscellaneous fees, and other school charges through our accredited online payment channels — fast, secure, and convenient.',
+            'methods_label' => 'Accepted Payment Methods',
+            'methods' => [
+                ['icon' => 'fa-mobile-alt', 'label' => 'GCash'],
+                ['icon' => 'fa-wallet', 'label' => 'Maya'],
+                ['icon' => 'fa-university', 'label' => 'Bank Transfer'],
+                ['icon' => 'fa-credit-card', 'label' => 'Card Payment'],
+                ['icon' => 'fa-cash-register', 'label' => 'Payment Center'],
+            ],
+            'steps_label' => 'How It Works',
+            'steps_title' => 'Online Payment Process',
+            'steps' => [
+                ['icon' => 'fa-file-invoice-dollar', 'title' => 'Get Your Billing Statement', 'text' => "Secure your latest billing statement or assessment from the Registrar or Cashier's Office."],
+                ['icon' => 'fa-list-check', 'title' => 'Check the Amount Due', 'text' => 'Review the total amount, due date, and included charges before proceeding to payment.'],
+                ['icon' => 'fa-credit-card', 'title' => 'Choose a Payment Method', 'text' => 'Select your preferred channel — GCash, Maya, bank transfer, card, or visit the on-campus Payment Center.'],
+                ['icon' => 'fa-paper-plane', 'title' => 'Complete the Payment', 'text' => 'Follow the instructions of your chosen payment channel and keep your official receipt.'],
+                ['icon' => 'fa-receipt', 'title' => 'Submit Proof of Payment', 'text' => "Submit your receipt or transaction reference to the Cashier's Office for posting and validation."],
+            ],
+            'note_text' => "Payment details, fees, and accredited channels are subject to change. Please verify with the Cashier's Office for the latest payment instructions.",
+        ],
+    ],
+
+    'office-of-student-affairs' => [
+        'label' => 'Office of Student Affairs',
+        'payload' => [
+            'banner_subtitle' => 'Fostering student welfare, leadership, and campus engagement at Bago City College.',
+            'about_label' => 'About the Office',
+            'about_title' => 'Serving Every Student',
+            'about_text' => "The Office of Student Affairs (OSA) is the primary office dedicated to the holistic development and welfare of every Bago City College student. It serves as the bridge between the students and the institution, ensuring that student voices are heard and their needs are addressed.\n\nThrough its various programs and services, the OSA promotes leadership, discipline, school spirit, and meaningful campus involvement. It coordinates student organizations, campus activities, and student welfare programs that enrich the college experience beyond the classroom.\n\nWhether you need assistance with student concerns, want to join a campus organization, or simply wish to get involved in college life, the Office of Student Affairs is here to help.",
+            'office_location' => 'Student Affairs Office, Bago City College, Bago City, Negros Occidental',
+            'office_hours' => 'Monday – Friday, 8:00 AM – 5:00 PM',
+            'office_phone' => 'Office landline (details coming soon)',
+            'tip_text' => 'Students are encouraged to visit the office for concerns, organization accreditation, and activity proposals.',
+            'services_label' => 'What We Offer',
+            'services_title' => 'Student Affairs Services',
+            'services' => [
+                ['icon' => 'fa-users', 'title' => 'Student Organizations', 'text' => 'Registration, accreditation, and coordination of campus clubs and organizations.', 'url' => '/student-organizations'],
+                ['icon' => 'fa-hand-holding-heart', 'title' => 'Student Welfare', 'text' => 'Assistance and support for student concerns and welfare cases.', 'url' => '#'],
+                ['icon' => 'fa-calendar-alt', 'title' => 'Campus Activities', 'text' => 'Planning and approval of intramurals, convocations, and campus events.', 'url' => '#'],
+                ['icon' => 'fa-comments', 'title' => 'Guidance & Counseling', 'text' => 'Personal, academic, and career guidance services for students.', 'url' => '/guidance-counseling'],
+            ],
+        ],
+    ],
+
+    'student-organizations' => [
+        'label' => 'Student Organizations',
+        'payload' => [
+            'banner_subtitle' => 'Clubs, organizations, and student groups that make campus life at Bago City College vibrant and engaging.',
+            'section_label' => 'Join the Community',
+            'section_title' => 'Find Your Organization',
+            'section_intro' => 'Bago City College hosts a wide range of student organizations — academic, cultural, sports, and special interest. Find your passion and get involved.',
+            'organizations' => [
+                ['icon' => 'fa-landmark', 'title' => 'Student Government Council', 'text' => 'The official student government representing the student body in college governance and activities.'],
+                ['icon' => 'fa-book-open', 'title' => 'Academic & Departmental Clubs', 'text' => 'Subject-based organizations for each college department and academic program.'],
+                ['icon' => 'fa-music', 'title' => 'Cultural & Arts Organizations', 'text' => 'Bands, dance troupes, theater groups, and organizations celebrating Philippine and local culture.'],
+                ['icon' => 'fa-futbol', 'title' => 'Sports & Athletic Clubs', 'text' => 'Basketball, volleyball, football, chess, and other competitive sports teams and clubs.'],
+                ['icon' => 'fa-hands-helping', 'title' => 'Community Service & Advocacy', 'text' => 'Organizations focused on outreach, volunteerism, and causes that matter to the community.'],
+                ['icon' => 'fa-laptop-code', 'title' => 'Special Interest Groups', 'text' => 'Tech, gaming, photography, blogging, and other hobby-based student communities.'],
+            ],
+            'recog_label' => 'Start Something New',
+            'recog_title' => 'Recognize Your Organization',
+            'recog_text' => 'Have a club or organization in mind? The Office of Student Affairs assists student groups with accreditation, activity proposals, and campus event coordination.',
+            'recog_button' => 'Visit Office of Student Affairs',
+            'recog_url' => '/office-of-student-affairs',
+            'requirements_label' => 'Requirements',
+            'requirements' => [
+                'Minimum of 10 student members',
+                'Faculty adviser endorsement',
+                'Organization constitution and bylaws',
+                'Registration at the Office of Student Affairs',
+            ],
+        ],
+    ],
+
+    'bcc-chronicle' => [
+        'label' => 'The Courier',
+        'payload' => [
+            'banner_subtitle' => 'The student voice of Bago City College — stories, announcements, and campus happenings.',
+            'section_label' => 'Latest Stories',
+            'section_title' => 'From the Courier',
+            'empty_title' => 'No stories yet',
+            'empty_text' => 'The Courier will feature the latest campus stories and announcements soon.',
+        ],
+    ],
+
+    'college-yearbook' => [
+        'label' => 'College Yearbook',
+        'payload' => [
+            'banner_subtitle' => 'Capture the memories, milestones, and moments that define your Bago City College journey.',
+            'title' => 'BCC Yearbook',
+            'text' => "The Bago City College Yearbook is a celebration of our students, organizations, events, and achievements throughout the school year. It preserves the memories of campus life — from orientation and academics to organizations, sports, and special occasions.\n\nThe yearbook is published annually and is distributed to students during the closing exercises. Watch this space for the latest yearbook edition and highlights.",
+            'note_text' => 'Yearbook orders and inquiries will be announced through official college channels.',
+        ],
+    ],
+
+    'community-extension-services' => [
+        'label' => 'Community Extension Services',
+        'payload' => [
+            'banner_subtitle' => 'Extending Bago City College\'s expertise and resources to the communities we serve.',
+            'about_label' => 'About Extension Services',
+            'about_title' => 'Serving Beyond the Campus',
+            'about_text' => "Bago City College is committed to the development of the communities surrounding our campus. Our Community Extension Services bring the college's academic programs, faculty expertise, and student energy directly to the people — through free health missions, livelihood training, information campaigns, and community development projects.\n\nExtension services are coordinated with local government units, barangays, schools, and partner organizations to ensure that programs respond to real community needs. Students also gain valuable hands-on experience through community immersion and outreach activities.\n\nWhether it is a medical mission in a far-flung barangay or an ICT training for small entrepreneurs, Bago City College believes that education must serve society.",
+            'office_location' => 'Extension Services Office, Bago City College, Bago City, Negros Occidental',
+            'office_hours' => 'Monday – Friday, 8:00 AM – 5:00 PM',
+            'office_phone' => '(034) 317-XXXX',
+            'tip_text' => 'Faculty members, students, and community partners interested in joining or proposing an extension activity may coordinate with the Extension Services Office.',
+            'services_label' => 'Our Programs',
+            'services_title' => 'Extension Services We Offer',
+            'services' => [
+                ['icon' => 'fa-stethoscope', 'title' => 'Medical & Dental Missions', 'text' => 'Free medical, dental, and wellness consultations conducted in barangays and partner communities.', 'url' => '#'],
+                ['icon' => 'fa-briefcase', 'title' => 'Livelihood Training', 'text' => 'Skills training and livelihood programs for farmers, fisherfolk, and small entrepreneurs.', 'url' => '#'],
+                ['icon' => 'fa-laptop', 'title' => 'ICT & Digital Literacy', 'text' => 'Computer literacy and digital skills training for students, workers, and community members.', 'url' => '#'],
+                ['icon' => 'fa-seedling', 'title' => 'Agricultural Extension', 'text' => 'Crop production, organic farming, and agricultural technology assistance for local farmers.', 'url' => '#'],
+                ['icon' => 'fa-balance-scale', 'title' => 'Legal Aid & Counseling', 'text' => 'Free legal assistance and guidance for community members with legal concerns.', 'url' => '#'],
+                ['icon' => 'fa-leaf', 'title' => 'Environmental Programs', 'text' => 'Reforestation, waste management, and environmental awareness campaigns across the city.', 'url' => '#'],
+            ],
+            'programs_label' => 'How It Works',
+            'programs_title' => 'How Extension Programs Are Conducted',
+            'programs' => [
+                ['icon' => 'fa-handshake', 'title' => 'Community Assessment', 'text' => 'The college identifies community needs in coordination with barangay officials and partner agencies.'],
+                ['icon' => 'fa-chalkboard-teacher', 'title' => 'Program Design', 'text' => 'Faculty and students design activities and training modules matched to the identified needs.'],
+                ['icon' => 'fa-users', 'title' => 'Implementation', 'text' => 'Programs are carried out on-site with student volunteers and community participation.'],
+                ['icon' => 'fa-chart-line', 'title' => 'Monitoring & Follow-up', 'text' => 'Results are evaluated and communities are followed up for continued support and sustainability.'],
+            ],
+            'note_text' => 'Extension program schedules and partner barangays are announced through official college channels and local government notices.',
+        ],
+    ],
+
+    'local-government-linkages' => [
+        'label' => 'External Linkages',
+        'payload' => [
+            'banner_subtitle' => 'Strengthening partnerships between Bago City College and local government units.',
+            'about_label' => 'About LGU Linkages',
+            'about_title' => 'College and Community, Working Together',
+            'about_text' => "Bago City College maintains active partnerships with the City Government of Bago, neighboring local government units, national agencies, and educational institutions. These linkages ensure that the college's programs remain responsive to the needs of the community and that graduates are prepared for real opportunities in the local economy.\n\nThrough memoranda of agreement and coordination with LGUs, the college participates in community development, scholarship programs, technical-vocational linkages, and public service initiatives that benefit both students and constituents.\n\nThese partnerships also open doors for students — internships, practicums, employment opportunities, and community-based learning experiences rooted in the actual needs of Bago City and Negros Occidental.",
+            'office_location' => 'External Affairs Office, Bago City College, Bago City, Negros Occidental',
+            'office_hours' => 'Monday – Friday, 8:00 AM – 5:00 PM',
+            'office_phone' => '(034) 317-XXXX',
+            'tip_text' => 'LGU officials, partner agencies, and organizations seeking to collaborate with Bago City College may contact the External Affairs Office.',
+            'services_label' => 'Our Partners',
+            'services_title' => 'Key Linkages and Partnerships',
+            'services' => [
+                ['icon' => 'fa-city', 'title' => 'City Government of Bago', 'text' => 'Coordination on community programs, scholarship linkages, and public service initiatives within the city.', 'url' => '#'],
+                ['icon' => 'fa-map-marked-alt', 'title' => 'Barangay Partnerships', 'text' => 'Extension programs and community immersion activities implemented in partnership with local barangays.', 'url' => '#'],
+                ['icon' => 'fa-landmark', 'title' => 'Provincial Government', 'text' => 'Linkages with the Province of Negros Occidental for regional programs and manpower development.', 'url' => '#'],
+                ['icon' => 'fa-school', 'title' => 'DepEd & TESDA', 'text' => 'Coordination with basic education and technical-vocational agencies for smooth student transitions and programs.', 'url' => '#'],
+                ['icon' => 'fa-industry', 'title' => 'Industry & Employers', 'text' => 'Partnerships with local businesses and employers for internships, practicums, and job placements.', 'url' => '#'],
+                ['icon' => 'fa-hands-helping', 'title' => 'NGOs & Civil Society', 'text' => 'Collaboration with non-government organizations on community development and outreach programs.', 'url' => '#'],
+            ],
+            'programs_label' => 'Benefits',
+            'programs_title' => 'What These Partnerships Bring',
+            'programs' => [
+                ['icon' => 'fa-graduation-cap', 'title' => 'Relevant Education', 'text' => 'Academic programs aligned with the skills and workforce needs of Bago City and Negros Occidental.'],
+                ['icon' => 'fa-briefcase', 'title' => 'Student Opportunities', 'text' => 'Internships, practicums, scholarships, and employment pathways through partner agencies.'],
+                ['icon' => 'fa-hands-helping', 'title' => 'Community Impact', 'text' => 'Extension programs and outreach that directly serve constituents and improve local communities.'],
+                ['icon' => 'fa-file-contract', 'title' => 'Institutional Growth', 'text' => 'Joint projects, resource sharing, and capacity building that strengthen the college and its partners.'],
+            ],
+            'note_text' => 'Specific partnership programs, MOAs, and collaborative projects are updated through official college announcements.',
+        ],
+    ],
+];

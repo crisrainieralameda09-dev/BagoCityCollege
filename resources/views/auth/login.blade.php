@@ -7,121 +7,181 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap">
 <style>
 :root {
-    --navy:#0B2A6F; --royal:#1E4FB8; --gold:#F5B800; --white:#FFFFFF;
-    --surface:#F5F8FF; --text:#0F1B3D; --muted:#5B6B8C; --border:#D5DEF0;
-    --error:#a82332; --ring:rgba(30,79,184,.35);
+    --navy: #002a52;
+    --navy-dark: #001f42;
+    --navy-light: #40607e;
+    --surface: #F4F8FD;
+    --white: #FFFFFF;
+    --text: #17365D;
+    --border: #b8cce7;
+    --error: #a82332;
 }
-* { box-sizing:border-box; }
-[hidden] { display:none !important; }
-body { margin:0; background:var(--surface); color:var(--text); font:400 16px/1.5 Inter,Arial,sans-serif; }
-button,input { font:inherit; }
-button { cursor:pointer; }
-a { color:var(--royal); font-weight:600; }
-:focus-visible { outline:3px solid var(--ring); outline-offset:2px; }
-.hero :focus-visible { outline-color:white; }
-.portal { position:relative; min-height:100vh; min-height:100svh; display:grid; grid-template-columns:55% 45%; }
-.hero {
-    position:relative; color:white; display:flex; flex-direction:column; align-items:center;
-    justify-content:center; padding:6rem 2rem 12rem;
-    /* Replace login-entrance.jpg with the official building photograph. */
-    background:linear-gradient(145deg,rgba(11,42,111,.85),rgba(30,79,184,.85)),url("{{ asset('login-entrance.jpg') }}") center 65% / cover;
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 400 1rem/1.45 Inter, Arial, sans-serif; color: var(--text); background: var(--surface); }
+h2, h3, p { margin: 0; }
+input, button { font: inherit; }
+button { cursor: pointer; }
+a { color: var(--navy); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.portal {
+    --login-width: 42%;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--login-width);
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--navy-dark) 50%, var(--navy-light));
 }
-.back { position:absolute; z-index:2; right:1.5rem; top:1.5rem; color:var(--navy); text-decoration:none; border:1px solid #bfd6ef; padding:.6rem 1rem; border-radius:2rem; background:white; font-size:.875rem; }
-.brand { text-align:center; }
-h1,h2,h3 { margin:0; font-family:Poppins,Arial,sans-serif; }
-h1 { font-size:56px; font-weight:700; line-height:1.03; letter-spacing:.015em; }
-h1 span { display:block; color:var(--gold); }
-.tagline { text-transform:uppercase; letter-spacing:.22em; font-size:.83rem; font-weight:600; }
-.programs { position:absolute; bottom:2.5rem; width:min(78%,32rem); border-radius:16px; padding:1rem 1.3rem; border:1px solid #fff3; background:#ffffff16; backdrop-filter:blur(12px); }
-.programs h3 { font-size:.875rem; color:var(--gold); }
-.program-row,.arrows,.options,.remember { display:flex; align-items:center; }
-.program-row,.options { justify-content:space-between; gap:.7rem; }
-.program-row p { margin:.5rem 0; }
-.arrows button { background:transparent; color:white; border:none; width:40px; height:44px; font-size:1.5rem; }
-.panel { display:grid; place-items:center; padding:3rem clamp(2rem,5vw,6rem); }
-.card { width:100%; max-width:28rem; animation:appear 300ms ease-out both; }
-@keyframes appear { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-h2 { font-size:28px; font-weight:600; }
-.subtitle { margin:.35rem 0 2rem; color:var(--muted); }
-.field { margin-top:1.1rem; }
-.field label { display:block; font-size:14px; font-weight:600; margin-bottom:7px; }
-.control { position:relative; }
-.icon { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; }
-.control > .icon { position:absolute; top:16px; left:15px; color:var(--muted); pointer-events:none; }
-.control input { width:100%; height:52px; padding:0 3rem; border:1px solid var(--border); border-radius:12px; color:var(--text); background:white; }
-.control input::placeholder { color:var(--muted); }
-.control input:focus { outline:3px solid var(--ring); outline-offset:0; border-color:var(--royal); }
-.control input[aria-invalid=true] { border-color:var(--error); }
-.toggle { position:absolute; right:3px; top:3px; height:46px; width:46px; border:none; background:transparent; color:var(--muted); }
-.options { margin:.65rem 0 1rem; font-size:.875rem; flex-wrap:wrap; }
-.remember { min-height:44px; gap:.5rem; cursor:pointer; }
-.remember input { width:17px; height:17px; margin:0; accent-color:var(--royal); }
-.submit { width:100%; height:52px; border:0; border-radius:12px; background:linear-gradient(105deg,var(--navy),var(--royal)); color:white; font-weight:600; display:flex; justify-content:center; align-items:center; gap:.6rem; }
-.submit:hover:enabled { transform:translateY(-1px); }
-.submit:disabled { cursor:wait; }
-.submit[aria-busy=true] .icon { display:none; }
-.submit[aria-busy=true]::before { content:""; width:16px; height:16px; border:2px solid #ffffff70; border-top-color:white; border-radius:50%; animation:spin .8s linear infinite; }
-@keyframes spin { to { transform:rotate(360deg); } }
-.contact { margin:1.5rem 0 0; text-align:center; font-size:.875rem; }
-.error { color:var(--error); font-size:.875rem; margin:.4rem 0 0; }
-@media(max-width:1023px) {
-    .portal { display:block; }
-    .hero { height:160px; padding:2.4rem 1rem 1rem; }
-    .brand { display:flex; align-items:center; gap:.85rem; text-align:left; }
-    h1 { font-size:27px; }
-    .back { right:1rem; top:.55rem; padding:.35rem .8rem; font-size:.8rem; }
-    .programs,.tagline { display:none; }
-    .panel { padding:1.3rem 1rem; }
-    .card { background:white; border-radius:20px; padding:clamp(1.2rem,5vw,2rem); box-shadow:0 6px 24px #0b2a6f0c; }
+.hero { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-width: 0; padding: clamp(1.6rem, 4.5vh, 3rem) 5vw clamp(6rem, 15vh, 9rem); color: var(--white); }
+.campus-photo {
+    position: absolute;
+    z-index: -2;
+    inset: 0 var(--login-width) 0 0;
+    background: linear-gradient(180deg, #002a5250, #002a5230 42%, #002a52d9), url("{{ asset('login-entrance.jpg') }}") 65% center / cover no-repeat;
 }
-@media(prefers-reduced-motion:reduce) { .card,.submit[aria-busy=true]::before { animation:none; } .submit:hover:enabled { transform:none; } }
-:root { --navy:#002B5B; --royal:#0056B3; --gold:#FFC107; --text:#102A43; --muted:#64748B; }
-.portal { grid-template-columns:60% 40%; overflow:hidden; }
-.hero { isolation:isolate; justify-content:flex-end; gap:clamp(1rem,3vh,2rem); padding:6rem 7% 5rem; background:var(--navy); }
-h1 { margin-top:.75rem; font-size:clamp(3rem,4.4vw,5rem); font-weight:700; }
-.tagline { color:white; font-weight:600; }
-@media (min-width:1024px) {
-    .hero { container-type:inline-size; }
-    /* The entrance lettering is centered at x=775 in the 1365px-wide photo. */
-    .hero::before {
-        content:""; position:absolute; inset:0; z-index:-1;
-        background-image:linear-gradient(180deg,#002b5b59,#002147b8),url("{{ asset('login-entrance.jpg') }}");
-        background-size:cover,max(116cqw,177.735svh) auto;
-        background-position:center,calc(50% - max(7.86cqw,12.05svh)) center;
-        background-repeat:no-repeat;
-    }
-    .programs { margin-bottom:clamp(1.5rem,6vh,4rem); }
+.brand { display: flex; align-items: center; gap: clamp(.7rem, 2vw, 1.7rem); }
+.brand img { width: clamp(3.5rem, 7vw, 7rem); height: auto; }
+.brand div { border-left: 1px solid #ffffffa0; padding-left: clamp(.7rem, 2vw, 1.7rem); text-align: left; }
+.brand b { display: block; color: var(--white); font-size: clamp(1rem, 1.8vw, 1.85rem); letter-spacing: .015em; }
+.brand small { display: block; margin-top: .15rem; font-size: clamp(.63rem, 1vw, .85rem); font-weight: 600; letter-spacing: .2em; }
+.waves { position: absolute; z-index: -1; bottom: 0; left: 0; width: calc(100% - var(--login-width)); height: clamp(5rem, 22vh, 14rem); pointer-events: none; }
+.page-controls { position: absolute; z-index: 2; top: 1rem; right: 1rem; }
+.page-controls summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    list-style: none;
+    background: var(--white);
+    color: var(--navy);
+    cursor: pointer;
 }
-.programs { position:relative; bottom:auto; width:min(100%,38rem); border-radius:1.4rem; }
-.programs h3 { color:white; }
-.programs h3 i { color:var(--gold); margin-right:.4rem; }
-.features { display:flex; gap:1rem; color:white; z-index:1; }
-.features span { display:flex; align-items:center; gap:.65rem; font-size:.9rem; line-height:1.2; }
-.features span + span { border-left:1px solid white; padding-left:1rem; }
-.features i { font-size:1.5rem; }
-.waves { position:absolute; bottom:0; left:0; width:100%; height:8vh; pointer-events:none; }
-.panel { position:relative; padding-block:5rem; background:linear-gradient(125deg,#EAF3FF,white 40%,#f4f9ff); padding-inline:clamp(2rem,4vw,5rem); }
-.card { max-width:36rem; }
-.seal { display:block; width:clamp(5.5rem,14vh,9rem); aspect-ratio:1; object-fit:contain; margin:0 auto; }
-h2,.subtitle,footer { text-align:center; }
-h2 { color:var(--navy); font-size:clamp(2rem,2.55vw,3rem); margin-top:.75rem; }
-.subtitle { display:flex; align-items:center; gap:1rem; color:#004C99; font-size:1.15rem; }
-.subtitle::before,.subtitle::after { content:""; flex:1; height:1px; background:#bfd6ef; }
-.control input { background:linear-gradient(110deg,white,#EAF3FF); }
-footer { padding-top:1.1rem; border-top:1px solid #bfd6ef; margin-top:1.2rem; color:var(--muted); font-size:.85rem; }
-@media(max-width:1023px) {
-    .hero { height:auto; padding:0; position:static; }
-    .hero .brand,.features,.waves { display:none; }
-    .back { color:var(--navy); border-color:#bfd6ef; background:white; z-index:1; }
-    .panel { margin:0; border-radius:0; min-height:100svh; padding:5rem 1rem 2rem; }
+.page-controls summary::-webkit-details-marker { display: none; }
+.page-control-links {
+    position: absolute;
+    top: calc(100% + .5rem);
+    right: 0;
+    width: max-content;
+    min-width: 10rem;
+    padding: .35rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: 0 8px 24px #001f4226;
 }
-.program-names { overflow:hidden; }
-@media (prefers-reduced-motion:no-preference) {
-    .program-names p:not([hidden]) { animation:program-rise 420ms ease-out both; }
-    @keyframes program-rise { from { transform:translateY(100%); opacity:0; } to { transform:translateY(0); opacity:1; } }
+.back, .layout-picker button {
+    display: block;
+    width: 100%;
+    padding: .55rem .75rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--navy);
+    font-size: .85rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+}
+.back:hover, .layout-picker button:hover { background: var(--surface); }
+.layout-picker { display: grid; gap: 2px; margin-top: .2rem; padding-top: .3rem; border-top: 1px solid var(--border); }
+.layout-picker button[aria-pressed=true] { color: var(--white); background: var(--navy); }
+.panel {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding: 4.5rem clamp(1.5rem, 4vw, 4.5rem) 2.5rem;
+    background: #f9f8f4;
+}
+.card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 34rem);
+}
+.form-heading { color: var(--navy); font-size: clamp(2.4rem, 4vw, 3.75rem); line-height: 1.1; letter-spacing: -.045em; }
+.form-heading::before { display: block; width: 2.8rem; height: 5px; margin-bottom: 1.35rem; border-radius: 1rem; background: #eab308; content: ""; }
+.form-intro { max-width: 30ch; margin: .8rem 0 clamp(1.5rem, 4vh, 3rem); color: #425469; font-size: clamp(1rem, 1.35vw, 1.18rem); }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.field + .field { margin-top: clamp(1rem, 2.6vh, 1.65rem); }
+.field label { display: block; margin-bottom: .55rem; font-size: .95rem; font-weight: 600; }
+.control { position: relative; }
+.control > .icon { position: absolute; top: 50%; left: 1rem; transform: translateY(-50%); color: #53657a; pointer-events: none; }
+.control input { width: 100%; min-height: 58px; padding: .65rem 3rem; border: 1px solid #c5ced8; border-radius: 14px; background: var(--white); color: var(--text); }
+.control input::placeholder { color: #516789; }
+.control input[aria-invalid=true] { border-color: var(--error); }
+.toggle { position: absolute; inset: 3px 3px 3px auto; min-width: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--navy); }
+.options, .remember { display: flex; align-items: center; gap: .5rem; }
+.options { margin: 1rem 0 1.15rem; justify-content: space-between; flex-wrap: wrap; font-size: .92rem; }
+.remember { min-height: 44px; cursor: pointer; }
+.remember input { width: 17px; height: 17px; margin: 0; accent-color: var(--navy); }
+.submit { background: var(--navy); color: var(--white); display: flex; align-items: center; justify-content: center; gap: .45rem; width: 100%; min-height: 60px; border: 0; border-radius: 14px; font-weight: 700; }
+.submit:hover:enabled { background: var(--navy-dark); }
+.submit:disabled { opacity: .8; cursor: wait; }
+.contact { margin-top: 2rem; padding-top: 1.55rem; border-top: 1px solid #dce2e9; font-size: .95rem; }
+.error { margin: .35rem 0; color: var(--error); font-size: .85rem; }
+.programs {
+    align-self: center;
+    width: min(100%, 46rem);
+    padding: 1rem clamp(1rem, 2vw, 1.4rem);
+    border: 1px solid #ffffff60;
+    border-radius: 1rem;
+    background: #002a52e6;
+    box-shadow: 0 8px 24px #001f4245;
+}
+.programs h3 { margin-bottom: .4rem; color: #deedff; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.program-names { overflow: hidden; font-size: clamp(1.125rem, 1.45vw, 1.5rem); font-weight: 600; line-height: 1.35; }
+.program-dots { display: flex; justify-content: center; margin-top: .65rem; }
+.program-dots button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+}
+.program-dots button::before { width: 5px; height: 5px; border-radius: 50%; background: #ffffff80; content: ""; }
+.program-dots button:hover::before { background: var(--white); }
+.program-dots button[aria-current=true]::before { background: #f5b800; }
+.program-dots button:focus-visible { outline-color: var(--white); }
+@media (min-width: 1024px) {
+    .portal[data-layout=campus] { --login-width: 0%; }
+    .portal[data-layout=login] { --login-width: 100%; }
+    [data-layout=campus] .panel { display: none; }
+    [data-layout=login] .hero { visibility: hidden; opacity: 0; overflow: clip; }
+    [data-layout=login] .campus-photo { opacity: 0; }
+    [data-layout=login] .waves { display: none; }
+    [data-layout=login] .panel { padding: 4.5rem 1.5rem 2.5rem; }
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+    .portal { --login-width: 52%; }
+    .hero { padding-inline: 1.5rem; }
+    .panel { padding-inline: 1.25rem; }
+    .layout-picker { display: none; }
+}
+@media (max-width: 759px) {
+    .portal { display: block; background: var(--surface); }
+    .hero { position: relative; isolation: isolate; padding: 4.25rem 1.1rem 2.35rem; }
+    .campus-photo { inset: 0; }
+    .waves, .layout-picker, .programs { display: none; }
+    .panel { padding: 2rem 1.25rem; }
+    .control input { padding-left: 2.55rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .portal { transition: grid-template-columns 350ms ease; }
+    .hero, .panel { transition: opacity 180ms ease; }
+    .campus-photo { transition: right 350ms ease, opacity 180ms ease; }
+    .waves { transition: width 350ms ease; }
+    .submit { transition: background-color 180ms ease; }
+    .program-names p:not([hidden]) { animation: program-rise 420ms ease-out both; }
+    @keyframes program-rise { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 }
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 <!-- Inline icons keep the controls independent of an icon library. -->
@@ -129,32 +189,63 @@ footer { padding-top:1.1rem; border-top:1px solid #bfd6ef; margin-top:1.2rem; co
     <symbol id="user-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
     <symbol id="lock-icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="eye-icon" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="signin-icon" viewBox="0 0 24 24"><path d="M14 3h6v18h-6M3 12h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="signin-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
 </svg>
 <main class="portal">
-    <a class="back" href="{{ route('home') }}">← Back to Website</a>
-    <section class="hero" aria-label="Bago City College campus">
+    <details class="page-controls">
+        <summary aria-label="Portal navigation">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </summary>
+        <div class="page-control-links">
+            <a class="back" href="{{ route('home') }}">← Back to Website</a>
+            <div class="layout-picker" role="group" aria-label="Page layout">
+                <button type="button" data-view="campus" aria-pressed="false">Campus</button>
+                <button type="button" data-view="split" aria-pressed="true">Split view</button>
+                <button type="button" data-view="login" aria-pressed="false">Sign in</button>
+            </div>
+        </div>
+    </details>
+    <section id="campus-panel" class="hero" aria-label="Bago City College campus">
+        <div class="campus-photo" aria-hidden="true"></div>
+        <div class="brand">
+            <img src="{{ asset('storage/bcc_logo.png') }}" alt="" width="112" height="112">
+            <div><b>BAGO CITY COLLEGE</b><small>Bago City, Negros Occidental</small></div>
+        </div>
         <section class="programs" aria-labelledby="program-heading">
-            <h3 id="program-heading"><i class="fas fa-graduation-cap"></i> OUR PROGRAMS</h3>
-            <div class="program-row">
+            @php
+                $programNames = [
+                    'Bachelor of Science in Information System',
+                    'Bachelor of Elementary Education',
+                    'Bachelor of Science in Criminology',
+                    'Bachelor of Arts',
+                    'Bachelor of Science in Office Administration',
+                ];
+            @endphp
+            <div class="program-copy">
+                <h3 id="program-heading">OUR PROGRAMS</h3>
                 <div class="program-names">
-                    <p>Bachelor of Science in Information System</p>
-                    <p hidden>Bachelor of Elementary Education</p>
-                    <p hidden>Bachelor of Science in Criminology</p>
-                    <p hidden>Bachelor of Arts</p>
-                    <p hidden>Bachelor of Science in Office Administration</p>
+                    @foreach ($programNames as $programName)
+                        <p @unless ($loop->first) hidden @endunless>{{ $programName }}</p>
+                    @endforeach
                 </div>
-                <div class="arrows" hidden><button type="button" aria-label="Previous program">‹</button><button type="button" aria-label="Next program">›</button></div>
+            </div>
+            <div class="program-dots" role="group" aria-label="Choose a program" hidden>
+                @foreach ($programNames as $programName)
+                    <button type="button" aria-label="{{ $programName }}" aria-current="{{ $loop->first ? 'true' : 'false' }}"></button>
+                @endforeach
             </div>
         </section>
-        <div class="features"><span><i class="fas fa-book-open"></i> Quality<br>Education</span><span><i class="fas fa-trophy"></i> Student<br>Support</span><span><i class="fas fa-users"></i> A Strong<br>Community</span></div>
-        <svg class="waves" aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none"><path fill="#0056B3" d="M0 0Q370 160 720 76T1000 46V100H0Z"/><path fill="#EAF3FF" d="M0 22Q400 155 730 80T1000 50V100H0Z"/><path fill="#004C99" d="M0 46Q390 166 730 94T1000 52V100H0Z"/></svg>
     </section>
-    <section class="panel" aria-labelledby="welcome">
+    <svg class="waves" aria-hidden="true" viewBox="0 0 1440 200" preserveAspectRatio="none">
+        <path fill="var(--navy-light)" d="M0 20C260 204 465 208 725 165S1110 182 1440 0V200H0Z"/>
+        <path fill="#FFFFFF" d="M0 45C260 210 465 218 725 175S1110 190 1440 24V200H0Z"/>
+        <path fill="var(--navy)" d="M0 58C260 214 465 230 725 184S1110 196 1440 41V200H0Z"/>
+        <path fill="var(--navy-dark)" d="M0 90C260 215 470 245 745 193S1130 207 1440 66V200H0Z"/>
+    </svg>
+    <section class="panel" aria-labelledby="login-heading">
         <div class="card">
-            <img class="seal" src="{{ asset('storage/bcc_logo.png') }}" alt="">
-            <h2 id="welcome">Bago City College</h2>
-            <p class="subtitle">Sign in to your account</p>
+            <h2 id="login-heading" class="form-heading">Sign in</h2>
+            <p class="form-intro">Use your username or Technopal user code and password.</p>
             @if (session('error'))
                 <p class="error" role="alert">{{ session('error') }}</p>
             @endif
@@ -167,7 +258,7 @@ footer { padding-top:1.1rem; border-top:1px solid #bfd6ef; margin-top:1.2rem; co
                     <label for="login">Username / User Code</label>
                     <div class="control">
                         <svg class="icon" aria-hidden="true"><use href="#user-icon"/></svg>
-                        <input id="login" name="login" autocomplete="username" placeholder="e.g. 2023110829" required maxlength="255" value="{{ old('login') ?: old('email') }}"
+                        <input id="login" name="login" autocomplete="username" placeholder="Enter your username or user code" required maxlength="255" value="{{ old('login') ?: old('email') }}"
                             @if ($errors->has('login') || $errors->has('email')) aria-invalid="true" aria-describedby="login-error" @endif>
                     </div>
                     @if ($errors->has('login') || $errors->has('email'))
@@ -188,35 +279,58 @@ footer { padding-top:1.1rem; border-top:1px solid #bfd6ef; margin-top:1.2rem; co
                         <p class="error" role="alert" id="password-error">{{ $message }}</p>
                     @enderror
                 </div>
-                <div class="options"><label class="remember"><input type="checkbox" name="remember" @checked(old('remember'))> Remember me</label>
+                <div class="options"><label class="remember"><input type="checkbox" name="remember" value="1" @checked(old('remember'))> Remember me</label>
                     <a href="mailto:registrar@bagocitycollege.edu.ph?subject=Password%20reset%20request">Forgot password?</a>
                 </div>
-                <button class="submit" type="submit"><svg class="icon" aria-hidden="true"><use href="#signin-icon"/></svg><span>Sign In</span></button>
+                <button class="submit" type="submit"><span>Sign in</span><svg class="icon" aria-hidden="true"><use href="#signin-icon"/></svg></button>
             </form>
             <p class="contact">Don't have an account? <a href="mailto:registrar@bagocitycollege.edu.ph">Contact the Registrar</a></p>
-            <footer><i class="fas fa-shield-halved"></i> Sign in with your Technopal user code and password.</footer>
         </div>
     </section>
 </main>
 <script>
-const programs = Array.from(document.querySelectorAll('.program-row p'));
-const arrows = document.querySelector('.arrows');
-let current = 0;
-if (programs.length > 1) {
-    arrows.hidden = false;
-    const card = arrows.closest('.programs');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function changeProgram(step) {
-        programs[current].hidden = true;
-        current = (current + step + programs.length) % programs.length;
-        programs[current].hidden = false;
+const layoutPicker = document.querySelector('.layout-picker');
+const layoutButtons = layoutPicker.querySelectorAll('button');
+const navigation = layoutPicker.closest('details');
+const navigationToggle = navigation.querySelector('summary');
+function closeNavigation() {
+    navigation.open = false;
+    navigationToggle.focus();
+}
+
+navigation.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navigation.open) {
+        closeNavigation();
     }
-    arrows.querySelectorAll('button').forEach((button, index) => {
-        button.addEventListener('click', () => changeProgram(index ? 1 : -1));
+});
+layoutButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        layoutPicker.closest('.portal').dataset.layout = button.dataset.view;
+        layoutButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+        closeNavigation();
+    });
+});
+const programs = document.querySelectorAll('.program-names p');
+const programDots = document.querySelector('.program-dots');
+if (programs.length > 1) {
+    programDots.hidden = false;
+    const card = programDots.closest('.programs');
+    const dots = programDots.querySelectorAll('button');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let currentProgram = 0;
+    function showProgram(index) {
+        programs[currentProgram].hidden = true;
+        dots[currentProgram].setAttribute('aria-current', 'false');
+        currentProgram = index;
+        programs[currentProgram].hidden = false;
+        dots[currentProgram].setAttribute('aria-current', 'true');
+    }
+    dots.forEach((button, index) => {
+        button.addEventListener('click', () => showProgram(index));
     });
     window.setInterval(() => {
         if (!document.hidden && card.offsetWidth && !reducedMotion.matches && !card.matches(':hover, :focus-within')) {
-            changeProgram(1);
+            showProgram((currentProgram + 1) % programs.length);
         }
     }, 4000);
 }
@@ -232,7 +346,7 @@ const submit = document.querySelector('.submit');
 function setLoading(busy) {
     submit.disabled = busy;
     submit.setAttribute('aria-busy', String(busy));
-    submit.querySelector('span').textContent = busy ? 'Signing in…' : 'Sign In';
+    submit.querySelector('span').textContent = busy ? 'Signing in…' : 'Sign in';
 }
 document.querySelector('form').addEventListener('submit', () => setLoading(true));
 window.addEventListener('pageshow', () => setLoading(false));

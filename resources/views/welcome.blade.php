@@ -135,7 +135,7 @@
     <!-- News & Announcements Section -->
     @if($announcements->count() > 0)
         @php $announcementPages = $announcements->chunk(3); @endphp
-        <section id="bcc-news" class="pt-10 pb-20 bg-[#f4f8fd] scroll-mt-24" x-data="{
+        <section id="bcc-news" class="pt-3 md:pt-4 pb-20 bg-[#f4f8fd] scroll-mt-24" x-data="{
                 current: 0,
                 total: {{ $announcementPages->count() }},
                 init() {

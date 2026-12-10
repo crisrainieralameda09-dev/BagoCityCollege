@@ -3,73 +3,59 @@
 @section('title', 'Directory - Bago City College')
 
 @section('content')
-    <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">Directory</span>
-            </nav>
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Contact Information</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">College Directory</h1>
-            <p class="text-blue-100 mt-2 max-w-2xl">Find contact information for departments, offices, and administrative units at Bago City College.</p>
-        </div>
-        <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
-    </section>
+    @include('partials.college-page-banner', [
+        'breadcrumb' => 'Directory',
+        'eyebrow' => 'Contact Information',
+        'heading' => 'College Directory',
+        'subtitle' => 'Find contact information for departments, offices, and administrative units at Bago City College.',
+    ])
 
-    <!-- Directory Grid -->
-    <section class="bg-gray-50 py-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="bg-slate-50 py-7 sm:py-10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            @if($items->isNotEmpty())
+                <div aria-hidden="true" class="hidden md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8 border-y border-slate-200 bg-slate-100 px-6 py-3 text-xs font-semibold uppercase tracking-wide text-slate-600 md:grid">
+                    <span>Office or department</span>
+                    <span>Contact details</span>
+                </div>
+            @endif
+            <ul role="list" class="divide-y divide-slate-200 border-b border-slate-200 bg-white">
                 @forelse($items as $item)
-                    <div class="bg-white rounded-2xl shadow-lg shadow-blue-900/5 overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                        <div class="h-2 bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#F5B800]"></div>
-                        <div class="p-6">
-                            <div class="flex items-start gap-4">
-                                <span class="w-12 h-12 rounded-xl bg-[#0056B3] text-white flex items-center justify-center flex-shrink-0">
-                                    <i class="fas {{ $item->icon }} text-xl"></i>
-                                </span>
-                                <div class="flex-1 min-w-0">
-                                    <h3 class="text-base font-extrabold text-gray-800 mb-1">{{ $item->department }}</h3>
-                                    @if($item->head_name)
-                                        <p class="text-sm text-gray-600 font-semibold">{{ $item->head_name }}</p>
-                                        @if($item->head_position)
-                                            <p class="text-xs text-gray-500">{{ $item->head_position }}</p>
-                                        @endif
-                                    @endif
-                                </div>
-                            </div>
+                    <li class="grid gap-2 px-4 py-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8 md:py-5">
+                        <h2 class="break-words text-lg font-semibold leading-6 text-[#002a52]">{{ $item->department }}</h2>
 
-                            <div class="mt-4 space-y-2 text-sm">
-                                @if($item->phone)
-                                    <div class="flex items-center gap-2 text-gray-600">
-                                        <i class="fas fa-phone text-[#0056B3] w-4"></i>
-                                        <a href="tel:{{ $item->phone }}" class="hover:text-[#0056B3] transition-colors">{{ $item->phone }}</a>
+                        @if($item->head_name || $item->phone || $item->email || $item->location)
+                            <div class="flex min-w-0 flex-col gap-2 break-words leading-relaxed text-slate-700">
+                                @if($item->head_name)
+                                    <div>
+                                        <p class="font-semibold text-slate-900">{{ $item->head_name }}</p>
+                                        @if($item->head_position)
+                                            <p>{{ $item->head_position }}</p>
+                                        @endif
                                     </div>
                                 @endif
-                                @if($item->email)
-                                    <div class="flex items-center gap-2 text-gray-600">
-                                        <i class="fas fa-envelope text-[#0056B3] w-4"></i>
-                                        <a href="mailto:{{ $item->email }}" class="hover:text-[#0056B3] transition-colors truncate">{{ $item->email }}</a>
-                                    </div>
-                                @endif
-                                @if($item->location)
-                                    <div class="flex items-center gap-2 text-gray-600">
-                                        <i class="fas fa-map-marker-alt text-[#0056B3] w-4"></i>
-                                        <span>{{ $item->location }}</span>
-                                    </div>
+                                @if($item->phone || $item->email || $item->location)
+                                    <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
+                                        @if($item->phone)
+                                            <dt class="font-medium text-slate-600">Phone</dt>
+                                            <dd><a href="tel:{{ $item->phone }}" class="text-[#0056B3] underline underline-offset-4 hover:text-[#002a52]">{{ $item->phone }}</a></dd>
+                                        @endif
+                                        @if($item->email)
+                                            <dt class="font-medium text-slate-600">Email</dt>
+                                            <dd><a href="mailto:{{ $item->email }}" class="text-[#0056B3] underline underline-offset-4 hover:text-[#002a52]">{{ $item->email }}</a></dd>
+                                        @endif
+                                        @if($item->location)
+                                            <dt class="font-medium text-slate-600">Location</dt>
+                                            <dd>{{ $item->location }}</dd>
+                                        @endif
+                                    </dl>
                                 @endif
                             </div>
-                        </div>
-                    </div>
+                        @endif
+                    </li>
                 @empty
-                    <div class="col-span-full bg-white rounded-2xl shadow p-8 text-center text-gray-500">
-                        Directory information coming soon.
-                    </div>
+                    <li class="px-4 py-6 text-slate-600 sm:px-6">Directory information coming soon.</li>
                 @endforelse
-            </div>
+            </ul>
         </div>
-    </section>
+    </div>
 @endsection

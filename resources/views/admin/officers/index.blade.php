@@ -66,7 +66,7 @@
                             <a href="{{ route('admin.officers.edit', $officer) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white flex items-center justify-center transition" title="Edit">
                                 <i class="fas fa-edit text-xs"></i>
                             </a>
-                            <form method="POST" action="{{ route('admin.officers.destroy', $officer) }}" onsubmit="return confirm('Delete {{ $officer->name }}?')">
+                            <form method="POST" action="{{ route('admin.officers.destroy', $officer) }}" data-confirm="Delete {{ $officer->name }}?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-600 text-red-500 hover:text-white flex items-center justify-center transition" title="Delete">
@@ -112,7 +112,7 @@
                             <a href="{{ route('admin.officers.edit', $head) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white flex items-center justify-center transition" title="Edit">
                                 <i class="fas fa-edit text-xs"></i>
                             </a>
-                            <form method="POST" action="{{ route('admin.officers.destroy', $head) }}" onsubmit="return confirm('Delete {{ $head->name }}?')">
+                            <form method="POST" action="{{ route('admin.officers.destroy', $head) }}" data-confirm="Delete {{ $head->name }}?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-600 text-red-500 hover:text-white flex items-center justify-center transition" title="Delete">
@@ -154,7 +154,7 @@
                             <a href="{{ route('admin.officers.edit', $official) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white flex items-center justify-center transition" title="Edit">
                                 <i class="fas fa-edit text-xs"></i>
                             </a>
-                            <form method="POST" action="{{ route('admin.officers.destroy', $official) }}" onsubmit="return confirm('Delete {{ $official->name }}?')">
+                            <form method="POST" action="{{ route('admin.officers.destroy', $official) }}" data-confirm="Delete {{ $official->name }}?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-600 text-red-500 hover:text-white flex items-center justify-center transition" title="Delete">

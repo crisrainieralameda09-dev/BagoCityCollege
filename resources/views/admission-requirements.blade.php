@@ -3,21 +3,12 @@
 @section('title', 'Admission Requirements - Bago City College')
 
 @section('content')
-    <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">Admission Requirements</span>
-            </nav>
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Enroll at BCC</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Admission Requirements</h1>
-            <p class="text-blue-100 mt-2 max-w-2xl">Complete list of documents and qualifications needed to take the entrance examination and to enroll at Bago City College.</p>
-        </div>
-        <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
-    </section>
+    @include('partials.college-page-banner', [
+        'breadcrumb' => 'Admission Requirements',
+        'eyebrow' => 'Enroll at BCC',
+        'heading' => 'Admission Requirements',
+        'subtitle' => 'Complete list of documents and qualifications needed to take the entrance examination and to enroll at Bago City College.',
+    ])
 
     <!-- Requirements -->
     <section class="bg-gray-50 py-12">
@@ -126,10 +117,10 @@
                 </span>
                 <div>
                     <h3 class="font-extrabold text-lg">Need help or have questions?</h3>
-                    <p class="text-blue-100 text-sm mt-1">Visit the Office of Administration for details, or ask BCC Infobot — the BCC assistant — using the chat button at the bottom right of the page.</p>
+                    <p class="text-blue-100 text-sm mt-1">Visit the Office of Admission for details, or ask BCC Infobot — the BCC assistant — using the chat button at the bottom right of the page.</p>
                 </div>
                 <a href="{{ route('office-of-administration') }}" class="md:ml-auto inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#002a52] px-5 py-2.5 rounded-full text-sm font-bold transition flex-shrink-0">
-                    Office of Administration <i class="fas fa-arrow-right text-xs"></i>
+                    Office of Admission <i class="fas fa-arrow-right text-xs"></i>
                 </a>
             </div>
         </div>

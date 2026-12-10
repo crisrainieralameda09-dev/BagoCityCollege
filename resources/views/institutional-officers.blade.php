@@ -3,25 +3,16 @@
 @section('title', 'Institutional Officers - Bago City College')
 
 @section('content')
-    <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">Institutional Officers</span>
-            </nav>
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Leadership</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">College Officials</h1>
-            <p class="text-blue-100 mt-2 max-w-2xl">The officials who serve across {{ $collegeConfig['name'] ?? 'Bago City College' }}. Click a card to view details.</p>
-        </div>
-        <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
-    </section>
+    @include('partials.college-page-banner', [
+        'breadcrumb' => 'Institutional Officers',
+        'eyebrow' => 'Leadership',
+        'heading' => 'College Officials',
+        'subtitle' => 'The officials who serve across '.($collegeConfig['name'] ?? 'Bago City College').'. Click a card to view details.',
+    ])
 
     <!-- Officials -->
     <section class="bg-gray-50 py-10" x-data="{ lightbox: null }">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-10">
             <div class="text-center mb-6">
                 <span class="text-[#F5B800] text-xs font-bold tracking-[0.25em] uppercase">Leadership</span>
                 <h2 class="text-2xl md:text-3xl font-extrabold text-[#0056B3] mt-2">College Officials</h2>
@@ -84,7 +75,7 @@
     <!-- Department Heads -->
     @if($departmentHeads->count() > 0)
     <section class="bg-white py-10" x-data="{ lightbox: null }">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-10">
             <div class="text-center mb-6">
                 <span class="text-[#F5B800] text-xs font-bold tracking-[0.25em] uppercase">Academic Leadership</span>
                 <h2 class="text-2xl md:text-3xl font-extrabold text-[#0056B3] mt-2">Department Heads</h2>
@@ -148,7 +139,7 @@
     <!-- Additional College Officials -->
     @if($additionalOfficials->count() > 0)
     <section class="bg-gray-50 py-10" x-data="{ lightbox: null }">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-10">
             <div class="text-center mb-6">
                 <span class="text-[#F5B800] text-xs font-bold tracking-[0.25em] uppercase">Additional Leadership</span>
                 <h2 class="text-2xl md:text-3xl font-extrabold text-[#0056B3] mt-2">More College Officials</h2>

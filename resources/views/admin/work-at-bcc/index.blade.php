@@ -73,7 +73,7 @@
                                     <a href="{{ route('admin.work-at-bcc.edit', $workAtBcc) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white inline-flex items-center justify-center transition" title="Edit">
                                         <i class="fas fa-edit text-xs"></i>
                                     </a>
-                                    <form method="POST" action="{{ route('admin.work-at-bcc.destroy', $workAtBcc) }}" onsubmit="return confirm('Delete {{ $workAtBcc->name }}?')" class="inline">
+                                    <form method="POST" action="{{ route('admin.work-at-bcc.destroy', $workAtBcc) }}" data-confirm="Delete {{ $workAtBcc->name }}?" class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-600 text-red-500 hover:text-white inline-flex items-center justify-center transition" title="Delete">

@@ -136,7 +136,7 @@ return [
     ],
 
     'local-government-linkages' => [
-        'label' => 'Local Government Linkages',
+        'label' => 'External Linkages',
         'payload' => [
             'banner_subtitle' => 'Strengthening partnerships between Bago City College and local government units.',
             'about_label' => 'About LGU Linkages',

@@ -100,6 +100,31 @@ class NavigationSeeder extends Seeder
             'sort_order' => 6,
         ]);
 
+        $giving = NavigationItem::create([
+            'label' => 'Giving',
+            'type' => 'dropdown',
+            'location' => 'top',
+            'sort_order' => 4,
+        ]);
+
+        NavigationItem::create([
+            'label' => 'Scholarship Grants',
+            'url' => '#',
+            'type' => 'link',
+            'location' => 'top',
+            'parent_id' => $giving->id,
+            'sort_order' => 1,
+        ]);
+
+        NavigationItem::create([
+            'label' => 'Alumni Endowment',
+            'url' => '#',
+            'type' => 'link',
+            'location' => 'top',
+            'parent_id' => $giving->id,
+            'sort_order' => 2,
+        ]);
+
         $onlineAppointment = NavigationItem::create([
             'label' => 'Online Appointment',
             'type' => 'dropdown',
@@ -264,6 +289,15 @@ class NavigationSeeder extends Seeder
         ]);
 
         NavigationItem::create([
+            'label' => 'Office of Admission',
+            'url' => '/office-of-administration',
+            'type' => 'link',
+            'location' => 'main',
+            'parent_id' => $admissions->id,
+            'sort_order' => 0,
+        ]);
+
+        NavigationItem::create([
             'label' => 'Freshmen & Transferees',
             'url' => '#',
             'type' => 'link',
@@ -307,7 +341,7 @@ class NavigationSeeder extends Seeder
         ]);
 
         NavigationItem::create([
-            'label' => 'Local Government Linkages',
+            'label' => 'External Linkages',
             'url' => '#',
             'type' => 'link',
             'location' => 'main',

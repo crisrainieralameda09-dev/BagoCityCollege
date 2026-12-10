@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\AboutContent;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -11,17 +13,26 @@ class LoginController extends Controller
 {
     public function showLoginForm(): View
     {
-        return view('auth.login');
+        $campusImageUrl = AboutContent::where('is_active', true)->first(['image_path'])?->image_url;
+
+        return view('auth.login', compact('campusImageUrl'));
     }
 
-    public function scholastechStudent(): View
+    public function scholastechStudent(): RedirectResponse
     {
-        return view('auth.scholastech', ['isStudent' => true]);
+        return $this->redirectToTechnopal();
     }
 
-    public function scholastechFaculty(): View
+    public function scholastechFaculty(): RedirectResponse
     {
-        return view('auth.scholastech', ['isStudent' => false]);
+        return $this->redirectToTechnopal();
+    }
+
+    private function redirectToTechnopal(): RedirectResponse
+    {
+        $base = rtrim((string) config('services.technopal.app_url', ''), '/');
+
+        return redirect()->away($base . '/BCCWeb/MainController');
     }
 
     public function gradeViewer(): View

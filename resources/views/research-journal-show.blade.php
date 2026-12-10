@@ -3,23 +3,16 @@
 @section('title', $researchJournal->title . ' - BCC Research Journal')
 
 @section('content')
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <a href="{{ route('research-journal') }}" class="hover:text-[#F5B800] transition-colors">Research Journal</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold truncate max-w-xs">{{ $researchJournal->title }}</span>
-            </nav>
-            <h1 class="text-2xl md:text-4xl font-extrabold leading-tight">{{ $researchJournal->title }}</h1>
-            <p class="text-blue-100 mt-2 text-sm">
-                @if($researchJournal->volume || $researchJournal->issue) Vol. {{ $researchJournal->volume }}@if($researchJournal->issue) · Issue {{ $researchJournal->issue }}@endif · @endif
-                @if($researchJournal->published_date) {{ $researchJournal->published_date->format('F j, Y') }} @endif
-            </p>
-        </div>
-        <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
-    </section>
+    @include('partials.college-page-banner', [
+        'bannerParent' => ['label' => 'Research Journal', 'url' => route('research-journal')],
+        'breadcrumb' => $researchJournal->title,
+        'heading' => $researchJournal->title,
+        'subtitle' => collect([
+            $researchJournal->volume ? 'Vol. '.$researchJournal->volume : null,
+            $researchJournal->issue ? 'Issue '.$researchJournal->issue : null,
+            $researchJournal->published_date?->format('F j, Y'),
+        ])->filter()->implode(' ? '),
+    ])
 
     <section class="bg-gray-50 py-10">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -20,24 +20,11 @@
 </style>
 </head>
 <body class="bg-gray-100">
-    <nav class="bg-[#0056b3] text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center gap-3">
-                    <img src="/storage/bcc_logo.png" alt="BCC Logo" class="h-10 w-10 object-contain">
-                    <span class="font-bold text-xl">BCC Student Portal</span>
-                </div>
-                <div class="flex items-center gap-4">
-                    <span class="text-sm">{{ $user->name }}</span>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="text-sm hover:text-[#007bff]">Logout</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </nav>
+<div class="bcc-admin-shell flex h-screen">
+    @include('partials.portal-sidebar')
+    <div class="flex-1 min-w-0 overflow-y-auto">
 
+    @include('partials.dashboard-topbar')
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <h1 class="text-3xl font-bold text-[#0056b3] mb-8">Student Dashboard</h1>
 
@@ -128,5 +115,7 @@
             @endif
         </div>
     </div>
+    </div>
+</div>
 </body>
 </html>

@@ -3,21 +3,12 @@
 @section('title', 'Scholarship Programs - Bago City College')
 
 @section('content')
-    <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">Scholarship Programs</span>
-            </nav>
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Admissions & Scholarships</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Scholarship Programs</h1>
-            <p class="text-blue-100 mt-2 max-w-2xl">Financial assistance programs that help Bago City College students achieve their academic goals.</p>
-        </div>
-        <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
-    </section>
+    @include('partials.college-page-banner', [
+        'breadcrumb' => 'Scholarship Programs',
+        'eyebrow' => 'Admissions & Scholarships',
+        'heading' => 'Scholarship Programs',
+        'subtitle' => 'Financial assistance programs that help Bago City College students achieve their academic goals.',
+    ])
 
     <!-- Scholarship Cards -->
     <section class="bg-gray-50 py-12">
@@ -62,7 +53,7 @@
                     <span class="w-14 h-14 rounded-2xl bg-[#FFF8E6] border border-[#F5B800]/40 text-[#F5B800] flex items-center justify-center flex-shrink-0"><i class="fas fa-info-circle text-xl"></i></span>
                     <div>
                         <h3 class="text-lg font-extrabold text-[#0056B3]">Need help applying?</h3>
-                        <p class="text-sm text-gray-600 leading-relaxed mt-1">For inquiries about scholarship requirements, deadlines, and application status, please visit the Office of Administration or contact the Registrar's Office.</p>
+                        <p class="text-sm text-gray-600 leading-relaxed mt-1">For inquiries about scholarship requirements, deadlines, and application status, please visit the Office of Admission or contact the Registrar's Office.</p>
                     </div>
                 </div>
             </div>

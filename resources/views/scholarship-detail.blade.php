@@ -3,32 +3,13 @@
 @section('title', $scholarship->name.' - Bago City College')
 
 @section('content')
-    <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <a href="{{ route('scholarship-programs') }}" class="hover:text-[#F5B800] transition-colors">Scholarship Programs</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">{{ $scholarship->name }}</span>
-            </nav>
-            <div class="flex items-center gap-4 mt-2">
-                <span class="w-14 h-14 rounded-2xl bg-[#F5B800] text-[#002a52] flex items-center justify-center shadow-lg flex-shrink-0">
-                    <i class="fas {{ $scholarship->icon }} text-2xl"></i>
-                </span>
-                <div>
-                    <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-1">Scholarship Program</span>
-                    <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">{{ $scholarship->name }}</h1>
-                </div>
-            </div>
-            @if($scholarship->description)
-                <p class="text-blue-100 mt-4 max-w-3xl">{{ $scholarship->description }}</p>
-            @endif
-        </div>
-        <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
-    </section>
+    @include('partials.college-page-banner', [
+        'bannerParent' => ['label' => 'Scholarship Programs', 'url' => route('scholarship-programs')],
+        'breadcrumb' => $scholarship->name,
+        'eyebrow' => 'Scholarship Program',
+        'heading' => $scholarship->name,
+        'subtitle' => $scholarship->description,
+    ])
 
     <section class="bg-gray-50 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">

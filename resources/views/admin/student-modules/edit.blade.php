@@ -32,8 +32,8 @@
                 <h1 class="text-2xl font-bold text-[#0056b3]">Edit: {{ $label }}</h1>
                 <p class="text-sm text-gray-500 mt-1">Changes here update the public <strong>{{ $label }}</strong> page immediately.</p>
             </div>
-            <a href="{{ route('admin.navigation.student-modules') }}" class="inline-flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-full text-sm font-bold transition">
-                <i class="fas fa-arrow-left"></i> Back
+            <a href="{{ route('admin.navigation.index') }}" class="inline-flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-full text-sm font-bold transition">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> Navigation
             </a>
         </div>
 

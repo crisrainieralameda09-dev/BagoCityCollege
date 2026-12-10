@@ -1,4 +1,4 @@
-<aside class="w-16 md:w-64 flex-shrink-0 bg-gradient-to-b from-[#002a52] to-[#0056B3] text-white flex flex-col h-screen sticky top-0 overflow-hidden" x-data="{ bccOpen: {{ request()->routeIs('admin.about.*') || request()->routeIs('admin.history.*') || request()->routeIs('admin.mission.*') || request()->routeIs('admin.president.*') || request()->routeIs('admin.officers.*') || request()->routeIs('admin.services.*') || request()->routeIs('admin.qa.*') || request()->routeIs('admin.emergency.*') || request()->routeIs('admin.career-services.*') || request()->routeIs('admin.guidance-services.*') || request()->routeIs('admin.work-at-bcc.*') || request()->routeIs('admin.downloads.*') || request()->routeIs('admin.directory.*') || request()->routeIs('admin.academic-programs.*') ? 'true' : 'false' }}, academicsOpen: {{ request()->routeIs('admin.academic-programs.*') ? 'true' : 'false' }}, admOpen: {{ request()->routeIs('admin.scholarships.*') || request()->routeIs('admin.administration.*') ? 'true' : 'false' }} }">
+<aside class="w-16 md:w-64 flex-shrink-0 bg-gradient-to-b from-[#002a52] to-[#0056B3] text-white flex flex-col h-screen sticky top-0 overflow-hidden">
     <!-- Brand -->
     <div class="flex items-center gap-3 px-3 md:px-5 py-5 border-b border-white/10">
         <img src="/storage/bcc_logo.png" alt="BCC Logo" class="h-10 w-10 md:h-11 md:w-11 object-contain flex-shrink-0">
@@ -52,6 +52,9 @@
             }
             return true;
         };
+        $sbCourierInModules = $sbIsSuper && $moduleDropdowns->get('top:students')?->children->contains(
+            fn ($item) => in_array($item->url, ['/courier', '/bcc-chronicle'], true)
+        );
         $sbShowWebsite = $sbCan('admin.hero-slides.index') || $sbCan('admin.research-journals.index') || $sbCan('admin.courier-posts.index');
         $sbShowAcademics = $sbCan('admin.departments.index');
         $sbShowAdm = $sbCan('admin.administration.edit') || $sbCan('admin.scholarships.index');
@@ -79,13 +82,8 @@
         </a>
         @endif
         @if($sbIsSuper)
-        <a href="{{ route('admin.navigation.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.navigation.*') && !request()->routeIs('admin.navigation.student-modules') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+        <a href="{{ route('admin.navigation.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.navigation.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
             <i class="fas fa-bars w-5 text-center"></i><span class="hidden md:inline">Navigation</span>
-        </a>
-        @endif
-        @if($sbIsSuper)
-        <a href="{{ route('admin.navigation.student-modules') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.navigation.student-modules') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-            <i class="fas fa-user-graduate w-5 text-center"></i><span class="hidden md:inline">Website Modules</span>
         </a>
         @endif
         @if($sbIsSuper)
@@ -98,135 +96,127 @@
             <i class="fas fa-book-journal-whills w-5 text-center"></i><span class="hidden md:inline">Research Journal</span>
         </a>
         @endif
-        @if($sbCan('admin.courier-posts.index'))
+        @if($sbCan('admin.courier-posts.index') && ! $sbCourierInModules)
         <a href="{{ route('admin.courier-posts.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.courier-posts.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
             <i class="fas fa-newspaper w-5 text-center"></i><span class="hidden md:inline">The Courier</span>
         </a>
         @endif
         @endif
 
-        @if($sbShowAcademics)
-        <!-- Academics Dropdown -->
-        <button @click="academicsOpen = !academicsOpen" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.academic-programs.*') || request()->routeIs('admin.departments.*') ? 'bg-white/10 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-            <span class="flex items-center gap-3">
-                <i class="fas fa-graduation-cap w-5 text-center"></i><span class="hidden md:inline">Academics</span>
-            </span>
-            <i class="fas fa-chevron-down w-4 text-center transition-transform duration-300 hidden md:inline" :class="academicsOpen ? 'rotate-180' : ''"></i>
-        </button>
-
-        <div x-show="academicsOpen" x-transition class="pl-4 space-y-1" x-cloak>
-            @if($sbCan('admin.departments.index'))
-            <a href="{{ route('admin.departments.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.departments.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-building w-5 text-center text-xs"></i><span class="hidden md:inline">Departments</span>
-            </a>
+        @if($sbIsSuper)
+            @include('admin.partials.module-dropdowns', ['moduleDropdowns' => $moduleDropdowns])
         @endif
-        </div>
+
+        @if($sbShowAcademics)
+            @component('partials.dashboard-sidebar-dropdown', [
+                'label' => 'Academics',
+                'icon' => 'fa-graduation-cap',
+                'expanded' => request()->routeIs('admin.academic-programs.*', 'admin.departments.*'),
+            ])
+            @if($sbCan('admin.departments.index'))
+            <a href="{{ route('admin.departments.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.departments.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-building w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Departments</span>
+            </a>
+            @endif
+            @endcomponent
         @endif
 
         @if($sbShowAdm)
-        <!-- Admissions & Scholarships Dropdown -->
-        <button @click="admOpen = !admOpen" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.scholarships.*') || request()->routeIs('admin.administration.*') ? 'bg-white/10 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-            <span class="flex items-center gap-3 min-w-0">
-                <i class="fas fa-file-signature w-5 text-center flex-shrink-0"></i><span class="hidden md:inline truncate">Admissions &amp; Scholarships</span>
-            </span>
-            <i class="fas fa-chevron-down w-4 text-center flex-shrink-0 transition-transform duration-300 hidden md:inline" :class="admOpen ? 'rotate-180' : ''"></i>
-        </button>
-
-        <div x-show="admOpen" x-transition class="pl-4 space-y-1" x-cloak>
+            @component('partials.dashboard-sidebar-dropdown', [
+                'label' => 'Admissions & Scholarships',
+                'icon' => 'fa-file-signature',
+                'expanded' => request()->routeIs('admin.scholarships.*', 'admin.administration.*'),
+            ])
             @if($sbCan('admin.administration.edit'))
-            <a href="{{ route('admin.administration.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.administration.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-building-user w-5 text-center text-xs flex-shrink-0"></i><span class="hidden md:inline truncate">Office of Administration</span>
+            <a href="{{ route('admin.administration.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.administration.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-building-user w-5 text-center text-xs flex-shrink-0"></i><span class="sr-only md:not-sr-only truncate">Office of Admission</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.scholarships.index'))
-            <a href="{{ route('admin.scholarships.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.scholarships.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-award w-5 text-center text-xs flex-shrink-0"></i><span class="hidden md:inline truncate">Scholarship Programs</span>
+            <a href="{{ route('admin.scholarships.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.scholarships.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-award w-5 text-center text-xs flex-shrink-0"></i><span class="sr-only md:not-sr-only truncate">Scholarship Programs</span>
             </a>
-        @endif
-        </div>
+            @endif
+            @endcomponent
         @endif
 
         @if($sbShowBcc)
-        <!-- BCC Modules Dropdown -->
-        <button @click="bccOpen = !bccOpen" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.about.*') || request()->routeIs('admin.history.*') || request()->routeIs('admin.mission.*') || request()->routeIs('admin.president.*') || request()->routeIs('admin.officers.*') || request()->routeIs('admin.services.*') || request()->routeIs('admin.qa.*') || request()->routeIs('admin.emergency.*') || request()->routeIs('admin.career-services.*') || request()->routeIs('admin.guidance-services.*') || request()->routeIs('admin.work-at-bcc.*') || request()->routeIs('admin.downloads.*') || request()->routeIs('admin.directory.*') ? 'bg-white/10 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-            <span class="flex items-center gap-3">
-                <i class="fas fa-university w-5 text-center"></i><span class="hidden md:inline">Bago City College</span>
-            </span>
-            <i class="fas fa-chevron-down w-4 text-center transition-transform duration-300 hidden md:inline" :class="bccOpen ? 'rotate-180' : ''"></i>
-        </button>
-
-        <div x-show="bccOpen" x-transition class="pl-4 space-y-1" x-cloak>
+            @component('partials.dashboard-sidebar-dropdown', [
+                'label' => 'Bago City College',
+                'icon' => 'fa-university',
+                'expanded' => request()->routeIs(
+                    'admin.about.*', 'admin.history.*', 'admin.mission.*', 'admin.president.*',
+                    'admin.officers.*', 'admin.services.*', 'admin.qa.*', 'admin.emergency.*',
+                    'admin.career-services.*', 'admin.guidance-services.*', 'admin.work-at-bcc.*',
+                    'admin.directory.*', 'admin.downloads.*',
+                ),
+            ])
             @if($sbCan('admin.about.edit'))
-            <a href="{{ route('admin.about.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.about.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-info-circle w-5 text-center text-xs"></i><span class="hidden md:inline">About Page</span>
+            <a href="{{ route('admin.about.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.about.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-info-circle w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">About Page</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.history.edit'))
-            <a href="{{ route('admin.history.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.history.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-landmark w-5 text-center text-xs"></i><span class="hidden md:inline">History &amp; Mandate</span>
+            <a href="{{ route('admin.history.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.history.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-landmark w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">History &amp; Mandate</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.mission.edit'))
-            <a href="{{ route('admin.mission.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.mission.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-bullseye w-5 text-center text-xs"></i><span class="hidden md:inline">Mission &amp; Vision</span>
+            <a href="{{ route('admin.mission.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.mission.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-bullseye w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Mission &amp; Vision</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.president.edit'))
-            <a href="{{ route('admin.president.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.president.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-user-tie w-5 text-center text-xs"></i><span class="hidden md:inline">College President</span>
+            <a href="{{ route('admin.president.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.president.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-user-tie w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">College President</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.officers.index'))
-            <a href="{{ route('admin.officers.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.officers.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-users-gear w-5 text-center text-xs"></i><span class="hidden md:inline">Institutional Officers</span>
+            <a href="{{ route('admin.officers.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.officers.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-users-gear w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Institutional Officers</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.services.index'))
-            <a href="{{ route('admin.services.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.services.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-hand-holding-heart w-5 text-center text-xs"></i><span class="hidden md:inline">Support Services</span>
+            <a href="{{ route('admin.services.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.services.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-hand-holding-heart w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Support Services</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.qa.index'))
-            <a href="{{ route('admin.qa.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.qa.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-award w-5 text-center text-xs"></i><span class="hidden md:inline">Quality Assurance</span>
+            <a href="{{ route('admin.qa.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.qa.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-award w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Quality Assurance</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.emergency.index'))
-            <a href="{{ route('admin.emergency.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.emergency.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-kit-medical w-5 text-center text-xs"></i><span class="hidden md:inline">Emergency Response</span>
+            <a href="{{ route('admin.emergency.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.emergency.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-kit-medical w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Emergency Response</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.career-services.index'))
-            <a href="{{ route('admin.career-services.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.career-services.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-briefcase w-5 text-center text-xs"></i><span class="hidden md:inline">Career Development</span>
+            <a href="{{ route('admin.career-services.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.career-services.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-briefcase w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Career Development</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.guidance-services.index'))
-            <a href="{{ route('admin.guidance-services.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.guidance-services.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-heart-pulse w-5 text-center text-xs"></i><span class="hidden md:inline">Guidance &amp; Counseling</span>
+            <a href="{{ route('admin.guidance-services.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.guidance-services.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-heart-pulse w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Guidance &amp; Counseling</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.work-at-bcc.index'))
-            <a href="{{ route('admin.work-at-bcc.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.work-at-bcc.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-building-columns w-5 text-center text-xs"></i><span class="hidden md:inline">Work at BCC</span>
+            <a href="{{ route('admin.work-at-bcc.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.work-at-bcc.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-building-columns w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Work at BCC</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.directory.index'))
-            <a href="{{ route('admin.directory.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.directory.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-address-book w-5 text-center text-xs"></i><span class="hidden md:inline">Directory</span>
+            <a href="{{ route('admin.directory.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.directory.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-address-book w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Directory</span>
             </a>
-        @endif
+            @endif
             @if($sbCan('admin.downloads.index'))
-            <a href="{{ route('admin.downloads.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.downloads.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-download w-5 text-center text-xs"></i><span class="hidden md:inline">Downloads</span>
+            <a href="{{ route('admin.downloads.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold leading-5 transition {{ request()->routeIs('admin.downloads.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <i class="fas fa-download w-5 text-center text-xs"></i><span class="sr-only md:not-sr-only">Downloads</span>
             </a>
-        @endif
-            @if($sbIsSuper)
-            <a href="{{ route('admin.faqs.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.faqs.*') ? 'bg-[#F5B800] text-[#003B73]' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <i class="fas fa-comments w-5 text-center text-xs"></i><span class="hidden md:inline">Chatbot FAQs</span>
-            </a>
-        @endif
-        </div>
+            @endif
+            @endcomponent
         @endif
     </nav>
 

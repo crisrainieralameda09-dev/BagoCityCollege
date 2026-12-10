@@ -3,35 +3,27 @@
 @section('title', 'Emergency Response - Bago City College')
 
 @section('content')
-    <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#450a0a] via-[#b91c1c] to-[#7f1d1d] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-red-200 mb-3 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">Emergency Response</span>
-            </nav>
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">24/7 Assistance</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Emergency Response</h1>
-            <p class="text-red-100 mt-3 max-w-2xl">Emergency advisories and contact directory for {{ $collegeConfig['name'] ?? 'Bago City College' }}. In case of emergency, call the numbers below immediately.</p>
-        </div>
-        <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
-    </section>
+    @include('partials.college-page-banner', [
+        'bannerVariant' => 'emergency',
+        'breadcrumb' => 'Emergency Response',
+        'eyebrow' => '24/7 Assistance',
+        'heading' => 'Emergency Response',
+        'subtitle' => 'Emergency advisories and contact directory for '.($collegeConfig['name'] ?? 'Bago City College').'. In case of emergency, call the numbers below immediately.',
+    ])
 
-    <section class="bg-gray-50 py-10">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <section class="bg-gray-50 py-8 sm:py-12 lg:py-14">
+        <div class="mx-auto max-w-[100rem] space-y-7 px-4 sm:px-6 lg:space-y-9 lg:px-10">
 
             <!-- Advisory -->
             @if($advisory && count($advisory->paragraphs()) > 0)
                 <div class="bg-white rounded-2xl shadow-xl shadow-red-900/5 overflow-hidden border border-red-100">
-                    <div class="bg-gradient-to-r from-[#b91c1c] to-[#7f1d1d] px-6 md:px-8 py-4 flex items-center gap-3">
+                    <div class="bg-gradient-to-r from-[#b91c1c] to-[#7f1d1d] px-5 sm:px-8 lg:px-10 py-4 flex items-center gap-3">
                         <span class="w-10 h-10 rounded-xl bg-[#F5B800] text-[#7f1d1d] flex items-center justify-center flex-shrink-0">
                             <i class="fas fa-exclamation-triangle"></i>
                         </span>
                         <h2 class="text-white text-lg md:text-xl font-extrabold">{{ $advisory->title }}</h2>
                     </div>
-                    <div class="px-6 md:px-8 py-6">
+                    <div class="px-5 py-6 sm:px-8 lg:px-10 lg:py-8">
                         <div class="space-y-4 text-[14px] leading-[1.8] text-gray-700">
                             @foreach($advisory->paragraphs() as $para)
                                 <p>{{ $para }}</p>
@@ -54,7 +46,7 @@
                     <div class="flex-1 h-px ml-4 bg-gradient-to-r from-[#b91c1c]/40 to-transparent"></div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                     @forelse($units as $unit)
                         <div class="bg-white rounded-2xl shadow-lg shadow-blue-900/5 overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                             <div class="h-2 bg-gradient-to-r from-[#7f1d1d] via-[#b91c1c] to-[#F5B800]"></div>

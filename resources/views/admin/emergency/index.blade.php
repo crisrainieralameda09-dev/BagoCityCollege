@@ -113,7 +113,7 @@
                                     <a href="{{ route('admin.emergency.units.edit', $unit) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white inline-flex items-center justify-center transition" title="Edit">
                                         <i class="fas fa-edit text-xs"></i>
                                     </a>
-                                    <form method="POST" action="{{ route('admin.emergency.units.destroy', $unit) }}" onsubmit="return confirm('Delete {{ $unit->name }}?')" class="inline">
+                                    <form method="POST" action="{{ route('admin.emergency.units.destroy', $unit) }}" data-confirm="Delete {{ $unit->name }}?" class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-600 text-red-500 hover:text-white inline-flex items-center justify-center transition" title="Delete">

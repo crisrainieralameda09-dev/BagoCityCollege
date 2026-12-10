@@ -61,7 +61,7 @@
                         </td>
                         <td class="px-4 py-3 text-right whitespace-nowrap">
                             <a href="{{ route('admin.research-journals.edit', $journal) }}" class="text-[#0056B3] hover:underline text-xs font-bold mr-3"><i class="fas fa-edit"></i> Edit</a>
-                            <form method="POST" action="{{ route('admin.research-journals.destroy', $journal) }}" class="inline" onsubmit="return confirm('Delete this journal and its file?')">
+                            <form method="POST" action="{{ route('admin.research-journals.destroy', $journal) }}" class="inline" data-confirm="Delete this journal and its file?">
                                 @csrf @method('DELETE')
                                 <button class="text-red-500 hover:underline text-xs font-bold"><i class="fas fa-trash"></i> Delete</button>
                             </form>

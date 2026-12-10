@@ -74,7 +74,7 @@
                             <a href="{{ route('admin.announcements.edit', $announcement) }}" class="text-[#0056b3] hover:text-[#007bff] mr-3">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <form method="POST" action="{{ route('admin.announcements.destroy', $announcement) }}" onsubmit="return confirm('Are you sure?')" class="inline">
+                            <form method="POST" action="{{ route('admin.announcements.destroy', $announcement) }}" data-confirm="Delete the announcement &quot;{{ $announcement->title }}&quot;?" class="inline">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-red-600 hover:text-red-800">

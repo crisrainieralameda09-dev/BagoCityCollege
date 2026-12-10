@@ -8,6 +8,8 @@ use App\Models\AdministrationContent;
 use App\Models\Announcement;
 use App\Models\CareerService;
 use App\Models\Department;
+use App\Models\DepartmentAchievement;
+use App\Models\DepartmentPoster;
 use App\Models\DirectoryItem;
 use App\Models\Download;
 use App\Models\GuidanceCounselingService;
@@ -21,12 +23,19 @@ use App\Models\MissionContent;
 use App\Models\NavigationItem;
 use App\Models\PresidentContent;
 use App\Models\QaService;
+use App\Models\ResearchJournal;
 use App\Models\Scholarship;
 use App\Models\SupportService;
 use App\Models\StudentModuleContent;
 use App\Models\WorkAtBcc;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Throwable;
 
 class HomeController extends Controller
 {
@@ -204,7 +213,7 @@ class HomeController extends Controller
         ];
     }
 
-    public function chat(Request $request)
+    public function chat(Request $request): JsonResponse
     {
         $query = trim((string) $request->query('q', ''));
 
@@ -241,34 +250,11 @@ class HomeController extends Controller
             }
         }
 
-        // Route to a nav module if the query names one
-        $navMatch = NavigationItem::where('is_active', true)
-            ->whereNotNull('url')->where('url', '!=', '#')
-            ->get()
-            ->first(function ($item) use ($words, $q) {
-                $label = strtolower($item->label);
-                foreach ($words as $word) {
-                    if (strlen($word) >= 3 && str_contains($label, $word)) {
-                        return true;
-                    }
-                }
-                return str_contains($label, $q) || str_contains($q, $label);
-            });
-
         $answer = $bestScore >= 2 ? $best : null;
-        $link = $answer?->url ? ['url' => $answer->url, 'label' => $answer->link_label ?: 'Learn more'] : null;
-
-        if (! $answer && $navMatch) {
-            return response()->json([
-                'answer' => 'You can find "'.$navMatch->label.'" here:',
-                'link' => ['url' => $navMatch->url, 'label' => $navMatch->label],
-                'suggestions' => $this->chatSuggestions(),
-            ]);
-        }
 
         if (! $answer) {
             return response()->json([
-                'answer' => 'I\'m not sure about that yet. Try asking about admissions, scholarships, payments, or programs — or browse these pages:',
+                'answer' => 'I\'m not sure about that yet. Try asking about admissions, scholarships, payments, or programs.',
                 'link' => null,
                 'suggestions' => $this->chatSuggestions(),
             ]);
@@ -276,16 +262,9 @@ class HomeController extends Controller
 
         return response()->json([
             'answer' => $answer->answer,
-            'link' => $link,
+            'link' => null,
             'suggestions' => $this->chatSuggestions(),
         ]);
-    }
-
-    private function isSafeUrl(string $url): bool
-    {
-        // Only allow site-relative paths or https URLs — blocks javascript:/data: injection.
-        return str_starts_with($url, '/') && ! str_starts_with($url, '//')
-            || str_starts_with($url, 'https://');
     }
 
     private function chatSuggestions(): array
@@ -293,6 +272,45 @@ class HomeController extends Controller
         return Faq::active()->orderBy('sort_order')->limit(6)->pluck('question')->all();
     }
 
+    /**
+     * @return array<string, array{url: string, label: string}>
+     */
+    private function chatPages(): array
+    {
+        $pages = [];
+        $routes = Route::getRoutes();
+
+        foreach (config('site-modules', []) as $module) {
+            $routeName = $module['route'];
+            $namedRoute = $routes->getByName($routeName);
+
+            if ($namedRoute && in_array('GET', $namedRoute->methods(), true) && $namedRoute->parameterNames() === []) {
+                $pages[$routeName] = ['url' => route($routeName, absolute: false), 'label' => $module['label']];
+            }
+        }
+
+        $publishedPages = [
+            ['department', Department::active()->get(['id', 'name', 'slug']), 'name'],
+            ['academic-program', AcademicProgram::active()->get(['id', 'name', 'slug']), 'name'],
+            ['scholarship-detail', Scholarship::active()->get(['id', 'name']), 'name'],
+            ['research-journal.show', ResearchJournal::active()->get(['id', 'title']), 'title'],
+        ];
+
+        foreach ($publishedPages as [$routeName, $records, $labelField]) {
+            foreach ($records as $record) {
+                $pages[$routeName.':'.$record->getRouteKey()] = [
+                    'url' => route($routeName, $record, absolute: false),
+                    'label' => $record->{$labelField},
+                ];
+            }
+        }
+
+        return $pages;
+    }
+
+    /**
+     * @return array{answer: string, link: array{url: string, label: string}|null}|null
+     */
     private function chatWithGemini(string $query): ?array
     {
         $apiKey = config('services.gemini.api_key');
@@ -300,23 +318,21 @@ class HomeController extends Controller
             return null;
         }
 
-        $faqs = Faq::active()->orderBy('sort_order')->get()
-            ->map(fn ($f) => '- Q: '.$f->question.' | A: '.\Illuminate\Support\Str::limit($f->answer, 300).' | Page: '.($f->url ?: 'none'))->implode("\n");
+        $pages = $this->chatPages();
+        $destinations = collect($pages)->map(fn (array $page, string $key): string => '- '.$key.': '.$page['label'])->implode("\n");
+        $faqs = Faq::active()->orderBy('sort_order')->get(['question', 'answer'])
+            ->map(fn (Faq $faq): string => '- Q: '.$faq->question.' | A: '.Str::limit($faq->answer, 300))->implode("\n");
 
-        $pages = NavigationItem::where('is_active', true)->whereNotNull('url')->where('url', '!=', '#')
-            ->get()->map(fn ($n) => '- '.$n->label.' → '.$n->url)->unique()->implode("\n");
-
-        $system = "You are BCC Infobot, the official assistant chatbot of Bago City College (BCC) website. "
-            ."Answer visitor questions helpfully and briefly (2-4 sentences max) using the FAQ knowledge and page list below. "
-            ."When the question relates to a specific page/module, set link_url and link_label so the visitor can be routed there. "
-            ."Only use link URLs from the page list or FAQ pages; use null if none fits. "
-            ."If you don't know, say so politely and suggest browsing the site. "
-            ."Always respond with ONLY a JSON object in this exact format: "
-            .'{"answer":"...","link_url":"/path-or-null","link_label":"Button text or null"}'
-            ."\n\nFAQ KNOWLEDGE:\n".$faqs."\n\nWEBSITE PAGES:\n".$pages;
+        $system = 'You are BCC Infobot, the official assistant of Bago City College. '
+            .'Answer in two to four sentences using the FAQ knowledge and destination list below. '
+            .'Choose the most relevant destination key from the list based on the visitor’s intent. '
+            .'Use null if a destination is unnecessary or no listed destination fits. Do not include URLs in the answer. '
+            .'If you do not know the answer, say so. Return only JSON in this format: '
+            .'{"answer":"...","destination_key":"key or null"}'
+            ."\n\nFAQ KNOWLEDGE:\n".$faqs."\n\nAVAILABLE DESTINATIONS:\n".$destinations;
 
         try {
-            $http = \Illuminate\Support\Facades\Http::timeout(20);
+            $http = Http::timeout(20);
             if (app()->environment('local')) {
                 $http = $http->withoutVerifying();
             }
@@ -330,7 +346,8 @@ class HomeController extends Controller
             );
 
             if (! $response->ok()) {
-                \Illuminate\Support\Facades\Log::warning('Gemini chat failed', ['status' => $response->status(), 'body' => substr($response->body(), 0, 500)]);
+                Log::warning('Gemini chat failed', ['status' => $response->status()]);
+
                 return null;
             }
 
@@ -338,18 +355,20 @@ class HomeController extends Controller
             $text = trim(preg_replace('/^```(?:json)?|```$/m', '', $text));
             $data = json_decode($text, true);
 
-            if (! is_array($data) || empty($data['answer'])) {
-                return ['answer' => $text ?: 'Sorry, I could not answer that right now.', 'link' => null];
+            $answer = $data['answer'] ?? null;
+            if (! is_string($answer) || trim($answer) === '') {
+                return null;
             }
 
-            $link = null;
-            if (! empty($data['link_url']) && $this->isSafeUrl($data['link_url'])) {
-                $link = ['url' => $data['link_url'], 'label' => $data['link_label'] ?: 'Open page'];
-            }
+            $destinationKey = $data['destination_key'] ?? null;
 
-            return ['answer' => $data['answer'], 'link' => $link];
-        } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::warning('Gemini chat exception', ['error' => $e->getMessage()]);
+            return [
+                'answer' => trim($answer),
+                'link' => is_string($destinationKey) ? ($pages[$destinationKey] ?? null) : null,
+            ];
+        } catch (Throwable $exception) {
+            Log::warning('Gemini chat exception', ['type' => $exception::class]);
+
             return null;
         }
     }
@@ -570,7 +589,7 @@ class HomeController extends Controller
             'topNavigation',
             'mainNavigation',
             'module'
-        ) + ['pageTitle' => 'Local Government Linkages']);
+        ) + ['pageTitle' => 'External Linkages']);
     }
 
     public function officeOfStudentAffairs(): View
@@ -631,12 +650,12 @@ class HomeController extends Controller
         $collegeConfig = config('college');
         $topNavigation = NavigationItem::byLocation('top')->topLevel()->active()->with('children')->get();
         $mainNavigation = NavigationItem::byLocation('main')->topLevel()->active()->with('children')->get();
-        $journals = \App\Models\ResearchJournal::active()->get();
+        $journals = ResearchJournal::active()->get();
 
         return view('research-journal', compact('collegeConfig', 'topNavigation', 'mainNavigation', 'journals'));
     }
 
-    public function researchJournalShow(\App\Models\ResearchJournal $researchJournal): View
+    public function researchJournalShow(ResearchJournal $researchJournal): View
     {
         abort_unless($researchJournal->is_active, 404);
 
@@ -654,7 +673,7 @@ class HomeController extends Controller
         $topNavigation = NavigationItem::byLocation('top')->topLevel()->active()->with('children')->get();
         $mainNavigation = NavigationItem::byLocation('main')->topLevel()->active()->with('children')->get();
         $office = AdministrationContent::where('is_active', true)->first()
-            ?? new AdministrationContent(['title' => 'Office of Administration']);
+            ?? new AdministrationContent(['title' => 'Office of Admission']);
 
         return view('office-of-administration', compact(
             'collegeConfig',
@@ -875,6 +894,8 @@ class HomeController extends Controller
 
     public function department(Department $department): View
     {
+        abort_unless($department->is_active, 404);
+
         $collegeConfig = config('college');
 
         $topNavigation = NavigationItem::byLocation('top')->topLevel()->active()->with('children')->get();
@@ -882,13 +903,22 @@ class HomeController extends Controller
 
         $aboutContent = AboutContent::where('is_active', true)->first();
         $department->load(['activePosters', 'activeAchievements']);
+        $updates = $department->activePosters->toBase()
+            ->concat($department->activeAchievements)
+            ->sortBy([
+                fn (DepartmentPoster|DepartmentAchievement $left, DepartmentPoster|DepartmentAchievement $right): int => ($right->date ?? $right->created_at) <=> ($left->date ?? $left->created_at),
+                ['sort_order', 'asc'],
+                ['created_at', 'desc'],
+            ])
+            ->values();
 
         return view('department', compact(
             'collegeConfig',
             'topNavigation',
             'mainNavigation',
             'aboutContent',
-            'department'
+            'department',
+            'updates',
         ));
     }
 }

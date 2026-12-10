@@ -25,7 +25,7 @@
 <div class="flex-1 min-w-0 overflow-y-auto">
 
     @include('partials.dashboard-topbar')
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" x-data="{ deleteModal: false, deleteUrl: '', deleteTitle: '', expireModal: false, expireUrl: '', expireTitle: '' }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         @if(session('success'))
         <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">
             {{ session('success') }}
@@ -70,13 +70,23 @@
                                 <i class="fas fa-edit"></i>
                             </a>
                             @if($slide->is_active && !$slide->isExpired())
-                            <button type="button" @click="expireUrl = '{{ route('admin.hero-slides.expire', $slide) }}'; expireTitle = '{{ $slide->title }}'; expireModal = true" class="text-orange-600 hover:text-orange-800" title="Expire Slide">
-                                <i class="fas fa-clock"></i>
-                            </button>
+                                <form method="POST" action="{{ route('admin.hero-slides.expire', $slide) }}"
+                                    data-confirm="Expire &quot;{{ $slide->title }}&quot; and mark it inactive?"
+                                    data-confirm-title="Expire hero slide" data-confirm-action="Expire" data-confirm-tone="neutral">
+                                    @csrf
+                                    <button type="submit" class="text-orange-600 hover:text-orange-800" aria-label="Expire slide" title="Expire slide">
+                                        <i class="fas fa-clock" aria-hidden="true"></i>
+                                    </button>
+                                </form>
                             @endif
-                            <button type="button" @click="deleteUrl = '{{ route('admin.hero-slides.destroy', $slide) }}'; deleteTitle = '{{ $slide->title }}'; deleteModal = true" class="text-red-600 hover:text-red-800">
-                                <i class="fas fa-trash"></i>
-                            </button>
+                            <form method="POST" action="{{ route('admin.hero-slides.destroy', $slide) }}"
+                                data-confirm="Delete the slide &quot;{{ $slide->title }}&quot;?">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-600 hover:text-red-800" aria-label="Delete slide" title="Delete slide">
+                                    <i class="fas fa-trash" aria-hidden="true"></i>
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -84,60 +94,6 @@
             @endforeach
         </div>
 
-        <!-- Delete Confirmation Modal -->
-        <div x-show="deleteModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm" @click="deleteModal = false" x-transition.opacity>
-            <div class="bg-white rounded-lg shadow-2xl max-w-md w-full mx-4 p-5" @click.stop>
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
-                        <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-bold text-gray-800">Delete Hero Slide</h3>
-                        <p class="text-sm text-gray-500">This action cannot be undone.</p>
-                    </div>
-                </div>
-                <p class="text-gray-700 mb-6">Are you sure you want to delete <strong x-text="deleteTitle"></strong>?</p>
-                <div class="flex gap-3">
-                    <form method="POST" :action="deleteUrl" class="flex-1">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-md transition">
-                            <i class="fas fa-trash mr-2"></i> Delete
-                        </button>
-                    </form>
-                    <button type="button" @click="deleteModal = false" class="px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-md transition">
-                        Cancel
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Expire Confirmation Modal -->
-        <div x-show="expireModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm" @click="expireModal = false" x-transition.opacity>
-            <div class="bg-white rounded-lg shadow-2xl max-w-md w-full mx-4 p-5" @click.stop>
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
-                        <i class="fas fa-clock text-orange-600 text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-bold text-gray-800">Expire Hero Slide</h3>
-                        <p class="text-sm text-gray-500">This will mark the slide as inactive.</p>
-                    </div>
-                </div>
-                <p class="text-gray-700 mb-6">Are you sure you want to expire <strong x-text="expireTitle"></strong>?</p>
-                <div class="flex gap-3">
-                    <form method="POST" :action="expireUrl" class="flex-1">
-                        @csrf
-                        <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-4 rounded-md transition">
-                            <i class="fas fa-clock mr-2"></i> Expire
-                        </button>
-                    </form>
-                    <button type="button" @click="expireModal = false" class="px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-md transition">
-                        Cancel
-                    </button>
-                </div>
-            </div>
-        </div>
     </div>
 </div>
 </div>

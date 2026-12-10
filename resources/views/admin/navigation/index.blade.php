@@ -39,7 +39,7 @@
                     <a href="{{ route('admin.navigation.create', ['location' => 'top']) }}" class="inline-flex items-center gap-1.5 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-3 py-1.5 rounded-full text-xs font-bold transition"><i class="fas fa-plus"></i> Add</a>
                 </div>
                 @foreach($topNavigation as $item)
-                <div class="border-b border-gray-200 py-3">
+                <div id="navigation-{{ $item->id }}" class="scroll-mt-20 border-b border-gray-200 py-3">
                     <div class="flex items-center justify-between">
                         <div>
                             <span class="font-semibold">{{ $item->label }}</span>
@@ -51,7 +51,7 @@
                             <a href="{{ route('admin.navigation.edit', $item) }}" class="text-[#0056b3] hover:text-[#007bff]">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <form method="POST" action="{{ route('admin.navigation.destroy', $item) }}" onsubmit="return confirm('Are you sure?')" class="inline">
+                            <form method="POST" action="{{ route('admin.navigation.destroy', $item) }}" data-confirm="Delete &quot;{{ $item->label }}&quot; from navigation?" class="inline">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-red-600 hover:text-red-800">
@@ -69,7 +69,7 @@
                                 <a href="{{ route('admin.navigation.edit', $child) }}" class="text-[#0056b3] hover:text-[#007bff]">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <form method="POST" action="{{ route('admin.navigation.destroy', $child) }}" onsubmit="return confirm('Delete this item?')" class="inline">
+                                <form method="POST" action="{{ route('admin.navigation.destroy', $child) }}" data-confirm="Delete this item?" class="inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-red-600 hover:text-red-800">
@@ -91,7 +91,7 @@
                     <a href="{{ route('admin.navigation.create', ['location' => 'main']) }}" class="inline-flex items-center gap-1.5 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-3 py-1.5 rounded-full text-xs font-bold transition"><i class="fas fa-plus"></i> Add</a>
                 </div>
                 @foreach($mainNavigation as $item)
-                <div class="border-b border-gray-200 py-3">
+                <div id="navigation-{{ $item->id }}" class="scroll-mt-20 border-b border-gray-200 py-3">
                     <div class="flex items-center justify-between">
                         <div>
                             <span class="font-semibold">{{ $item->label }}</span>
@@ -103,7 +103,7 @@
                             <a href="{{ route('admin.navigation.edit', $item) }}" class="text-[#0056b3] hover:text-[#007bff]">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <form method="POST" action="{{ route('admin.navigation.destroy', $item) }}" onsubmit="return confirm('Are you sure?')" class="inline">
+                            <form method="POST" action="{{ route('admin.navigation.destroy', $item) }}" data-confirm="Delete &quot;{{ $item->label }}&quot; from navigation?" class="inline">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-red-600 hover:text-red-800">
@@ -121,7 +121,7 @@
                                 <a href="{{ route('admin.navigation.edit', $child) }}" class="text-[#0056b3] hover:text-[#007bff]">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <form method="POST" action="{{ route('admin.navigation.destroy', $child) }}" onsubmit="return confirm('Delete this item?')" class="inline">
+                                <form method="POST" action="{{ route('admin.navigation.destroy', $child) }}" data-confirm="Delete this item?" class="inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-red-600 hover:text-red-800">

@@ -3,24 +3,15 @@
 @section('title', 'Office of the College President - Bago City College')
 
 @section('content')
-    <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">Office of the College President</span>
-            </nav>
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Leadership</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">{{ $presidentContent->title ?? 'Office of the College President' }}</h1>
-            <p class="text-blue-100 mt-2 max-w-2xl">{{ $collegeConfig['name'] ?? 'Bago City College' }} · {{ $collegeConfig['contact']['address'] ?? 'Bago City, Negros Occidental' }}</p>
-        </div>
-        <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
-    </section>
+    @include('partials.college-page-banner', [
+        'breadcrumb' => 'Office of the College President',
+        'eyebrow' => 'Leadership',
+        'heading' => $presidentContent->title ?? 'Office of the College President',
+        'subtitle' => ($collegeConfig['name'] ?? 'Bago City College').' · '.($collegeConfig['contact']['address'] ?? 'Bago City, Negros Occidental'),
+    ])
 
     <!-- President Profile -->
-    <section class="bg-gray-50 py-12" x-data="{ lightbox: null, activeSection: null }">
+    <section aria-labelledby="president-profile-title" class="bg-slate-50 py-8 sm:py-12">
         @php
             $presidentParagraphs = $presidentContent ? $presidentContent->paragraphs() : [];
             $presidentSections = [];
@@ -48,124 +39,130 @@
             }
         @endphp
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-[28px] shadow-2xl shadow-blue-900/10 overflow-hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)]">
-                    <!-- President photo panel -->
-                    <div class="relative bg-gradient-to-br from-[#001f42] via-[#0056B3] to-[#002a52] px-8 py-10 md:px-10 md:py-12 flex flex-col items-center justify-center text-center overflow-hidden">
-                        <div class="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-white/10"></div>
-                        <div class="absolute -bottom-20 -right-16 w-64 h-64 rounded-full bg-[#F5B800]/10"></div>
-                        <div class="absolute top-10 right-10 w-24 h-24 rounded-full bg-white/5"></div>
-
-                        <div class="relative">
-                            <div class="w-56 h-56 md:w-64 md:h-64 rounded-full bg-white p-2 shadow-2xl shadow-black/30 ring-4 ring-[#F5B800]/70 {{ $presidentContent && $presidentContent->image_url ? 'cursor-zoom-in' : '' }}" @if($presidentContent && $presidentContent->image_url) @click="lightbox = '{{ $presidentContent->image_url }}'" @endif>
-                                <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#0056B3] to-[#002a52] flex items-center justify-center">
-                                    @if($presidentContent && $presidentContent->image_url)
-                                        <img src="{{ $presidentContent->image_url }}" alt="{{ $presidentContent->name ?? 'College President' }}" class="w-full h-full object-cover object-top">
-                                    @else
-                                        <i class="fas fa-user-tie text-7xl text-[#F5B800]"></i>
-                                    @endif
-                                </div>
-                            </div>
+        <div class="mx-auto max-w-[88rem] px-4 sm:px-6 lg:px-10">
+            <div class="grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[minmax(15rem,0.85fr)_minmax(0,1.8fr)]">
+                <figure class="flex min-w-0 flex-col items-center justify-center gap-5 bg-[#002a52] p-6 text-center text-white sm:p-8 lg:p-10">
+                    @if($presidentContent?->image_url)
+                        <button type="button" data-president-dialog="president-portrait" aria-haspopup="dialog" aria-controls="president-portrait" aria-label="Enlarge the president’s portrait"
+                            class="group relative w-full max-w-[16rem] overflow-hidden rounded-xl border border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5B800]">
+                            <img src="{{ $presidentContent->image_url }}" alt="{{ $presidentContent->name ?? 'College President' }}" class="aspect-[9/10] w-full object-cover object-top">
+                            <span class="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-[#002a52]/90 text-white transition-colors group-hover:bg-[#0056B3]" aria-hidden="true">
+                                <i class="fas fa-expand text-sm"></i>
+                            </span>
+                        </button>
+                    @else
+                        <div class="grid aspect-square w-28 place-items-center rounded-full border border-white/20 bg-white/10 text-4xl text-[#F5B800]" aria-hidden="true">
+                            <i class="fas fa-user-tie"></i>
                         </div>
+                    @endif
 
-                        @if($presidentContent && $presidentContent->name)
-                            <div class="relative mt-6">
-                                <p class="text-2xl md:text-[1.7rem] font-extrabold text-white leading-tight">{{ $presidentContent->name }}</p>
-                                @if($presidentContent->position)
-                                    <span class="inline-block mt-3 bg-[#F5B800] text-[#002a52] text-xs font-extrabold uppercase tracking-[0.15em] px-4 py-1.5 rounded-full">{{ $presidentContent->position }}</span>
-                                @endif
-                            </div>
-                        @endif
-                    </div>
+                    @if($presidentContent?->name || $presidentContent?->position)
+                        <figcaption class="w-full max-w-xs break-words">
+                            <div class="mx-auto mb-3 h-0.5 w-10 bg-[#F5B800]" aria-hidden="true"></div>
+                            @if($presidentContent->name)
+                                <p class="text-2xl font-bold leading-snug tracking-tight lg:text-3xl">{{ $presidentContent->name }}</p>
+                            @endif
+                            @if($presidentContent->position)
+                                <p class="mt-1.5 text-sm font-semibold leading-relaxed text-blue-100">{{ $presidentContent->position }}</p>
+                            @endif
+                        </figcaption>
+                    @endif
+                </figure>
 
-                    <!-- Message / Biography / Background -->
-                    <div class="px-6 py-8 md:px-10 md:py-10">
-                        <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase">Leadership</span>
-                        <h2 class="text-2xl md:text-3xl font-extrabold text-[#0056B3] mt-1 mb-6">Meet the College President</h2>
+                <div class="min-w-0 px-5 py-7 sm:p-8 lg:px-12 lg:py-10">
+                    <h2 id="president-profile-title" class="text-2xl font-bold leading-tight tracking-tight text-[#002a52] sm:text-3xl">Meet the College President</h2>
 
-                        @if(count($presidentSections) > 0)
-                            <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                                @foreach($presidentSections as $index => $section)
-                                    @php
-                                        $sectionKey = strtolower(trim($section['title']));
-                                        $sectionIcon = match ($sectionKey) {
-                                            'message' => 'fa-comment-dots',
-                                            'biography' => 'fa-book-open',
-                                            'background' => 'fa-graduation-cap',
-                                            default => 'fa-user-tie',
-                                        };
-                                    @endphp
-                                    <button type="button" @click="activeSection = {{ $index }}" class="text-left bg-[#f7faff] border border-blue-100 rounded-2xl p-5 hover:shadow-xl hover:-translate-y-1 hover:border-[#F5B800]/60 transition-all duration-300 cursor-pointer w-full">
-                                        <div class="flex items-center gap-3 mb-3">
-                                            <span class="w-10 h-10 rounded-xl bg-[#0056B3] text-[#F5B800] flex items-center justify-center flex-shrink-0">
-                                                <i class="fas {{ $sectionIcon }}"></i>
-                                            </span>
-                                            <h3 class="text-base font-extrabold text-[#002a52]">{{ $section['title'] }}</h3>
-                                        </div>
-                                        <div class="h-1 w-10 bg-[#F5B800] rounded-full mb-3"></div>
-                                        <p class="text-sm leading-[1.8] text-gray-600 line-clamp-4">{{ \Illuminate\Support\Str::limit($section['items'][0] ?? '', 220) }}</p>
-                                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0056B3] mt-3">
-                                            View details <i class="fas fa-arrow-right text-[10px]"></i>
+                    @if(count($presidentSections) > 0)
+                        <ul role="list" class="mt-5 divide-y divide-slate-200 border-y border-slate-200">
+                            @foreach($presidentSections as $index => $section)
+                                @php
+                                    $sectionIcon = match (strtolower(trim($section['title']))) {
+                                        'message' => 'fa-comment-dots',
+                                        'biography' => 'fa-book-open',
+                                        'background' => 'fa-graduation-cap',
+                                        default => 'fa-user-tie',
+                                    };
+                                @endphp
+                                <li>
+                                    <button type="button" data-president-dialog="president-section-{{ $index }}" aria-haspopup="dialog" aria-controls="president-section-{{ $index }}"
+                                        aria-labelledby="president-section-label-{{ $index }}"
+                                        class="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-1 py-4 text-left transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0056B3] sm:gap-4 sm:px-3 sm:py-5">
+                                        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-[#0056B3]" aria-hidden="true">
+                                            <i class="fas {{ $sectionIcon }}"></i>
+                                        </span>
+                                        <span class="min-w-0">
+                                            <span id="president-section-label-{{ $index }}" class="block break-words text-base font-bold leading-snug text-[#002a52] sm:text-lg">{{ $section['title'] }}</span>
+                                            @if(isset($section['items'][0]))
+                                                <span class="mt-1 block line-clamp-2 break-words text-sm leading-relaxed text-slate-600">{{ $section['items'][0] }}</span>
+                                            @endif
+                                        </span>
+                                        <span class="grid h-8 w-8 place-items-center rounded-full text-[#0056B3] transition-colors group-hover:bg-[#0056B3] group-hover:text-white sm:h-9 sm:w-9" aria-hidden="true">
+                                            <i class="fas fa-arrow-right text-xs"></i>
                                         </span>
                                     </button>
-                                @endforeach
-                            </div>
-                        @else
-                            <p class="text-gray-500 text-center py-10">President profile coming soon.</p>
-                        @endif
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Lightbox Modal -->
-        <div x-show="lightbox" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm" @click="lightbox = null" x-transition.opacity>
-            <div class="relative">
-                <div class="bg-white p-3 rounded-lg shadow-2xl">
-                    <button @click="lightbox = null" class="absolute top-5 right-5 text-gray-600 hover:text-[#F5B800] transition-colors z-10 bg-gray-100 rounded-full w-8 h-8 flex items-center justify-center">
-                        <i class="fas fa-times text-sm"></i>
-                    </button>
-                    <img :src="lightbox" alt="President photo" class="max-w-full max-h-[85vh] object-contain rounded" @click.stop>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section Detail Modals -->
-        @foreach($presidentSections as $index => $section)
-            @php
-                $sectionKey = strtolower(trim($section['title']));
-                $sectionIcon = match ($sectionKey) {
-                    'message' => 'fa-comment-dots',
-                    'biography' => 'fa-book-open',
-                    'background' => 'fa-graduation-cap',
-                    default => 'fa-user-tie',
-                };
-            @endphp
-            <div x-show="activeSection === {{ $index }}" x-cloak class="fixed inset-0 z-[60] flex items-center justify-center bg-[#002a52]/70 backdrop-blur-sm p-4" @click="activeSection = null" x-transition.opacity>
-                <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden" @click.stop x-transition.scale.80>
-                    <div class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] px-6 py-5 flex items-center gap-4">
-                        <span class="w-12 h-12 rounded-2xl bg-[#F5B800] text-[#002a52] flex items-center justify-center flex-shrink-0 shadow-lg">
-                            <i class="fas {{ $sectionIcon }} text-lg"></i>
-                        </span>
-                        <div class="flex-1 min-w-0">
-                            <h3 class="text-xl font-extrabold text-white leading-tight">{{ $section['title'] }}</h3>
-                            <p class="text-blue-200 text-xs mt-0.5">Office of the College President</p>
-                        </div>
-                        <button type="button" @click="activeSection = null" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors flex-shrink-0" aria-label="Close">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </div>
-                    <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
-                    <div class="overflow-y-auto px-6 md:px-8 py-6">
-                        <div class="space-y-4 text-[15px] leading-[1.9] text-gray-700 text-justify hyphens-auto">
-                            @foreach($section['items'] as $item)
-                                <p>{{ $item }}</p>
+                                </li>
                             @endforeach
-                        </div>
-                    </div>
+                        </ul>
+                    @else
+                        <p class="mt-4 text-slate-600">President profile coming soon.</p>
+                    @endif
                 </div>
             </div>
+        </div>
+
+        @if($presidentContent?->image_url)
+            <dialog id="president-portrait" aria-labelledby="president-portrait-title"
+                class="m-auto max-h-[90vh] w-11/12 max-w-lg overflow-y-auto rounded-2xl bg-white p-0 shadow-2xl backdrop:bg-[#002a52]/75">
+                <div>
+                    <header class="flex items-center justify-between gap-4 border-b border-slate-200 p-4 sm:px-6">
+                        <h2 id="president-portrait-title" class="break-words text-lg font-bold text-[#002a52]">{{ $presidentContent->name ?? 'College President' }}</h2>
+                        <form method="dialog" class="shrink-0">
+                            <button type="submit" autofocus aria-label="Close portrait" class="grid h-10 w-10 place-items-center rounded-full bg-slate-100 text-[#002a52] hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-[#0056B3]">
+                                <i class="fas fa-xmark" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </header>
+                    <img src="{{ $presidentContent->image_url }}" alt="{{ $presidentContent->name ?? 'College President' }}" loading="lazy" class="mx-auto max-h-[74vh] max-w-full object-contain">
+                </div>
+            </dialog>
+        @endif
+
+        @foreach($presidentSections as $index => $section)
+            <dialog id="president-section-{{ $index }}" aria-labelledby="president-detail-title-{{ $index }}"
+                class="m-auto max-h-[88vh] w-11/12 max-w-2xl overflow-y-auto overscroll-contain rounded-2xl bg-white p-0 shadow-2xl backdrop:bg-[#002a52]/75">
+                <div>
+                    <header class="sticky top-0 flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 sm:px-8">
+                        <h2 id="president-detail-title-{{ $index }}" class="break-words text-xl font-bold text-[#002a52] sm:text-2xl">{{ $section['title'] }}</h2>
+                        <form method="dialog" class="shrink-0">
+                            <button type="submit" autofocus aria-label="Close details" class="grid h-10 w-10 place-items-center rounded-full bg-slate-100 text-[#002a52] hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-[#0056B3]">
+                                <i class="fas fa-xmark" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </header>
+                    <div class="space-y-4 break-words px-5 py-6 leading-relaxed text-slate-700 sm:px-8">
+                        @foreach($section['items'] as $item)
+                            <p>{{ $item }}</p>
+                        @endforeach
+                    </div>
+                </div>
+            </dialog>
         @endforeach
     </section>
+
+    <script>
+        document.querySelectorAll('[data-president-dialog]').forEach((trigger) => {
+            const dialog = document.getElementById(trigger.dataset.presidentDialog);
+
+            trigger.addEventListener('click', () => {
+                trigger.focus({ preventScroll: true });
+                dialog.showModal();
+            });
+
+            dialog.addEventListener('click', (event) => {
+                if (event.target === dialog) {
+                    dialog.close();
+                }
+            });
+        });
+    </script>
 @endsection

@@ -3,67 +3,110 @@
 @section('title', 'News & Announcements - Bago City College')
 
 @section('content')
-    <!-- Page Banner -->
-    <section class="relative bg-gradient-to-r from-[#002a52] via-[#0056B3] to-[#002a52] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #F5B800 0%, transparent 40%), radial-gradient(circle at 80% 20%, #F5B800 0%, transparent 35%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
-            <nav class="text-[13px] text-blue-200 mb-2 flex items-center gap-2">
-                <a href="{{ route('home') }}" class="hover:text-[#F5B800] transition-colors">Home</a>
-                <i class="fas fa-chevron-right text-[9px]"></i>
-                <span class="text-[#F5B800] font-semibold">News &amp; Announcements</span>
-            </nav>
-            <span class="inline-block text-[#F5B800] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">Stay Updated</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">College News &amp; Announcements</h1>
-            <p class="text-blue-100 mt-2 max-w-2xl">All official announcements and updates from {{ $collegeConfig['name'] ?? 'Bago City College' }}.</p>
-        </div>
-        <div class="h-1.5 bg-gradient-to-r from-[#F5B800] via-[#F5B800] to-[#F5B800]"></div>
-    </section>
+    @include('partials.college-page-banner', [
+        'breadcrumb' => 'News & Announcements',
+        'eyebrow' => 'Stay Updated',
+        'heading' => 'College News & Announcements',
+        'subtitle' => 'All official announcements and updates from '.($collegeConfig['name'] ?? 'Bago City College').'.',
+    ])
 
-    <!-- Announcements List -->
-    <section class="bg-gray-50 py-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <section aria-label="Announcements" class="bg-gray-50 py-8 sm:py-12 lg:py-14">
+        <div class="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-10">
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
                 @forelse($announcements as $announcement)
-                    <article class="group bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 border border-blue-50">
+                    @php
+                        $id = $announcement->getKey();
+                        $start = $announcement->start_date?->format('d M Y');
+                        $end = $announcement->end_date?->format('d M Y');
+                        $schedule = match (true) {
+                            $start && $end => $start.' – '.$end,
+                            $start !== null => 'From '.$start,
+                            $end !== null => 'Until '.$end,
+                            default => null,
+                        };
+                    @endphp
+
+                    <article class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-[#0056B3] focus-within:ring-offset-2">
                         @if($announcement->image_url)
-                        <div class="relative h-48 overflow-hidden">
-                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('{{ $announcement->image_url }}')"></div>
-                            @if($announcement->is_featured)
-                            <span class="absolute top-3 left-3 bg-[#F5B800] text-[#002a52] text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1">
-                                <i class="fas fa-star text-[10px]"></i> Featured
-                            </span>
-                            @endif
-                        </div>
+                            <img src="{{ $announcement->image_url }}" alt="" loading="lazy" class="aspect-video w-full bg-slate-100 object-cover">
                         @endif
-                        <div class="p-5">
-                            <div class="flex items-center gap-2 mb-3 flex-wrap">
-                                <span class="text-[#F5B800]"><i class="far fa-calendar-alt"></i></span>
-                                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wide">{{ $announcement->published_date->format('d M Y') }}</span>
-                            </div>
-                            @if($announcement->start_date || $announcement->end_date)
-                            <div class="flex items-center gap-2 mb-3 text-[11px] font-semibold text-[#0056B3] bg-blue-50 border border-blue-100 rounded-lg px-3 py-1.5 w-fit">
-                                <i class="far fa-clock"></i>
-                                @if($announcement->start_date && $announcement->end_date)
-                                    {{ $announcement->start_date->format('d M Y') }} – {{ $announcement->end_date->format('d M Y') }}
-                                @elseif($announcement->start_date)
-                                    From {{ $announcement->start_date->format('d M Y') }}
-                                @else
-                                    Until {{ $announcement->end_date->format('d M Y') }}
-                                @endif
-                            </div>
-                            @endif
-                            <h3 class="text-base font-bold text-[#0056B3] mb-2 leading-snug group-hover:text-[#0056B3] transition-colors duration-300">{{ $announcement->title }}</h3>
-                            <span class="inline-block text-[11px] font-bold text-[#0056B3] bg-blue-50 border border-blue-100 px-3 py-1 rounded-full mb-4">{{ $announcement->publishing_department }}</span>
-                            <p class="text-[13px] text-gray-500 leading-relaxed mb-4 line-clamp-3">{{ $announcement->content }}</p>
-                            <span class="inline-flex items-center gap-2 text-[#F5B800] text-sm font-bold">
-                                <i class="fas fa-arrow-right text-xs"></i> Posted {{ $announcement->published_date->format('d F Y') }}
+                        @if($announcement->is_featured)
+                            <span class="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-[#F5B800] px-3 py-1 text-xs font-bold text-[#002a52]">
+                                <i class="fas fa-star" aria-hidden="true"></i> Featured
                             </span>
+                        @endif
+                        <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6 {{ $announcement->is_featured && ! $announcement->image_url ? 'pt-14 sm:pt-14' : '' }}">
+                            @if($announcement->published_date)
+                                <time datetime="{{ $announcement->published_date->toDateString() }}" class="text-sm font-medium text-slate-600">{{ $announcement->published_date->format('d M Y') }}</time>
+                            @endif
+                            <h2 id="announcement-title-{{ $id }}" class="break-words text-xl font-bold leading-snug text-[#002a52]">{{ $announcement->title }}</h2>
+                            @if($announcement->publishing_department)
+                                <p class="text-sm font-semibold text-[#0056B3]">{{ $announcement->publishing_department }}</p>
+                            @endif
+                            @if($schedule)
+                                <p class="text-sm text-slate-600"><i class="far fa-clock mr-1" aria-hidden="true"></i>{{ $schedule }}</p>
+                            @endif
+                            @if($announcement->content)
+                                <p class="line-clamp-3 break-words text-sm leading-relaxed text-slate-700">{{ $announcement->content }}</p>
+                            @endif
+                            <button type="button" data-announcement-dialog="announcement-details-{{ $id }}" aria-haspopup="dialog" aria-controls="announcement-details-{{ $id }}"
+                                aria-labelledby="announcement-action-{{ $id }} announcement-title-{{ $id }}"
+                                class="mt-auto inline-flex items-center gap-2 self-start pt-2 text-sm font-bold text-[#0056B3] hover:underline after:absolute after:inset-0">
+                                <span id="announcement-action-{{ $id }}">Read announcement</span>
+                                <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </article>
+
+                    <dialog id="announcement-details-{{ $id }}" aria-labelledby="announcement-dialog-title-{{ $id }}"
+                        class="m-auto max-h-[90vh] w-11/12 max-w-5xl overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/70">
+                        <div>
+                            <header class="sticky top-0 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 sm:px-8 sm:py-5">
+                                <h2 id="announcement-dialog-title-{{ $id }}" class="break-words text-xl font-bold leading-snug text-[#002a52] sm:text-2xl">{{ $announcement->title }}</h2>
+                                <form method="dialog" class="shrink-0">
+                                    <button type="submit" autofocus aria-label="Close announcement" class="grid h-11 w-11 place-items-center rounded-full bg-slate-100 text-[#002a52] hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-[#0056B3]">
+                                        <i class="fas fa-xmark" aria-hidden="true"></i>
+                                    </button>
+                                </form>
+                            </header>
+
+                            <div class="space-y-5 px-5 py-6 sm:px-8 sm:py-8">
+                                <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600">
+                                    @if($announcement->published_date)
+                                        <time datetime="{{ $announcement->published_date->toDateString() }}">Posted {{ $announcement->published_date->format('d F Y') }}</time>
+                                    @endif
+                                    @if($announcement->publishing_department)
+                                        <span class="font-semibold text-[#0056B3]">{{ $announcement->publishing_department }}</span>
+                                    @endif
+                                    @if($schedule)
+                                        <span>{{ $schedule }}</span>
+                                    @endif
+                                    @if($announcement->is_featured)
+                                        <span class="font-semibold text-[#002a52]">Featured</span>
+                                    @endif
+                                </div>
+
+                                @if($announcement->image_url)
+                                    <figure class="space-y-2">
+                                        <div class="overflow-hidden rounded-xl bg-slate-100">
+                                            <img src="{{ $announcement->image_url }}" alt="Image for {{ $announcement->title }}" loading="lazy" class="mx-auto max-h-[65vh] max-w-full object-contain">
+                                        </div>
+                                        <figcaption>
+                                            <a href="{{ $announcement->image_url }}" target="_blank" rel="noopener" class="text-sm font-semibold text-[#0056B3] underline underline-offset-4">Open full-size image</a>
+                                        </figcaption>
+                                    </figure>
+                                @endif
+
+                                @if($announcement->content)
+                                    <p class="whitespace-pre-wrap break-words leading-relaxed text-slate-700">{{ $announcement->content }}</p>
+                                @endif
+                            </div>
+                        </div>
+                    </dialog>
                 @empty
-                    <div class="col-span-full bg-white rounded-2xl shadow p-8 text-center text-gray-500">
+                    <p class="col-span-full rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-600">
                         No announcements yet. Please check back soon.
-                    </div>
+                    </p>
                 @endforelse
             </div>
 
@@ -74,4 +117,21 @@
             @endif
         </div>
     </section>
+
+    <script>
+        document.querySelectorAll('[data-announcement-dialog]').forEach((trigger) => {
+            const dialog = document.getElementById(trigger.dataset.announcementDialog);
+
+            trigger.addEventListener('click', () => {
+                trigger.focus({ preventScroll: true });
+                dialog.showModal();
+            });
+
+            dialog.addEventListener('click', (event) => {
+                if (event.target === dialog) {
+                    dialog.close();
+                }
+            });
+        });
+    </script>
 @endsection

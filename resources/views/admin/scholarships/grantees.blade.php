@@ -130,7 +130,7 @@
                                     <td class="px-4 py-3 text-gray-600">{{ $grantee->data[$col] ?? '' }}</td>
                                 @endforeach
                                 <td class="px-4 py-3 text-right">
-                                    <form method="POST" action="{{ route('admin.scholarships.grantees.destroy', [$scholarship, $grantee]) }}" onsubmit="return confirm('Remove {{ $grantee->name }}?')" class="inline">
+                                    <form method="POST" action="{{ route('admin.scholarships.grantees.destroy', [$scholarship, $grantee]) }}" data-confirm="Remove {{ $grantee->name }}?" data-confirm-title="Confirm removal" data-confirm-action="Remove" class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-600 text-red-500 hover:text-white inline-flex items-center justify-center transition" title="Delete">

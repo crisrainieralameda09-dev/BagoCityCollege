@@ -14,7 +14,7 @@ class CourierPostController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
     {
-        return ['role:Super Admin|Admin'];
+        return ['role:Super Admin|Admin|Faculty|Student'];
     }
 
     public function index(): View

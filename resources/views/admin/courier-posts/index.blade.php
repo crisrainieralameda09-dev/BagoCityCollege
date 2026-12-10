@@ -60,7 +60,7 @@
                                 <button class="bg-[#0056B3] hover:bg-[#002a52] text-white px-4 py-1.5 rounded-full text-xs font-bold">Save</button>
                             </div>
                         </form>
-                        <form method="POST" action="{{ route('admin.courier-posts.destroy', $post) }}" onsubmit="return confirm('Delete this post and ALL its photos?')">
+                        <form method="POST" action="{{ route('admin.courier-posts.destroy', $post) }}" data-confirm="Delete this post and ALL its photos?">
                             @csrf @method('DELETE')
                             <button class="text-red-500 hover:underline text-xs font-bold whitespace-nowrap"><i class="fas fa-trash"></i> Delete Post</button>
                         </form>
@@ -71,7 +71,7 @@
                             @foreach($post->photos as $photo)
                                 <div class="relative group">
                                     <img src="{{ $photo->image_url }}" class="w-full h-24 object-cover rounded-lg">
-                                    <form method="POST" action="{{ route('admin.courier-posts.photo.destroy', [$post, $photo]) }}" class="absolute top-1 right-1" onsubmit="return confirm('Remove this photo?')">
+                                    <form method="POST" action="{{ route('admin.courier-posts.photo.destroy', [$post, $photo]) }}" class="absolute top-1 right-1" data-confirm="Remove this photo?" data-confirm-title="Confirm removal" data-confirm-action="Remove">
                                         @csrf @method('DELETE')
                                         <button class="bg-red-600 text-white rounded-full w-6 h-6 text-xs font-bold shadow"><i class="fas fa-times"></i></button>
                                     </form>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Edit Office of Administration - Bago City College</title>
+    <title>Edit Office of Admission - Bago City College</title>
     <link rel="icon" type="image/png" href="/storage/bcc_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,6 +21,8 @@
     @include('partials.dashboard-topbar')
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="bg-white rounded-lg shadow p-5">
+            <h1 class="mb-5 text-2xl font-bold text-[#0056b3]">Edit Office of Admission</h1>
+
             @if(session('success'))
                 <div class="mb-4 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded">{{ session('success') }}</div>
             @endif
@@ -41,7 +43,7 @@
                     <div class="md:col-span-2">
                         <label class="block text-gray-700 text-sm font-bold mb-2">Page Title</label>
                         <input type="text" name="title" value="{{ old('title', $office->title) }}" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
-                        <p class="text-xs text-gray-500 mt-1">Shown as the heading on the Office of Administration page.</p>
+                        <p class="text-xs text-gray-500 mt-1">Shown as the heading on the Office of Admission page.</p>
                     </div>
                     <div class="md:col-span-2">
                         <label class="block text-gray-700 text-sm font-bold mb-2">Banner Subtitle</label>
@@ -67,7 +69,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">Location</label>
-                        <input type="text" name="location" value="{{ old('location', $office->location) }}" placeholder="e.g. Administration Building, Bago City College" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
+                        <input type="text" name="location" value="{{ old('location', $office->location) }}" placeholder="e.g. Bago City College Main Campus" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#0056b3]">
                     </div>
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">Office Hours</label>
@@ -109,7 +111,7 @@
                 </div>
 
                 <button type="submit" class="w-full mt-4 bg-[#0056b3] hover:bg-[#004494] text-white font-bold py-3 px-4 rounded-md transition">
-                    <i class="fas fa-save mr-2"></i> Save Office of Administration
+                    <i class="fas fa-save mr-2"></i> Save Office of Admission
                 </button>
             </form>
         </div>

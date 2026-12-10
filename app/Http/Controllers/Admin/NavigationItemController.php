@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\NavigationItemRequest;
 use App\Models\NavigationItem;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class NavigationItemController extends Controller implements HasMiddleware
@@ -24,27 +24,16 @@ class NavigationItemController extends Controller implements HasMiddleware
         return view('admin.navigation.index', compact('topNavigation', 'mainNavigation'));
     }
 
-    public function studentModules(): View
+    public function studentModules(): RedirectResponse
     {
-        $students = NavigationItem::byLocation('top')
-            ->topLevel()
-            ->where('label', 'Students')
-            ->with('children')
-            ->first();
-
-        $extension = NavigationItem::byLocation('main')
-            ->topLevel()
-            ->where('label', 'EXTENSION & COMMUNITY')
-            ->with('children')
-            ->first();
-
-        return view('admin.navigation.student-modules', compact('students', 'extension'));
+        return redirect()->route('admin.navigation.index');
     }
 
     public function create(): View
     {
         $location = request('location', 'top');
         $parentItems = NavigationItem::topLevel()->active()->where('location', $location)->get();
+
         return view('admin.navigation.create', compact('parentItems', 'location'));
     }
 
@@ -69,6 +58,7 @@ class NavigationItemController extends Controller implements HasMiddleware
             ->where('location', $navigationItem->location)
             ->where('id', '!=', $navigationItem->id)
             ->get();
+
         return view('admin.navigation.edit', compact('navigationItem', 'parentItems'));
     }
 

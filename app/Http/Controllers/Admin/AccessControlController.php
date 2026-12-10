@@ -47,6 +47,14 @@ class AccessControlController extends Controller implements HasMiddleware
         return back()->with('success', 'TP user ' . $validated['api_id'] . ' added.');
     }
 
+    public function destroyTpUser(TpUser $tpUser): RedirectResponse
+    {
+        ModuleAccess::whereNull('user_id')->where('tp_user_id', $tpUser->api_id)->delete();
+        $tpUser->delete();
+
+        return back()->with('success', 'TP user ' . $tpUser->api_id . ' deleted.');
+    }
+
     public function sync(TechnopalService $service): RedirectResponse
     {
         $result = $service->syncUsers();

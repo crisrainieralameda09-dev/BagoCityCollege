@@ -14,7 +14,7 @@ class AdministrationContentController extends Controller implements HasMiddlewar
 {
     public static function middleware(): array
     {
-        return ['role:Super Admin|Admin'];
+        return ['role:Super Admin|Admin|Faculty|Student'];
     }
 
     public function edit(): View
@@ -22,7 +22,7 @@ class AdministrationContentController extends Controller implements HasMiddlewar
         $office = AdministrationContent::firstOrCreate(
             ['id' => 1],
             [
-                'title' => 'Office of Administration',
+                'title' => 'Office of Admission',
                 'subtitle' => 'The administrative arm of Bago City College — managing institutional operations and day-to-day governance.',
                 'content' => '',
                 'is_active' => true,
@@ -49,7 +49,7 @@ class AdministrationContentController extends Controller implements HasMiddlewar
             'is_active' => 'boolean',
         ]);
 
-        $office = AdministrationContent::firstOrCreate(['id' => 1], ['title' => 'Office of Administration']);
+        $office = AdministrationContent::firstOrCreate(['id' => 1], ['title' => 'Office of Admission']);
 
         $data = [
             'title' => $validated['title'],
@@ -75,6 +75,6 @@ class AdministrationContentController extends Controller implements HasMiddlewar
 
         $office->update($data);
 
-        return redirect()->route('admin.administration.edit')->with('success', 'Office of Administration page updated successfully.');
+        return redirect()->route('admin.administration.edit')->with('success', 'Office of Admission page updated successfully.');
     }
 }

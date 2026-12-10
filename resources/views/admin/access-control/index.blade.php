@@ -26,14 +26,7 @@
         <div class="flex items-center justify-between mb-6">
             <div>
                 <h1 class="text-2xl font-bold text-[#0056b3]">User Access Control</h1>
-                <p class="text-sm text-gray-500 mt-1">Assign per-module access for website users and Technopal (TP) users. Users with no grants configured have full access.</p>
-            </div>
-            <div class="flex gap-2">
-                <a href="{{ route('admin.access-control.preview') }}" class="inline-flex items-center gap-2 bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-full text-sm font-bold transition"><i class="fas fa-eye"></i> Preview API</a>
-                <form method="POST" action="{{ route('admin.access-control.sync') }}">
-                    @csrf
-                    <button class="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#ffd21f] text-[#003B73] px-4 py-2 rounded-full text-sm font-bold transition"><i class="fas fa-sync"></i> Sync TP Users</button>
-                </form>
+                <p class="text-sm text-gray-500 mt-1">Assign per-module access for Technopal (TP) users. Users with no grants configured have full access.</p>
             </div>
         </div>
 
@@ -67,8 +60,15 @@
                     <details class="border border-gray-200 rounded-lg">
                         <summary class="px-4 py-3 cursor-pointer flex items-center justify-between">
                             <span><span class="font-semibold text-gray-800">{{ $tp->name ?: $tp->api_id }}</span> <span class="text-xs text-gray-400 ml-2">ID: {{ $tp->api_id }}{{ $tp->role ? ' · '.$tp->role : '' }}</span></span>
-                            <span class="text-xs text-gray-400">{{ $g->count() }} module(s) granted</span>
+                            <span class="flex items-center gap-3">
+                                <span class="text-xs text-gray-400">{{ $g->count() }} module(s) granted</span>
+                                <button type="submit" form="delete-tp-{{ $tp->id }}" class="w-7 h-7 rounded-full bg-red-50 hover:bg-red-600 text-red-500 hover:text-white inline-flex items-center justify-center transition" title="Delete user"><i class="fas fa-trash text-xs"></i></button>
+                            </span>
                         </summary>
+                        <form id="delete-tp-{{ $tp->id }}" method="POST" action="{{ route('admin.access-control.tp-users.destroy', $tp) }}" data-confirm="Delete TP user {{ $tp->api_id }} and all their access grants?" class="hidden">
+                            @csrf
+                            @method('DELETE')
+                        </form>
                         <form method="POST" action="{{ route('admin.access-control.update') }}" class="px-4 pb-4">
                             @csrf
                             <input type="hidden" name="subject_type" value="tp">
@@ -95,54 +95,11 @@
                         </form>
                     </details>
                 @empty
-                    <p class="text-sm text-gray-500">No TP users yet. Add user codes above (e.g. P301, P302) or configure the API URL in <code>.env</code> (TECHNOPAL_API_URL) then click <strong>Sync TP Users</strong>.</p>
+                    <p class="text-sm text-gray-500">No TP users yet. TP users are added automatically when they log in with their Technopal credentials, or add a user code manually above.</p>
                 @endforelse
             </div>
         </div>
 
-        <div class="bg-white rounded-lg shadow p-5">
-            <h2 class="text-lg font-bold text-[#0056b3] mb-3">Website Users <span class="text-sm font-normal text-gray-400">({{ $users->count() }})</span></h2>
-            <div class="space-y-4">
-                @foreach($users as $u)
-                    @php
-                        $g = $grants->get('u' . $u->id, collect());
-                        $tpG = $u->tp_user_id ? ($grants->get('t' . $u->tp_user_id, collect())) : collect();
-                        $all = $g->merge($tpG);
-                    @endphp
-                    <details class="border border-gray-200 rounded-lg">
-                        <summary class="px-4 py-3 cursor-pointer flex items-center justify-between">
-                            <span><span class="font-semibold text-gray-800">{{ $u->name }}</span> <span class="text-xs text-gray-400 ml-2">{{ $u->email }}{{ $u->tp_user_id ? ' · TP: '.$u->tp_user_id : '' }}</span></span>
-                            <span class="text-xs text-gray-400">{{ $all->count() }} module(s) granted</span>
-                        </summary>
-                        <form method="POST" action="{{ route('admin.access-control.update') }}" class="px-4 pb-4">
-                            @csrf
-                            <input type="hidden" name="subject_type" value="user">
-                            <input type="hidden" name="subject_id" value="{{ $u->id }}">
-                            @php $uRole = $u->getRoleNames()->first(); @endphp
-                            <div class="mt-3 flex items-center gap-3">
-                                <label class="text-xs font-semibold text-gray-500">Access Role</label>
-                                <select name="role" class="border border-gray-300 rounded-lg px-3 py-1.5 text-sm">
-                                    <option value="">— None —</option>
-                                    <option value="Super Admin" {{ $uRole === 'Super Admin' ? 'selected' : '' }}>Super Admin</option>
-                                    <option value="Admin" {{ $uRole === 'Admin' ? 'selected' : '' }}>Admin</option>
-                                    <option value="Faculty" {{ $uRole === 'Faculty' ? 'selected' : '' }}>Faculty</option>
-                                    <option value="Student" {{ $uRole === 'Student' ? 'selected' : '' }}>Student</option>
-                                </select>
-                            </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 mt-3">
-                                @foreach($modules as $key => $mod)
-                                    <label class="flex items-center gap-2 text-sm text-gray-700">
-                                        <input type="checkbox" name="modules[]" value="{{ $key }}" {{ $all->contains('module_key', $key) ? 'checked' : '' }} class="rounded border-gray-300">
-                                        {{ $mod['label'] }}
-                                    </label>
-                                @endforeach
-                            </div>
-                            <button class="mt-3 bg-[#0056b3] hover:bg-[#002a52] text-white px-4 py-1.5 rounded-full text-xs font-bold">Save Access</button>
-                        </form>
-                    </details>
-                @endforeach
-            </div>
-        </div>
     </div>
 </div>
 </div>

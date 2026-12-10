@@ -73,7 +73,7 @@
                                     <a href="{{ route('admin.departments.edit', $department) }}" class="w-8 h-8 rounded-full bg-[#0056b3]/10 hover:bg-[#0056b3] text-[#0056b3] hover:text-white inline-flex items-center justify-center transition" title="Edit">
                                         <i class="fas fa-edit text-xs"></i>
                                     </a>
-                                    <form method="POST" action="{{ route('admin.departments.destroy', $department) }}" onsubmit="return confirm('Delete {{ $department->name }}? This will also delete all posters and achievements.')" class="inline">
+                                    <form method="POST" action="{{ route('admin.departments.destroy', $department) }}" data-confirm="Delete {{ $department->name }}? This will also delete all posters and achievements." class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-600 text-red-500 hover:text-white inline-flex items-center justify-center transition" title="Delete">

@@ -370,7 +370,6 @@
                             ['name' => 'ClassMaster V1', 'desc' => 'Class and instructional resources portal.', 'url' => 'https://class-master.bagocitycollege.com/', 'icon' => 'fa-chalkboard-teacher'],
                             ['name' => 'ClassMaster V2', 'desc' => 'E-learning platform — courses & class materials (CenLearn).', 'url' => 'https://cenlearn.bccbsis.com/', 'icon' => 'fa-laptop'],
                             ['name' => 'File Master', 'desc' => 'Document repository and shared files.', 'url' => 'https://file-master.bagocitycollege.com/', 'icon' => 'fa-folder-open'],
-                            ['name' => 'Alumni Network', 'desc' => 'Connections, updates, and alumni services.', 'url' => 'https://alumni.bagocitycollege.com/', 'icon' => 'fa-users'],
                             ['name' => 'Mail Services', 'desc' => 'Official webmail access for communication.', 'url' => 'https://webmail.bagocitycollege.com/', 'icon' => 'fa-envelope'],
                             ['name' => 'Site Admin', 'desc' => 'Super Admin login panel — sign in to manage the website.', 'url' => url('/login'), 'icon' => 'fa-user-shield'],
                         ];
